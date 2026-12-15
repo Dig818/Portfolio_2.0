@@ -2,3 +2,13 @@
 AGENTS.md
 DESIGN.md
 CODEX-PROMPTS.md
+
+# Application
+/node_modules/
+/.next/
+/out/
+/next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+/.playwright-cli/
