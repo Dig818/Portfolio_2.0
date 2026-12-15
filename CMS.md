@@ -45,15 +45,72 @@ Use one project ID across the homepage, index and case study. A unique validated
 
 Server handlers must verify the signed-in owner and validate all writes. Enforce Row Level Security and storage policies independently of the interface. Expose only published records and approved assets. Protect drafts, preview files, contact messages and unpublished certificates. Validate file type, size and content. Add contact form spam protection and keep the inbox private. Keep credentials server-side in environment variables and document expected variable names without secrets.
 
-## Stage 3B backlog
+## Stage 3B · Complete dashboard design
 
-- **13 · Technologies.** Manage name, icon, category, visibility, order and ID card inclusion. Design drag and keyboard reordering, marquee speed and motion controls, and strip preview.
-- **14 · Journey and Education.** Design create, edit, order, hide and delete flows for timeline milestones and education entries. Include the dates, role, organization, project and technology relationships, coursework, highlights and achievements from the brief. Add a compact timeline preview.
-- **15 · Certifications.** Design add, edit, preview, replace, reorder, hide and remove flows for images and PDFs. Cover issuer, category, issue and expiry dates, credential ID, verification link and public access rules.
-- **16 · Media Library.** Design uploads, list and grid, filters, file size, preview, alt text, replace, copy URL and asset usage warnings before deletion. Connect upload selectors on Stage 3A screens.
-- **17 · Contact inbox.** Design private search, message detail, unread, archive, deletion and reply by email. Use fictional submission examples.
-- **18 · Appearance and Settings.** Cover all five themes, website and social metadata, section ordering and visibility, availability, social/contact details, favicon, social sharing image and CV. Add public previews.
-- **19 and 22 · Interaction system.** Extend the Stage 3A components with remaining state variants, accessible focus and keyboard transitions, toasts, loading, failures, empty states, dialogs and reusable list/media/content controls across the new modules. Finish sample interactions for drag and keyboard reorder, duplication, draft-saving outcomes and signed-out recovery.
-- **20 · Responsive admin.** Make 390 px versions of login, overview, Project Files, editor and Messages. Test the collapsible sidebar, adapted table rows, readable forms and 44 px touch targets. The Stage 3A mobile preview shows the public case study.
-- **21 · Backend handoff.** Finalize table relationships, publication behavior, owner authorization, previews, media/file policies and contact submission handling after all modules are designed.
-- **23 and 24 · Review and delivery.** Walk through each management flow and boundary state, check mobile and longer content, resolve obvious issues, record final Figma links and decisions, then validate the documentation and commit the Stage 3B changes to the design branch.
+Stage 3B extends the existing [admin page](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=81-2549). It reuses the Backstage sidebar, top navigation, buttons, fields, upload controls, status labels and content blocks.
+
+| Desktop module | Scope |
+| --- | --- |
+| [Technologies](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=95-1762) | Tool editor, public visibility, display order, marquee behavior and preview, with a five-tool limit on the pass. |
+| [Journey](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=95-1951) | Ordered milestones, public preview, date validation and unpublished or empty content. |
+| [Education](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=95-2138) | Editable study records and public preview. Existing education facts remain editable. |
+| [Certifications](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=95-2300) | File and credential details, status, homepage inclusion and public preview. |
+| [Media Library](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-1799) | Library views and filters, asset details, media picker, usage checks and unavailable assets. |
+| [Messages](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-1957) | Private inbox, message details, read state, archive and deletion. |
+| [Appearance](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2078) | Five existing themes, homepage ordering and visibility, motion settings and previews. |
+| [Website Settings](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2322) | Site, contact, availability, SEO, CV and owner account settings. |
+
+### Responsive admin
+
+Use a persistent desktop sidebar and top bar with a scrollable workspace. At phone widths use a dismissible drawer, stacked fields and record summaries in place of wide tables. Keep primary actions reachable with 44 px controls. Long titles, descriptions, emails and filenames wrap. Move complex editors into single-column views or short focused dialogs.
+
+[Owner login](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2525) · [Dashboard overview](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2546) · [Navigation drawer](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2570) · [Project Files](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2615) · [Project creation and editing](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2670) · [Case-study block editor](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2704) · [Certificate management](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2765) · [Contact inbox](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2788) · [Message detail](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2817) · [Website settings](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2841)
+
+360 px checks cover [Owner login](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2873), [Project Files](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2894), [Message detail](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2949).
+
+## Public content coverage
+
+Every row has an admin design. Implementation is pending.
+
+| Public section | Admin module | Editable content | Required media | Publishing behavior | Visibility controls | Empty state | Implementation status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Introduction | Hero / Appearance | Copy, motion | None | Publish hero settings | Intro toggle, reduced motion | Start at Hero | Design |
+| Hero | Hero / Profile | Headline, role, intro, location, CTAs | None | Publish validated labels and targets | Homepage visibility | Omit empty support copy | Design |
+| Interactive ID | Hero and ID Card | Both faces, availability, tools, CTA, motion | Optional portrait | Publish profile references and overrides | Motion and section settings | Static faces or blank portrait | Design |
+| Marquee | Technologies | Name, category, order, speed, direction, spacing | Optional icon | Publish eligible tools and settings | Per item and whole strip | Hide empty strip | Design |
+| Featured Project | Featured Project | Selection, copy, highlights, links, order | Optional cover override | Resolve published project | Section and links | Hide ineligible selection | Design |
+| Project Files | Project Files | Teaser, category, thumbnail, sort order | Optional thumbnail | Published entries only | Project status and section toggle | Hide links to empty index | Design |
+| Case studies | Case-study editor | Metadata and ordered modular blocks | Optional cover and block media | Publish a coherent project revision | Project status and block flags | Omit empty blocks | Design |
+| Behind the Screen | Profile | Heading, bio, interests and portrait | Optional portrait | Publish profile | Section toggle | Reflow around missing media | Design |
+| Journey | Journey | Milestones, order, dates and relationships | None | Publish eligible entries | Per milestone and section | Hide empty timeline | Design |
+| Education | Education | Study dates, qualifications, coursework, highlights | Optional logo | Publish records | Per record and section | Hide empty section | Design |
+| Certifications | Certifications | Credentials, dates, links, homepage selection | Credential image or PDF | Publish valid files and records | Status, homepage selection and section | Omit empty gallery and links | Design |
+| Hire Me and contact | Settings / Messages | Heading, description, email, availability, form | None | Publish public settings. Inbox stays private. | Section and form toggles | Show available contact channels | Design |
+| Social links | Profile / Settings | Labels and URLs | None | Publish normalized links | Per-link presence | Omit absent channels | Design |
+| CV | Profile / Settings | Shared CV record | PDF if download is enabled | Publish approved PDF URL | Presence of approved file | Hide download | Design |
+| Footer | Settings / Appearance | Copyright, social links, section visibility | None | Publish site settings | Section toggle | Omit empty links and optional text | Design |
+| Themes | Appearance / Settings | Default, enabled themes and motion | Optional sharing image and favicon separate | Save and publish validated theme settings | Enabled themes and accessibility preference | Keep at least one theme enabled | Design |
+
+## Proposed data model
+
+Use existing owner identity and centralized media assets. Store editable settings once and reference them from renderers. Record who owns every record. Owner profile and website settings are one-to-one with the portfolio. Website settings reference public SEO assets, profile links, shared availability and the public CV. Homepage sections belong to the website and carry stable keys, position and visibility. The featured entry references one eligible project with optional overrides.
+
+Projects have one-to-many revisions, ordered content blocks and media references. Project technologies is a many-to-many join with order. Technologies live once and can be referenced by marquee settings, pass selection, milestones and certifications. Journey milestones, education records and certifications belong to the portfolio and have independent ordering. A milestone may reference one related project. Certification-to-technology associations are many-to-many. Media assets have many usages and may be reused across owner records. Contact messages belong to the portfolio and have private read and archive state.
+
+Require meaningful titles and valid unique project slugs. Credentials require issuer and an approved file before publishing. Dates and results are optional when unconfirmed. Validate date ordering, links, allowed block content, media MIME and size, and publication eligibility on the server. Keep draft and published revisions distinct. Publish records and ordered children atomically and invalidate public caches after success. Check usage before replacing or deleting assets, including references from published revisions. Public storage or signed URLs may expose only approved media. Use owner-only RLS and storage policies, with server authorization on every owner request. Apply contact submission validation, rate limits and spam prevention. Render submitted content as escaped text. Password updates and recovery use Supabase Auth and approved redirect targets.
+
+## Prototype walkthroughs
+
+Start from the [desktop dashboard](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=84-354) or the [390 px sign-in](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2525).
+
+| Workflow | Connected Figma example |
+| --- | --- |
+| Create a project | [Project Files](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=86-599) → Create project → Project details → Case-study editor → Add block → Preview → Publish → [Project published](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=97-2264). |
+| Update the portfolio | [Profile](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=85-107) → edit biography → [Profile preview](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=97-2271) → publish → biography published. |
+| Add a certificate | [Certifications](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=95-2300) → upload sample → enter information → [Certificate preview](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=97-2301) → published. |
+| Manage a message | [Messages](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-1957) → open fictional inquiry → mark as read → archive. |
+| Change appearance | [Appearance](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2078) → choose Porcelain → [Theme preview](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=97-2351) → saved. |
+
+Shared patterns on the [interaction component board](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=97-2472) cover focus, status feedback, error recovery, filter/search, selection, pagination, reorder, uploads and confirmations. The [Media picker](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=97-2417) is shared across editor examples.
+
+Figma uses prepared example states. Runtime editing and validation, live dragging and keyboard reordering, upload progress, authentication, persistence, publishing, copy and mail actions, focus management and screen-reader behavior require development. Confirm final media limits and owner content before release.

@@ -19,7 +19,7 @@ Read my feedback and relevant design sticky notes. Duplicate the current version
 Use the reviewed Stage 2.5 Project Files and case-study layouts as the public reference. Read CMS.md for scope and the dashboard backlog.
 
 - Stage 3A covers the Git workflow, Behind the Screen, dashboard shell, owner sign-in, overview, Profile, Hero and ID Card, Project Files, modular case-study editing and Featured Project. Keep design documentation on `design/admin-dashboard`.
-- Run Stage 3B only when requested. Complete the deferred modules, responsive views, interaction states and final CMS design review listed in CMS.md. Extend the same Figma component system. Stop at design review before implementation.
+- Stage 3B extends the same Figma page with the remaining modules, responsive designs, interaction patterns and five prototype workflows. Use the Stage 3B links and implementation notes in CMS.md. Review the design before beginning the build stages.
 
 ## 5. Build approved pages
 

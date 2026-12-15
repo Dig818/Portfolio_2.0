@@ -11,6 +11,8 @@ This is a fresh multipage design and development portfolio with an owner-only CM
 
 ## Implementation
 
+Use CMS.md for the approved admin review references, public content coverage and proposed record relationships. Preserve the distinction between Figma walkthroughs and verified application behavior.
+
 Inspect existing conventions first. Suggested greenfield stack is Next.js App Router, TypeScript, Tailwind and Supabase for Postgres, Auth and Storage. Prefer native browser features for simple interactions. Add motion dependencies only where justified.
 
 Keep all public portfolio content editable. Enforce owner authorization server-side and with database and storage policies. Keep secrets server-side. Public reads must expose only published data and approved media. Protect drafts, previews and messages. Validate inputs. Save and publish without a code change or redeploy.

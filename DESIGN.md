@@ -150,6 +150,12 @@ The owner workspace uses Geist for interface text, Anton on the DK mark and port
 
 See [CMS.md](CMS.md) for screen links, publication rules, data and authorization requirements, and the Stage 3B backlog.
 
+### Stage 3B · Complete admin design for review
+
+The existing Stage 3 page now includes Technologies, Journey, Education, Certifications, Media Library, Messages, Appearance and Settings. The desktop shell keeps navigation visible while editors scroll. The phone shell uses a drawer and stacked records. Backstage variables, editable media placeholders and the Stage 3A controls carry through. [Admin page](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=81-2549) · [Mobile workspace](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2546)
+
+The five prototype workflows, content coverage, data relationships and implementation checks are recorded in [CMS.md](CMS.md). The public portfolio remains the preview reference.
+
 ## Interactive Backstage Pass
 
 ### Preferred stack
