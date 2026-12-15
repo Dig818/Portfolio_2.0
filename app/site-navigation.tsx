@@ -71,12 +71,12 @@ export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
   return (
     <>
       <aside className="desktop-rail" aria-label="Desktop navigation">
-        <a href="#intro" className="monogram" aria-label="DK, introduction">DK</a>
+        <a href="#intro" className="monogram" aria-label="DK, introduction"></a>
         <SectionLinks />
         <ThemePicker id="desktop-theme" theme={theme} onChange={changeTheme} desktop />
       </aside>
       <header className="mobile-header">
-        <a href="#intro" className="monogram" aria-label="DK, introduction">DK</a>
+        <a href="#intro" className="monogram" aria-label="DK, introduction"></a>
         <button ref={opener} className="menu-toggle" type="button" aria-label="Open menu"
           aria-haspopup="dialog" aria-controls="mobile-menu" onClick={() => dialog.current?.showModal()}>
           <span className="hamburger" aria-hidden="true" />
@@ -85,7 +85,7 @@ export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
       <dialog id="mobile-menu" ref={dialog} className="mobile-menu" aria-label="Navigation menu"
         onClose={() => opener.current?.focus()}>
         <div className="mobile-menu-header">
-          <span className="monogram" aria-hidden="true">DK</span>
+          <span className="monogram" aria-hidden="true" />
           <button className="menu-toggle" type="button" aria-label="Close menu"
             onClick={() => dialog.current?.close()}>
             <span className="close-mark" aria-hidden="true" />

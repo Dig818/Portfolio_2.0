@@ -195,3 +195,7 @@ The labeled Flip control reversibly rotates the pass 180° around its local vert
 ### Content and fallback
 
 Keep pass details, portrait, technology stack, availability and contact destination editable through the owner dashboard. Provide accessible HTML controls for mouse, touch and keyboard, preserve focus across the face change, and expose readable HTML alternatives for both faces. Provide a lightweight fallback for limited graphics performance and reduced motion. Reduced motion keeps the pass still and swaps faces immediately.
+
+### Hero fidelity checkpoint
+
+Continue homepage sections on `feature/hero`. The shared mask in `public/dk.svg` uses the outlined [Stage 1.7 DK](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=36-2062) with the ticket circle subtracted from the K. Regenerate the 16, 32 and 48 px favicon from this artwork when it changes. The pass name uses self-hosted Archivo Bold. Keep the pass at rest and the tool strip manually scrollable until their interactions ship.

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import "@fontsource/archivo/latin-700.css";
 import "@fontsource/anton/latin-400.css";
 import "@fontsource-variable/geist";
 import "@fontsource/ibm-plex-mono/latin-500.css";

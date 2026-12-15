@@ -8,13 +8,13 @@ function RestingPass() {
   return (
     <div className="pass-stage" aria-hidden="true">
       <div className="pass-assembly">
-        <div className="pass-strap"><span>DK</span><span>DK</span><span>DK</span></div>
+        <div className="pass-strap"><span /><span /><span /></div>
         <div className="pass-buckle" />
         <div className="pass-clip" />
         <div className="pass-card">
           <div className="pass-slot" />
           <div className="pass-identity">
-            <span className="pass-brand">DK</span>
+            <span className="pass-brand" />
             <div className="pass-portrait" />
           </div>
           <div className="pass-name">Digdarshan Khadka</div>
