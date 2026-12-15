@@ -1,0 +1,101 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { themes, themeCookieName, type Theme } from "./themes";
+
+const upcomingSections = ["Work", "About", "Journey", "Education", "Certificates", "Hire Me"];
+
+function SectionLinks({ close }: { close?: () => void }) {
+  return (
+    <nav aria-label="Portfolio sections">
+      <ul className="section-links">
+        <li><a href="#intro" aria-current="location" onClick={close}>Intro</a></li>
+        {upcomingSections.map((label) => (
+          <li key={label}><span aria-disabled="true">{label}</span></li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+function ThemePicker({ theme, onChange, id, desktop = false }: {
+  theme: Theme;
+  onChange: (theme: Theme) => void;
+  id: string;
+  desktop?: boolean;
+}) {
+  const selected = themes.find((entry) => entry.id === theme);
+  return (
+    <details className="theme-picker">
+      <summary>
+        <span className="theme-dot bg-accent" aria-hidden="true" />
+        <span>Theme</span>
+        <span className={desktop ? "sr-only" : "theme-current"}>{selected?.label}</span>
+        <span className="theme-expand" aria-hidden="true" />
+      </summary>
+      <fieldset aria-label="Color theme" className="theme-options">
+        {themes.map(({ id: value, label, swatch }) => (
+          <label key={value} className="theme-choice">
+            <input className="sr-only" type="radio" name={id} value={value}
+              checked={theme === value} onChange={() => onChange(value)} />
+            <span className="theme-dot" style={{ backgroundColor: swatch }} aria-hidden="true" />
+            <span>{label}</span>
+          </label>
+        ))}
+      </fieldset>
+    </details>
+  );
+}
+
+export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
+  const [theme, setTheme] = useState(initialTheme);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeForDesktop = () => {
+      if (desktop.matches) dialog.current?.close();
+    };
+    desktop.addEventListener("change", closeForDesktop);
+    return () => desktop.removeEventListener("change", closeForDesktop);
+  }, []);
+
+  function changeTheme(next: Theme) {
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    const secure = window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `${themeCookieName}=${next}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+  }
+
+  return (
+    <>
+      <aside className="desktop-rail" aria-label="Desktop navigation">
+        <a href="#intro" className="monogram" aria-label="DK, introduction">DK</a>
+        <SectionLinks />
+        <ThemePicker id="desktop-theme" theme={theme} onChange={changeTheme} desktop />
+      </aside>
+      <header className="mobile-header">
+        <a href="#intro" className="monogram" aria-label="DK, introduction">DK</a>
+        <button ref={opener} className="menu-toggle" type="button" aria-label="Open menu"
+          aria-haspopup="dialog" aria-controls="mobile-menu" onClick={() => dialog.current?.showModal()}>
+          <span className="hamburger" aria-hidden="true" />
+        </button>
+      </header>
+      <dialog id="mobile-menu" ref={dialog} className="mobile-menu" aria-label="Navigation menu"
+        onClose={() => opener.current?.focus()}>
+        <div className="mobile-menu-header">
+          <span className="monogram" aria-hidden="true">DK</span>
+          <button className="menu-toggle" type="button" aria-label="Close menu"
+            onClick={() => dialog.current?.close()}>
+            <span className="close-mark" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="mobile-menu-content">
+          <SectionLinks close={() => dialog.current?.close()} />
+          <ThemePicker id="mobile-theme" theme={theme} onChange={changeTheme} />
+        </div>
+      </dialog>
+    </>
+  );
+}

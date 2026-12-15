@@ -160,6 +160,24 @@ The five prototype workflows, content coverage, data relationships and implement
 
 The App Router preview consumes the approved Backstage, Porcelain, Forest, Bordeaux and Monochrome values from the same semantic color roles. Backstage is the default. Anton, Geist and IBM Plex Mono are served with the application. Shared layout tokens cover content width, page gutters, control height, borders and focus. The dashboard’s 46 px controls, 6 px control radius and 1 px borders inform the foundation. The preview’s fluid display size and gutters are foundation choices. The homepage layouts remain the source for the future hero and navigation.
 
+### Stage 4.2 · Backstage hero and navigation
+
+Ship the Stage 1.7 hero with the resting orange pass and existing theme roles. A same-site theme cookie lets the server render the visitor’s selected theme on reload. The mobile menu uses a modal dialog with a scrollable interior. The technology strip is manually scrollable at this stage.
+
+| Navigation | Planned target |
+| --- | --- |
+| Intro | `#intro` |
+| Work and View Work | `#featured-project`, with `#project-files` as the fallback |
+| About | `#about` for Behind the Screen |
+| Journey | `#journey` |
+| Education | `#education` |
+| Certificates | `#certifications` |
+| Hire Me and Get in Touch | `#contact` |
+
+Only Intro links to a mounted section. Keep the remaining items and hero CTAs unavailable until their destinations exist. The resting pass reserves its own layout space. Dragging, swinging and the 180° flip belong to the interactive pass stage.
+
+Add **Buy Me Momo** just above the footer in the later homepage and footer stage. Show a short message and an optional external support link. Hide the section until the owner enables it and supplies a valid external URL.
+
 ## Interactive Backstage Pass
 
 ### Preferred stack

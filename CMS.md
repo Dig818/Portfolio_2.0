@@ -43,6 +43,10 @@ Use keyboard-visible focus, labeled controls, status text as well as color, stat
 - Keep editor actions reachable on mobile. Provide keyboard-accessible **Move up** and **Move down** controls for case-study blocks, retain focus after moving a block, and announce its new position.
 - Give keyboard focus a visible ring and identify validation errors with explicit messages. Verify contrast and touch targets at actual screen sizes.
 
+## Buy Me Momo
+
+In the later homepage and footer stage, place this section immediately above the footer. Provide admin fields for visibility, heading, short message, button label and destination URL. Default visibility off. Render the section only when enabled with a valid external HTTPS destination. Show the optional link when a button label is present. Keep the content editable without a redeploy.
+
 ## Data and authorization
 
 Use Next.js App Router and TypeScript with Supabase PostgreSQL, Auth and Storage in development. Candidate records are profiles and links, hero and pass settings, projects and published revisions, ordered project blocks, ordered media attachments, featured settings, technologies, journey entries, education, certifications, website settings and messages.

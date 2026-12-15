@@ -1,46 +1,61 @@
-import { ThemePreview } from "./theme-preview";
+import { getRequestTheme } from "./request-theme";
+import { SiteNavigation } from "./site-navigation";
 
-const swatches = [
-  { name: "Surface", color: "border-control-border bg-surface" },
-  { name: "Panel", color: "border-control-border bg-panel" },
-  { name: "Ink", color: "border-transparent bg-ink" },
-  { name: "Accent", color: "border-transparent bg-accent" },
-  { name: "Media", color: "border-transparent bg-media-slot" },
-];
+const role = "UI/UX Designer & Web Developer";
+const tools = ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS", "Figma", "Python", "Django"];
 
-export default function FoundationPage() {
+function RestingPass() {
+  return (
+    <div className="pass-stage" aria-hidden="true">
+      <div className="pass-assembly">
+        <div className="pass-strap"><span>DK</span><span>DK</span><span>DK</span></div>
+        <div className="pass-buckle" />
+        <div className="pass-clip" />
+        <div className="pass-card">
+          <div className="pass-slot" />
+          <div className="pass-identity">
+            <span className="pass-brand">DK</span>
+            <div className="pass-portrait" />
+          </div>
+          <div className="pass-name">Digdarshan Khadka</div>
+          <div className="pass-role">{role}</div>
+          <div className="pass-stub">
+            <span className="pass-barcode" />
+            <span>PASS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default async function HomePage() {
+  const theme = await getRequestTheme();
   return (
     <>
-      <header className="border-b border-line">
-        <div className="foundation-content flex min-h-20 flex-wrap items-center justify-between gap-3 py-3">
-          <p className="text-sm font-semibold">Digdarshan Khadka</p>
-          <ThemePreview />
-        </div>
-      </header>
-      <main className="foundation-content grid gap-(--space-stack) py-(--space-section)">
-        <h1 className="font-display text-(length:--type-display) leading-(--leading-display) uppercase">
-          Portfolio foundation
-        </h1>
-        <p className="max-w-[55ch] text-muted">
-          Preview the portfolio’s typography, color roles, and controls. Backstage is the default theme.
-        </p>
-        <section
-          aria-labelledby="palette-title"
-          className="grid gap-(--space-stack) rounded-(--panel-radius) border border-line bg-panel p-(--space-stack)"
-        >
-          <h2 id="palette-title" className="text-lg font-semibold">Theme palette</h2>
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-5">
-            {swatches.map(({ name, color }) => (
-              <li key={name} className="min-w-0">
-                <div aria-hidden="true" className={`h-12 rounded-(--control-radius) border ${color}`} />
-                <span className="mt-2 block font-mono text-xs text-muted">{name}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="w-fit rounded-(--control-radius) bg-accent px-3 py-2 text-sm font-semibold text-on-accent">
-            Accent text contrast
-          </p>
+      <a href="#intro" className="skip-link">Skip to introduction</a>
+      <SiteNavigation initialTheme={theme} />
+      <main className="hero-shell" id="intro" tabIndex={-1}>
+        <section className="hero-grid" aria-labelledby="hero-title">
+          <div className="hero-copy">
+            <h1 id="hero-title" className="hero-title">
+              <span>Digdarshan</span>{" "}<span>Khadka</span>
+            </h1>
+            <p className="hero-role">{role}</p>
+            <p className="hero-location">Kathmandu, Nepal</p>
+            <div className="hero-actions">
+              <button type="button" disabled className="hero-primary">View Work <span aria-hidden="true">↗</span></button>
+              <button type="button" disabled className="hero-secondary">Get in Touch</button>
+            </div>
+            <p className="sr-only">Work and contact will be available when those sections open.</p>
+          </div>
+          <RestingPass />
         </section>
+        <div className="tools-strip" role="region" aria-label="Tools and technologies" tabIndex={0}>
+          <ul>
+            {tools.map((tool) => <li key={tool}><span aria-hidden="true" />{tool}</li>)}
+          </ul>
+        </div>
       </main>
     </>
   );

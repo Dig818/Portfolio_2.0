@@ -4,15 +4,17 @@ import "@fontsource/anton/latin-400.css";
 import "@fontsource-variable/geist";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./globals.css";
+import "./hero.css";
+import { getRequestTheme } from "./request-theme";
 
 export const metadata: Metadata = {
-  title: "Portfolio Foundation | Digdarshan Khadka",
-  description: "Typography and theme preview for Digdarshan Khadka’s portfolio.",
+  title: "Digdarshan Khadka | UI/UX Designer & Web Developer",
+  description: "Digdarshan Khadka, a UI/UX designer and web developer in Kathmandu, Nepal.",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-theme="backstage">
+    <html lang="en" data-theme={await getRequestTheme()}>
       <body>{children}</body>
     </html>
   );
