@@ -156,6 +156,10 @@ The existing Stage 3 page now includes Technologies, Journey, Education, Certifi
 
 The five prototype workflows, content coverage, data relationships and implementation checks are recorded in [CMS.md](CMS.md). The public portfolio remains the preview reference.
 
+### Stage 4 · Application foundation
+
+The App Router preview consumes the approved Backstage, Porcelain, Forest, Bordeaux and Monochrome values from the same semantic color roles. Backstage is the default. Anton, Geist and IBM Plex Mono are served with the application. Shared layout tokens cover content width, page gutters, control height, borders and focus. The dashboard’s 46 px controls, 6 px control radius and 1 px borders inform the foundation. The preview’s fluid display size and gutters are foundation choices. The homepage layouts remain the source for the future hero and navigation.
+
 ## Interactive Backstage Pass
 
 ### Preferred stack

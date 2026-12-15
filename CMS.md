@@ -37,6 +37,12 @@ The 1440 px desktop prototype keeps the sidebar and top bar visible while the wo
 
 Use keyboard-visible focus, labeled controls, status text as well as color, status announcements, and confirmation dialogs that return focus to the initiating control. Keep published and draft ordering separate where editorial changes need review.
 
+## Admin implementation acceptance criteria
+
+- Label **View live site**, **Preview draft**, **Save draft** and **Publish** distinctly. The live site shows the published revision, draft preview stays private, saving preserves draft edits, and publishing updates the public revision.
+- Keep editor actions reachable on mobile. Provide keyboard-accessible **Move up** and **Move down** controls for case-study blocks, retain focus after moving a block, and announce its new position.
+- Give keyboard focus a visible ring and identify validation errors with explicit messages. Verify contrast and touch targets at actual screen sizes.
+
 ## Data and authorization
 
 Use Next.js App Router and TypeScript with Supabase PostgreSQL, Auth and Storage in development. Candidate records are profiles and links, hero and pass settings, projects and published revisions, ordered project blocks, ordered media attachments, featured settings, technologies, journey entries, education, certifications, website settings and messages.

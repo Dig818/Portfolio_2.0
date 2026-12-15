@@ -1,0 +1,90 @@
+/* Portfolio semantic colors from the five approved Figma modes. */
+:root,
+[data-theme="backstage"] {
+  color-scheme: dark;
+  --palette-surface: #201929;
+  --palette-ink: #e2d4ff;
+  --palette-muted: #bdb0d0;
+  --palette-accent: #ff6433;
+  --palette-panel: #271f31;
+  --palette-line: #514559;
+  --palette-media-slot: #e6dcd4;
+  --palette-on-accent: #24182b;
+  --palette-control-border: #887897;
+}
+
+[data-theme="porcelain"] {
+  color-scheme: light;
+  --palette-surface: #f8f7f2;
+  --palette-ink: #191919;
+  --palette-muted: #595956;
+  --palette-accent: #2855e7;
+  --palette-panel: #efeee8;
+  --palette-line: #cac7bd;
+  --palette-media-slot: #e6e2da;
+  --palette-on-accent: #ffffff;
+  --palette-control-border: #858179;
+}
+
+[data-theme="forest"] {
+  color-scheme: dark;
+  --palette-surface: #14221d;
+  --palette-ink: #eff1dc;
+  --palette-muted: #b5c2ac;
+  --palette-accent: #ffe45c;
+  --palette-panel: #1f3128;
+  --palette-line: #49584c;
+  --palette-media-slot: #d5dbce;
+  --palette-on-accent: #14221d;
+  --palette-control-border: #738577;
+}
+
+[data-theme="bordeaux"] {
+  color-scheme: light;
+  --palette-surface: #f5e8e5;
+  --palette-ink: #421829;
+  --palette-muted: #74505c;
+  --palette-accent: #ad2850;
+  --palette-panel: #efe0db;
+  --palette-line: #ceb3b7;
+  --palette-media-slot: #e7d8d0;
+  --palette-on-accent: #ffffff;
+  --palette-control-border: #986b79;
+}
+
+[data-theme="monochrome"] {
+  color-scheme: dark;
+  --palette-surface: #111111;
+  --palette-ink: #f5f5f5;
+  --palette-muted: #bbbbbb;
+  --palette-accent: #ffffff;
+  --palette-panel: #1c1c1c;
+  --palette-line: #515151;
+  --palette-media-slot: #d8d8d8;
+  --palette-on-accent: #111111;
+  --palette-control-border: #777777;
+}
+
+:root {
+  --space-compact: 0.5rem;
+  --space-group: 0.75rem;
+  --space-stack: 1.5rem;
+  --space-section: clamp(2.5rem, 6vw, 5rem);
+  --page-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --page-width: 90rem;
+  --content-width: 72.5rem;
+  --public-rail-width: 9.5rem;
+  --admin-rail-width: 13.5rem;
+  --control-height: 2.875rem;
+  --control-radius: 0.375rem;
+  --panel-radius: 0.5rem;
+  --border-width: 1px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --type-display: clamp(2.75rem, 8vw, 5rem);
+  --type-title: 2.125rem;
+  --type-body: 1rem;
+  --type-label: 0.875rem;
+  --leading-display: 1.05;
+  --leading-body: 1.55;
+}
