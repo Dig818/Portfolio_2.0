@@ -12,9 +12,10 @@
   padding: 0.75rem;
   color: var(--palette-on-accent);
   background: var(--palette-accent);
+  clip-path: inset(50%);
   transform: translateY(-160%);
 }
-.skip-link:focus { transform: translateY(0); }
+.skip-link:focus { clip-path: none; transform: translateY(0); }
 
 .desktop-rail { display: none; }
 .monogram {
@@ -179,31 +180,56 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   width: var(--pass-width);
   height: calc(var(--lanyard-length) + var(--pass-width) * 1.24);
   position: relative;
-  transform-origin: 50% 0;
-  transform: rotate(var(--rest-angle));
+  pointer-events: none;
   translate: 1rem 0;
   container-type: inline-size;
 }
 .pass-strap {
   position: absolute;
-  z-index: 1;
-  inset: 0 auto auto 50%;
-  translate: -50% 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  align-items: center;
-  width: 12cqw;
-  height: calc(var(--lanyard-length) - 1.2rem);
-  background: linear-gradient(90deg, #322737 0%, #4a3b4e 48%, #392d3d 90%);
-  border: 1px solid #786a80;
-  border-inline-style: double;
+  left: 50%;
   color: #ae9eb6;
 }
+/* Keep the server-rendered ticket attached until its first measurement. */
+.pass-assembly:not([style]) {
+  transform-origin: 50% 0;
+  transform: rotate(var(--rest-angle));
+}
+.pass-assembly:not([style]) .pass-strap {
+  translate: -50% 0;
+  height: calc(var(--lanyard-length) - 1.2rem);
+  width: 12cqw;
+  background: #413347;
+}
+.pass-assembly:not([style]) .pass-strap span { display: none; }
+.pass-strap svg { display: block; overflow: visible; stroke: #786a80; stroke-width: 12cqw; }
+.strap-weave { stroke: #413347; stroke-width: calc(12cqw - 2px); }
+.strap-thread { stroke: #493b4e; stroke-width: calc(12cqw - 9px); }
+.pass-strap span { position: absolute; top: 0; left: 0; translate: -50% -50%; }
+.pass-hardware, .pass-perspective {
+  position: absolute;
+  top: var(--lanyard-length);
+  width: 100%;
+  transform-origin: 50% 0;
+  transform: translate(var(--dx, 0px), calc(var(--dy, var(--lanyard-length)) - var(--lanyard-length))) rotate(var(--tilt, 0rad));
+}
+.pass-hardware { z-index: 2; }
+.pass-clip { transition: transform 780ms cubic-bezier(.38,.02,.25,1.12); }
+.pass-hardware[data-back="true"] .pass-clip { transform: perspective(160px) rotateY(180deg); }
+.pass-hardware::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 2px);
+  top: -1.15rem;
+  width: 4px;
+  height: 2.5rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #998c9b, #efe4ed);
+}
+
 .pass-buckle {
   position: absolute;
   z-index: 2;
-  top: calc(var(--lanyard-length) - 2.6rem);
+  top: -2.6rem;
   left: 50%;
   translate: -50% 0;
   width: 1.8rem;
@@ -224,7 +250,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 .pass-clip {
   position: absolute;
   z-index: 3;
-  top: calc(var(--lanyard-length) - 1.15rem);
+  top: -1.15rem;
   left: 50%;
   translate: -50% 0;
   width: 0.94rem;
@@ -272,7 +298,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   inset: auto 0 0;
   display: flex;
   align-items: center;
-  gap: 7cqw;
+  justify-content: space-between;
   padding: 8cqw 6cqw 5cqw;
   border-top: 1px dashed #812d24;
   font: 4cqw/1 var(--font-mono);
@@ -288,7 +314,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 .pass-stub::before { left: -1px; border-radius: 0 999px 999px 0; }
 .pass-stub::after { right: -1px; border-radius: 999px 0 0 999px; }
 .pass-barcode {
-  width: 61cqw;
+  width: 56cqw;
   height: 10cqw;
   background: repeating-linear-gradient(90deg,#24182b 0 1px,transparent 1px 3px,#24182b 3px 5px,transparent 5px 6px,#24182b 6px 7px,transparent 7px 10px,#24182b 10px 13px,transparent 13px 14px,#24182b 14px 15px,transparent 15px 19px);
 }
@@ -356,29 +382,42 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 
 }
 
-/* The fixed anchor and pendulum parent are independent of the local flip. */
-.interactive-pass .pass-assembly { transform: rotate(calc(var(--rest-angle) + var(--swing, 0deg))); }
-.pass-perspective { position: absolute; top: var(--lanyard-length); width: 100%; aspect-ratio: 320 / 393; perspective: 1100px; perspective-origin: 50% 5%; touch-action: pan-y; cursor: grab; user-select: none; }
+.pass-perspective {
+  display: block;
+  pointer-events: auto;
+  aspect-ratio: 320 / 393;
+  perspective: 1650px;
+  perspective-origin: 50% 6%;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  text-align: left;
+  border-radius: 5.5cqw;
+  -webkit-touch-callout: none;
+}
+.pass-perspective:focus-visible { outline-offset: 6px; }
+.pass-flip { font: 600 5.1cqw/1 var(--font-sans); margin-right: 5cqw; }
+.pass-name, .pass-role, .pass-availability, .pass-availability span,
+.pass-back-tools, .pass-back strong, .pass-back b { display: block; }
 .pass-perspective:active { cursor: grabbing; }
-.pass-rotor { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 780ms cubic-bezier(.3,.05,.2,1.04); }
+.pass-rotor { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 780ms cubic-bezier(.38,.02,.25,1.12); }
 .pass-rotor[data-back="true"] { transform: rotateY(180deg); }
 .pass-rotor .pass-card { top: 0; height: 100%; backface-visibility: hidden; box-shadow: 2px 3px 0 #a9361a; }
 .pass-front { transform: translateZ(2px); }
-.pass-back { transform: rotateY(180deg) translateZ(2px); font-size: 4.4cqw; line-height: 1.4; }
-.pass-back h2 { font-size: 7.5cqw; font-weight: 650; letter-spacing: -.03em; }
+.pass-back { transform: rotateY(180deg) translateZ(2px); font-size: 4.85cqw; line-height: 1.4; }
+.pass-back strong { font-size: 7.5cqw; font-weight: 650; letter-spacing: -.03em; }
 .pass-back-tools { margin-top: 4cqw; padding-top: 4cqw; border-top: 1px solid #812d24; }
-.pass-back h3 { font-weight: 650; margin-bottom: 1cqw; }
+.pass-back b { font-weight: 650; margin-bottom: 1cqw; }
 .pass-availability { margin-top: 5cqw; }
-.pass-contact { margin-top: 5cqw; padding: 2.5cqw 4cqw; background: var(--pass-ink); color: var(--pass-orange); border-radius: 4px; font-weight: 600; }
+.pass-contact { display: inline-block; margin-top: 4cqw; padding: 2.5cqw 4cqw; background: var(--pass-ink); color: var(--pass-orange); border-radius: 4px; font-weight: 600; }
 .pass-edge { position: absolute; top: 4%; width: 4px; height: 92%; background: #b3351a; border-left: 1px solid #ffad8d; }
 .pass-edge-left { left: -2px; transform: rotateY(90deg); }
 .pass-edge-right { right: -2px; transform: rotateY(90deg); }
-.pass-controls { position: relative; z-index: 4; display: flex; align-items: center; gap: 10px; margin: 16px 0 10px; font-size: 12px; }
-.pass-controls button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--palette-control-border); border-radius: 6px; cursor: pointer; font-size: 14px; }
-.pass-drag-hint { color: var(--palette-muted); }
+@supports not (transform-style: preserve-3d) {
+  .pass-rotor, .pass-rotor[data-back], .pass-rotor .pass-card { transform: none; }
+  .pass-edge, [data-back="true"] .pass-front, [data-back="false"] .pass-back { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .interactive-pass .pass-assembly { transform: rotate(var(--rest-angle)); }
-  .pass-rotor { transition: none; }
-  .pass-perspective { cursor: default; }
-  .pass-drag-hint { display: none; }
+  .pass-rotor, .pass-clip { transition: none; }
+  .pass-perspective { cursor: pointer; touch-action: pan-y; }
 }
