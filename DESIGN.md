@@ -209,3 +209,7 @@ The existing DOM faces and CSS perspective remain readable without WebGL. The lo
 Use `passContent` for the future published CMS data. Get in Touch is printed artwork until the contact stage. Keep one activation target on the card. The technology strip and entrance sequence remain separate work.
 
 Checked Edge at 1440, 390 and 360 px, including simulated touch, keyboard, both release directions, lifting, scrolling beside the ticket, cancellation, resize, repeated flips and settling. Review touch feel on physical phones and WebKit rendering before release.
+
+### Pass palettes and desktop theme selector
+
+The pass now follows the active theme on both faces. Keep Backstage orange and use the semantic accent and on-accent pair for the other palettes. Derive the strap from the surface and ink. Theme changes only update paint, preserving the ongoing drag, swing and flip. The desktop picker opens above its trigger with separate swatch, name and checkmark columns. Escape returns focus to the trigger.

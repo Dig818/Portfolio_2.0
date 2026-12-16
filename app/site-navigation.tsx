@@ -25,8 +25,32 @@ function ThemePicker({ theme, onChange, id, desktop = false }: {
   desktop?: boolean;
 }) {
   const selected = themes.find((entry) => entry.id === theme);
+  const picker = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    if (!desktop) return;
+    function dismiss(event: Event) {
+      const menu = picker.current;
+      if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) {
+        menu.open = false;
+      }
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, [desktop]);
+
   return (
-    <details className="theme-picker">
+    <details className="theme-picker" ref={picker}
+      onKeyDown={desktop ? (event) => {
+        if (event.key === "Escape") {
+          event.currentTarget.open = false;
+          event.currentTarget.querySelector("summary")?.focus();
+        }
+      } : undefined}>
       <summary>
         <span className="theme-dot bg-accent" aria-hidden="true" />
         <span>Theme</span>

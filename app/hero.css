@@ -1,8 +1,31 @@
 :root {
   --hero-inset: clamp(2rem, 4.45vw, 4rem);
-  --pass-orange: #ff6433;
+}
+
+/* Shared ink and paper keep both ticket faces and the inverted contact imprint in sync. */
+.pass-stage {
+  --pass-paper: var(--palette-accent);
+  --pass-ink: var(--palette-on-accent);
+  --pass-portrait: var(--palette-media-slot);
+  --pass-rule: color-mix(in srgb, var(--pass-ink) 65%, var(--pass-paper));
+  --pass-edge: color-mix(in srgb, var(--pass-paper) 63%, black);
+  --pass-glint: color-mix(in srgb, var(--pass-paper) 55%, white);
+  --strap: color-mix(in srgb, var(--palette-surface) 76%, var(--palette-ink));
+  --thread: color-mix(in srgb, var(--strap) 91%, var(--palette-ink));
+  --stitch: var(--palette-control-border);
+  --woven-mark: var(--palette-muted);
+}
+
+[data-theme="backstage"] .pass-stage {
   --pass-ink: #251827;
   --pass-portrait: #dbd4cc;
+  --pass-rule: #812d24;
+  --pass-edge: #a9361a;
+  --pass-glint: #ff9a74;
+  --strap: #413347;
+  --thread: #493b4e;
+  --stitch: #786a80;
+  --woven-mark: #ae9eb6;
 }
 
 .skip-link {
@@ -187,7 +210,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 .pass-strap {
   position: absolute;
   left: 50%;
-  color: #ae9eb6;
+  color: var(--woven-mark);
 }
 /* Keep the server-rendered ticket attached until its first measurement. */
 .pass-assembly:not([style]) {
@@ -198,12 +221,12 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   translate: -50% 0;
   height: calc(var(--lanyard-length) - 1.2rem);
   width: 12cqw;
-  background: #413347;
+  background: var(--strap);
 }
 .pass-assembly:not([style]) .pass-strap span { display: none; }
-.pass-strap svg { display: block; overflow: visible; stroke: #786a80; stroke-width: 12cqw; }
-.strap-weave { stroke: #413347; stroke-width: calc(12cqw - 2px); }
-.strap-thread { stroke: #493b4e; stroke-width: calc(12cqw - 9px); }
+.pass-strap svg { display: block; overflow: visible; stroke: var(--stitch); stroke-width: 12cqw; }
+.strap-weave { stroke: var(--strap); stroke-width: calc(12cqw - 2px); }
+.strap-thread { stroke: var(--thread); stroke-width: calc(12cqw - 9px); }
 .pass-strap span { position: absolute; top: 0; left: 0; translate: -50% -50%; }
 .pass-hardware, .pass-perspective {
   position: absolute;
@@ -234,8 +257,8 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   translate: -50% 0;
   width: 1.8rem;
   height: 1.5rem;
-  border: 1px solid #625568;
-  background: #47384c;
+  border: 1px solid var(--stitch);
+  background: var(--thread);
   border-radius: 3px;
 }
 .pass-buckle::before {
@@ -266,11 +289,11 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   width: 100%;
   aspect-ratio: 320 / 393;
   padding: 14.4cqw 6cqw 4cqw;
-  border: 1px solid #ff9a74;
+  border: 1px solid var(--pass-glint);
   border-radius: 5.5cqw;
-  background: var(--pass-orange);
+  background: var(--pass-paper);
   color: var(--pass-ink);
-  box-shadow: 2px 4px 0 #a9361a, 5px 12px 24px #17121e39;
+  box-shadow: 2px 4px 0 var(--pass-edge), 5px 12px 24px #17121e39;
 }
 .pass-slot {
   position: absolute;
@@ -280,7 +303,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   width: 20cqw;
   height: 4cqw;
   border-radius: 999px;
-  border: 1px solid #ffb59a;
+  border: 1px solid var(--pass-glint);
   background: var(--pass-ink);
 }
 .pass-identity { display: grid; grid-template-columns: 32.8cqw 45.625cqw; gap: 8.75cqw; align-items: stretch; }
@@ -300,7 +323,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   align-items: center;
   justify-content: space-between;
   padding: 8cqw 6cqw 5cqw;
-  border-top: 1px dashed #812d24;
+  border-top: 1px dashed var(--pass-rule);
   font: 4cqw/1 var(--font-mono);
 }
 .pass-stub::before, .pass-stub::after {
@@ -316,7 +339,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 .pass-barcode {
   width: 56cqw;
   height: 10cqw;
-  background: repeating-linear-gradient(90deg,#24182b 0 1px,transparent 1px 3px,#24182b 3px 5px,transparent 5px 6px,#24182b 6px 7px,transparent 7px 10px,#24182b 10px 13px,transparent 13px 14px,#24182b 14px 15px,transparent 15px 19px);
+  background: repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px,currentColor 3px 5px,transparent 5px 6px,currentColor 6px 7px,transparent 7px 10px,currentColor 10px 13px,transparent 13px 14px,currentColor 14px 15px,transparent 15px 19px);
 }
 
 .tools-strip { overflow-x: auto; border-block: var(--border-width) solid var(--palette-line); }
@@ -340,18 +363,48 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
     flex-direction: column;
     position: fixed;
     inset: 0 auto 0 0;
-    overflow-y: auto;
+    z-index: 3;
     width: var(--public-rail-width);
     border-inline-end: var(--border-width) solid var(--palette-line);
-    padding: 1.7rem 0.8rem 3.75rem;
+    padding: 1.7rem 0.8rem 2rem;
   }
   .desktop-rail .monogram { align-self: start; margin-inline-start: 1rem; margin-top: 0.25rem; }
   .desktop-rail .monogram::before { width: 61px; }
-  .desktop-rail nav { margin-block: clamp(2rem, 17vh, 9.75rem) 1.5rem; }
+  .desktop-rail nav { overflow-y: auto; padding: 5px; margin-inline: -5px; margin-block: clamp(2rem, 17vh, 9.75rem) 1.5rem; }
   .desktop-rail .section-links { margin-inline-start: 0.9rem; font-size: 1.0625rem; }
   .desktop-rail .section-links a, .desktop-rail .section-links li > span { padding-block: 0.55rem; }
   .desktop-rail .theme-picker { margin-top: auto; }
-  .desktop-rail .theme-options { grid-template-columns: minmax(0,1fr); }
+  .desktop-rail .theme-expand { margin-left: auto; }
+  .desktop-rail .theme-options {
+    position: absolute;
+    bottom: calc(100% + 0.625rem);
+    left: 0;
+    width: 12rem;
+    max-height: calc(100dvh - 8rem);
+    overflow-y: auto;
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    border: 1px solid var(--palette-line);
+    border-radius: 0.625rem;
+    background: var(--palette-panel);
+    box-shadow: 0 8px 24px #0002;
+  }
+  .desktop-rail .theme-choice {
+    display: grid;
+    grid-template-columns: 1rem 1fr 1rem;
+    gap: 0.75rem;
+    padding-inline: 0.75rem;
+    border-color: transparent;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .desktop-rail .theme-choice:hover,
+  .desktop-rail .theme-choice:has(:checked) {
+    background: var(--palette-surface);
+    border-color: var(--palette-line);
+  }
+  .desktop-rail .theme-choice:has(:focus-visible) { outline-color: var(--palette-ink); }
   .hero-shell { margin-inline-start: var(--public-rail-width); }
   .hero-grid {
     display: grid;
@@ -402,15 +455,15 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 .pass-perspective:active { cursor: grabbing; }
 .pass-rotor { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 780ms cubic-bezier(.38,.02,.25,1.12); }
 .pass-rotor[data-back="true"] { transform: rotateY(180deg); }
-.pass-rotor .pass-card { top: 0; height: 100%; backface-visibility: hidden; box-shadow: 2px 3px 0 #a9361a; }
+.pass-rotor .pass-card { top: 0; height: 100%; backface-visibility: hidden; box-shadow: 2px 3px 0 var(--pass-edge); }
 .pass-front { transform: translateZ(2px); }
 .pass-back { transform: rotateY(180deg) translateZ(2px); font-size: 4.85cqw; line-height: 1.4; }
 .pass-back strong { font-size: 7.5cqw; font-weight: 650; letter-spacing: -.03em; }
-.pass-back-tools { margin-top: 4cqw; padding-top: 4cqw; border-top: 1px solid #812d24; }
+.pass-back-tools { margin-top: 4cqw; padding-top: 4cqw; border-top: 1px solid var(--pass-rule); }
 .pass-back b { font-weight: 650; margin-bottom: 1cqw; }
 .pass-availability { margin-top: 5cqw; }
-.pass-contact { display: inline-block; margin-top: 4cqw; padding: 2.5cqw 4cqw; background: var(--pass-ink); color: var(--pass-orange); border-radius: 4px; font-weight: 600; }
-.pass-edge { position: absolute; top: 4%; width: 4px; height: 92%; background: #b3351a; border-left: 1px solid #ffad8d; }
+.pass-contact { display: inline-block; margin-top: 4cqw; padding: 2.5cqw 4cqw; background: var(--pass-ink); color: var(--pass-paper); border-radius: 4px; font-weight: 600; }
+.pass-edge { position: absolute; top: 4%; width: 4px; height: 92%; background: var(--pass-edge); border-left: 1px solid var(--pass-glint); }
 .pass-edge-left { left: -2px; transform: rotateY(90deg); }
 .pass-edge-right { right: -2px; transform: rotateY(90deg); }
 @supports not (transform-style: preserve-3d) {
