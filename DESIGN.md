@@ -199,3 +199,13 @@ Keep pass details, portrait, technology stack, availability and contact destinat
 ### Hero fidelity checkpoint
 
 Continue homepage sections on `feature/hero`. The shared mask in `public/dk.svg` uses the outlined [Stage 1.7 DK](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=36-2062) with the ticket circle subtracted from the K. Regenerate the 16, 32 and 48 px favicon from this artwork when it changes. The pass name uses self-hosted Archivo Bold. Keep the pass at rest and the tool strip manually scrollable until their interactions ship.
+
+### Stage 4.3 · Interactive pass
+
+The homepage continues on feature/hero. Start with the existing DOM artwork, a damped angular pendulum and CSS perspective as approved for this stage. No graphics dependencies were needed. The parent rotates around the lanyard anchor and the card independently rotates around its local vertical axis over 780 ms. Two surfaces and 4 px side geometry retain readable back text and a visible edge. The rectangular card envelope constrains travel even when the card is edge-on.
+
+The published CMS adapter can eventually supply the serializable passContent fields in app/interactive-pass.tsx. The front retains the original DK SVG and neutral portrait. The back uses the approved Kathmandu location, tools and availability. Get in Touch remains unavailable until the contact section exists.
+
+The Flip button is stationary below the pass so keyboard focus remains stable while it swings. Dragging never invokes flip. Horizontal pointer gestures control swing and vertical touch gestures retain native scrolling. Reduced motion disables swing and transitions, including preference changes during use. Inactive faces are inert and hidden from accessibility APIs. Motion cancels on unmount and resets on resize.
+
+Verified the production build in Edge at 360, 390 and 1440 px in Backstage and Porcelain. Checks cover release from both directions, flips during swing, repeated reversals, Enter and Space, face accessibility, native vertical touch scrolling, reduced motion and page overflow. Captured front, edge and back states and a local motion recording. Review real-device touch feel and Safari rendering before release. The DOM lanyard rotates as a connected strap, with no independently deforming cloth or physical joints. Entrance drop remains deferred.

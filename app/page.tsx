@@ -1,33 +1,9 @@
+import { InteractivePass } from "./interactive-pass";
 import { getRequestTheme } from "./request-theme";
 import { SiteNavigation } from "./site-navigation";
 
 const role = "UI/UX Designer & Web Developer";
 const tools = ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS", "Figma", "Python", "Django"];
-
-function RestingPass() {
-  return (
-    <div className="pass-stage" aria-hidden="true">
-      <div className="pass-assembly">
-        <div className="pass-strap"><span /><span /><span /></div>
-        <div className="pass-buckle" />
-        <div className="pass-clip" />
-        <div className="pass-card">
-          <div className="pass-slot" />
-          <div className="pass-identity">
-            <span className="pass-brand" />
-            <div className="pass-portrait" />
-          </div>
-          <div className="pass-name">Digdarshan Khadka</div>
-          <div className="pass-role">{role}</div>
-          <div className="pass-stub">
-            <span className="pass-barcode" />
-            <span>PASS</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default async function HomePage() {
   const theme = await getRequestTheme();
@@ -49,7 +25,7 @@ export default async function HomePage() {
             </div>
             <p className="sr-only">Work and contact will be available when those sections open.</p>
           </div>
-          <RestingPass />
+          <InteractivePass />
         </section>
         <div className="tools-strip" role="region" aria-label="Tools and technologies" tabIndex={0}>
           <ul>
