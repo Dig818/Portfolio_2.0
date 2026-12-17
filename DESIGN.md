@@ -213,3 +213,9 @@ Checked Edge at 1440, 390 and 360 px, including simulated touch, keyboard, both 
 ### Pass palettes and desktop theme selector
 
 The pass now follows the active theme on both faces. Keep Backstage orange and use the semantic accent and on-accent pair for the other palettes. Derive the strap from the surface and ink. Theme changes only update paint, preserving the ongoing drag, swing and flip. The desktop picker opens above its trigger with separate swatch, name and checkmark columns. Escape returns focus to the trigger.
+
+### Public homepage review
+
+Work links to Featured Project and remains active through Project Files. The three expandable notes cover this portfolio and its pass and theme studies. Replace them with owner-approved projects when case-study routes exist. The Journey entries describe this build. Education uses the confirmed degree only. Portrait and certificate media remain placeholders.
+
+Use the native dialog, disclosures and radios alongside the existing pass simulation. The tool strip pauses in place and becomes manually scrollable for reduced motion. The hero contour SVG is original. Contact copies an inquiry locally until a destination and private inbox are available. Support requires visibility, a button label and a valid HTTPS URL.

@@ -6,6 +6,7 @@ import "@fontsource-variable/geist";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./globals.css";
 import "./hero.css";
+import "./homepage.css";
 import { getRequestTheme } from "./request-theme";
 
 export const metadata: Metadata = {

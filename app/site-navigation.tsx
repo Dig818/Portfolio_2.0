@@ -3,15 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { themes, themeCookieName, type Theme } from "./themes";
 
-const upcomingSections = ["Work", "About", "Journey", "Education", "Certificates", "Hire Me"];
+const destinations = [
+  ["intro", "Intro"], ["featured-project", "Work"], ["about", "About"],
+  ["journey", "Journey"], ["education", "Education"], ["certificates", "Certificates"], ["contact", "Hire Me"],
+];
 
-function SectionLinks({ close }: { close?: () => void }) {
+function SectionLinks({ active, close }: { active: string; close?: () => void }) {
   return (
     <nav aria-label="Portfolio sections">
       <ul className="section-links">
-        <li><a href="#intro" aria-current="location" onClick={close}>Intro</a></li>
-        {upcomingSections.map((label) => (
-          <li key={label}><span aria-disabled="true">{label}</span></li>
+        {destinations.map(([id, label]) => (
+          <li key={id}><a href={`#${id}`} aria-current={id === active ? "location" : undefined}
+            onClick={close}>{label}</a></li>
         ))}
       </ul>
     </nav>
@@ -53,8 +56,8 @@ function ThemePicker({ theme, onChange, id, desktop = false }: {
       } : undefined}>
       <summary>
         <span className="theme-dot bg-accent" aria-hidden="true" />
-        <span>Theme</span>
-        <span className={desktop ? "sr-only" : "theme-current"}>{selected?.label}</span>
+        <span className={desktop ? "sr-only" : undefined}>Theme</span>
+        <span className={desktop ? "desktop-current" : "theme-current"}>{selected?.label}</span>
         <span className="theme-expand" aria-hidden="true" />
       </summary>
       <fieldset aria-label="Color theme" className="theme-options">
@@ -73,8 +76,28 @@ function ThemePicker({ theme, onChange, id, desktop = false }: {
 
 export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
   const [theme, setTheme] = useState(initialTheme);
+  const [active, setActive] = useState("intro");
+  useEffect(() => {
+    const sections = destinations.map(([id]) => document.getElementById(id)!);
+    const timeline = document.querySelector<HTMLElement>(".timeline")!;
+    function update() {
+      const current = sections.filter(el => el.getBoundingClientRect().top <= innerHeight * .35).pop();
+      setActive(innerHeight + scrollY >= document.documentElement.scrollHeight - 2 ? "contact" : current?.id ?? "intro");
+      const box = timeline.getBoundingClientRect();
+      const progress = (innerHeight * .6 - box.top) / box.height;
+      timeline.style.setProperty("--progress", Math.max(0, Math.min(1, progress)) + "");
+      Array.from(timeline.children).forEach(item =>
+        item.classList.toggle("reached", item.getBoundingClientRect().top <= innerHeight * .6));
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
   const dialog = useRef<HTMLDialogElement>(null);
-  const opener = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 64rem)");
@@ -96,18 +119,17 @@ export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
     <>
       <aside className="desktop-rail" aria-label="Desktop navigation">
         <a href="#intro" className="monogram" aria-label="DK, introduction"></a>
-        <SectionLinks />
+        <SectionLinks active={active} />
         <ThemePicker id="desktop-theme" theme={theme} onChange={changeTheme} desktop />
       </aside>
       <header className="mobile-header">
         <a href="#intro" className="monogram" aria-label="DK, introduction"></a>
-        <button ref={opener} className="menu-toggle" type="button" aria-label="Open menu"
+        <button className="menu-toggle" type="button" aria-label="Open menu"
           aria-haspopup="dialog" aria-controls="mobile-menu" onClick={() => dialog.current?.showModal()}>
           <span className="hamburger" aria-hidden="true" />
         </button>
       </header>
-      <dialog id="mobile-menu" ref={dialog} className="mobile-menu" aria-label="Navigation menu"
-        onClose={() => opener.current?.focus()}>
+      <dialog id="mobile-menu" ref={dialog} className="mobile-menu" aria-label="Navigation menu">
         <div className="mobile-menu-header">
           <span className="monogram" aria-hidden="true" />
           <button className="menu-toggle" type="button" aria-label="Close menu"
@@ -116,7 +138,7 @@ export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
           </button>
         </div>
         <div className="mobile-menu-content">
-          <SectionLinks close={() => dialog.current?.close()} />
+          <SectionLinks active={active} close={() => dialog.current?.close()} />
           <ThemePicker id="mobile-theme" theme={theme} onChange={changeTheme} />
         </div>
       </dialog>
