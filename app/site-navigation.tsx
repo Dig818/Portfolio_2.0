@@ -1,17 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { themes, themeCookieName, type Theme } from "./themes";
 
 const destinations = [
   ["intro", "Intro"], ["featured-project", "Work"], ["about", "About"],
-  ["journey", "Journey"], ["education", "Education"], ["certificates", "Certificates"], ["contact", "Hire Me"],
+  ["journey", "Journey"], ["contact", "Hire Me"],
 ];
 
 function SectionLinks({ active, close }: { active: string; close?: () => void }) {
   return (
     <nav aria-label="Portfolio sections">
-      <ul className="section-links">
+      <ul className="section-links" style={{ "--current": destinations.findIndex(([id]) => id === active) } as React.CSSProperties}>
         {destinations.map(([id, label]) => (
           <li key={id}><a href={`#${id}`} aria-current={id === active ? "location" : undefined}
             onClick={close}>{label}</a></li>
@@ -77,10 +79,12 @@ function ThemePicker({ theme, onChange, id, desktop = false }: {
 export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
   const [theme, setTheme] = useState(initialTheme);
   const [active, setActive] = useState("intro");
-  useEffect(() => {
+  const [compact, setCompact] = useState(false);
+  useGSAP(() => {
     const sections = destinations.map(([id]) => document.getElementById(id)!);
     const timeline = document.querySelector<HTMLElement>(".timeline")!;
     function update() {
+      setCompact(scrollY > 64);
       const current = sections.filter(el => el.getBoundingClientRect().top <= innerHeight * .35).pop();
       setActive(innerHeight + scrollY >= document.documentElement.scrollHeight - 2 ? "contact" : current?.id ?? "intro");
       const box = timeline.getBoundingClientRect();
@@ -89,13 +93,8 @@ export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
       Array.from(timeline.children).forEach(item =>
         item.classList.toggle("reached", item.getBoundingClientRect().top <= innerHeight * .6));
     }
+    ScrollTrigger.create({ start: 0, end: "max", onUpdate: update, onRefresh: update });
     update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
   }, []);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -117,12 +116,14 @@ export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
 
   return (
     <>
-      <aside className="desktop-rail" aria-label="Desktop navigation">
+      <header className="top-bar" data-compact={compact}>
+        <div className="nav-pill">
         <a href="#intro" className="monogram" aria-label="DK, introduction"></a>
         <SectionLinks active={active} />
         <ThemePicker id="desktop-theme" theme={theme} onChange={changeTheme} desktop />
-      </aside>
-      <header className="mobile-header">
+        </div>
+      </header>
+      <header className="mobile-header" data-compact={compact}>
         <a href="#intro" className="monogram" aria-label="DK, introduction"></a>
         <button className="menu-toggle" type="button" aria-label="Open menu"
           aria-haspopup="dialog" aria-controls="mobile-menu" onClick={() => dialog.current?.showModal()}>
@@ -137,7 +138,7 @@ export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
             <span className="close-mark" aria-hidden="true" />
           </button>
         </div>
-        <div className="mobile-menu-content">
+        <div className="mobile-menu-content" data-lenis-prevent="">
           <SectionLinks active={active} close={() => dialog.current?.close()} />
           <ThemePicker id="mobile-theme" theme={theme} onChange={changeTheme} />
         </div>

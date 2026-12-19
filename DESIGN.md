@@ -219,3 +219,9 @@ The pass now follows the active theme on both faces. Keep Backstage orange and u
 Work links to Featured Project and remains active through Project Files. The three expandable notes cover this portfolio and its pass and theme studies. Replace them with owner-approved projects when case-study routes exist. The Journey entries describe this build. Education uses the confirmed degree only. Portrait and certificate media remain placeholders.
 
 Use the native dialog, disclosures and radios alongside the existing pass simulation. The tool strip pauses in place and becomes manually scrollable for reduced motion. The hero contour SVG is original. Contact copies an inquiry locally until a destination and private inbox are available. Support requires visibility, a button label and a valid HTTPS URL.
+
+### Full-width navigation and motion foundation
+
+The full-width homepage uses a sticky top bar that condenses into a pill. Its five destinations are Intro, Work, About, Journey and Hire Me. Education and Certifications remain in the Journey scroll range. The technology marquee runs in a separate full-width strip. The Backstage accent is #ff5e3a.
+
+The root ScrollMotion component drives Lenis from the GSAP ticker and forwards scroll events to ScrollTrigger. Reduced motion uses browser scrolling. The current navigation is a custom implementation. React Bits Pro Navigation 17 requires REACTBITS_LICENSE_KEY in the ignored .env.local before installation. Keep the key out of Git.

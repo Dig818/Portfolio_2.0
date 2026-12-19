@@ -1,5 +1,5 @@
 export const themes = [
-  { id: "backstage", label: "Backstage", swatch: "#ff6433" },
+  { id: "backstage", label: "Backstage", swatch: "#ff5e3a" },
   { id: "porcelain", label: "Porcelain", swatch: "#2855e7" },
   { id: "forest", label: "Forest", swatch: "#ffe45c" },
   { id: "bordeaux", label: "Bordeaux", swatch: "#ad2850" },

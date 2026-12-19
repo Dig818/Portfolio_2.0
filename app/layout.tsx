@@ -1,3 +1,5 @@
+import { ScrollMotion } from "./scroll-motion";
+import "lenis/dist/lenis.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "@fontsource/archivo/latin-700.css";
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme={await getRequestTheme()}>
-      <body>{children}</body>
+      <body><ScrollMotion />{children}</body>
     </html>
   );
 }
