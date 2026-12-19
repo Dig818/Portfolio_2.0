@@ -1,3 +1,5 @@
+import { HeroMotion } from "./hero-motion";
+import { siHtml5, siCss, siJavascript, siReact, siNextdotjs, siTailwindcss, siFigma, siPython, siDjango } from "simple-icons";
 import { Portfolio, ToolStrip } from "./portfolio";
 
 import { InteractivePass } from "./interactive-pass";
@@ -5,7 +7,10 @@ import { getRequestTheme } from "./request-theme";
 import { SiteNavigation } from "./site-navigation";
 
 const role = "UI/UX Designer & Web Developer";
-const tools = ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS", "Figma", "Python", "Django"];
+const labels = ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS", "Figma", "Python", "Django"];
+
+const tools = [siHtml5, siCss, siJavascript, siReact, siNextdotjs, siTailwindcss, siFigma, siPython, siDjango]
+  .map(({ path }, index) => ({ name: labels[index], path }));
 
 export default async function HomePage() {
   const theme = await getRequestTheme();
@@ -15,9 +20,10 @@ export default async function HomePage() {
       <SiteNavigation initialTheme={theme} />
       <main className="hero-shell" id="intro" tabIndex={-1}>
         <section className="hero-grid" aria-labelledby="hero-title">
+          <HeroMotion />
           <div className="hero-copy">
             <h1 id="hero-title" className="hero-title">
-              <span>Digdarshan</span>{" "}<span>Khadka</span>
+              <span><i>Digdarshan</i></span>{" "}<span><i>Khadka</i></span>
             </h1>
             <p className="hero-role">{role}</p>
             <p className="hero-location">Kathmandu, Nepal</p>

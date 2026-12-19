@@ -43,28 +43,40 @@ export function InteractivePass() {
           <div className="pass-clip" />
         </div>
         <button type="button" className="pass-perspective" ref={card}
+          onPointerMove={({ currentTarget, pointerType, buttons, clientX, clientY }) => {
+            if (pointerType !== "mouse" || buttons) return;
+            const rect = currentTarget.getBoundingClientRect();
+            const x = (clientX - rect.left) / rect.width;
+            const y = (clientY - rect.top) / rect.height;
+            currentTarget.style.setProperty("--cursor-x", x * 100 + "%");
+            currentTarget.style.setProperty("--light-y", y * 100 + "%");
+            currentTarget.style.setProperty("--pitch", (0.5 - y) * 10 + "deg");
+            currentTarget.style.setProperty("--yaw", (x - 0.5) * 16 + "deg");
+          }}
           aria-label={back ? "Flip pass to front" : "Flip pass to back"}
           aria-describedby="pass-description" onClick={() => setBack(value => !value)}>
-          <span className="pass-rotor" data-back={back} aria-hidden="true">
-            <span className="pass-card pass-front">
-              <span className="pass-slot" />
-              <span className="pass-identity">
-                <span className="pass-brand" /><span className="pass-portrait" />
+          <span className="pass-foil">
+            <span className="pass-rotor" data-back={back} aria-hidden="true">
+              <span className="pass-card pass-front">
+                <span className="pass-slot" />
+                <span className="pass-identity">
+                  <span className="pass-brand" /><span className="pass-portrait" />
+                </span>
+                <span className="pass-name">{passContent.name}</span>
+                <span className="pass-role">{passContent.role}</span>
+                <TicketStub />
               </span>
-              <span className="pass-name">{passContent.name}</span>
-              <span className="pass-role">{passContent.role}</span>
-              <TicketStub />
+              <span className="pass-card pass-back">
+                <span className="pass-slot" />
+                Based in<strong>{passContent.location}</strong>
+                <span className="pass-back-tools"><b>Technology stack</b>{passContent.tools.join(" · ")}</span>
+                <span className="pass-availability">{passContent.availability.map(line => <span key={line}>{line}</span>)}</span>
+                <span className="pass-contact">Get in Touch</span>
+                <TicketStub />
+              </span>
+              <span className="pass-edge pass-edge-left" />
+              <span className="pass-edge pass-edge-right" />
             </span>
-            <span className="pass-card pass-back">
-              <span className="pass-slot" />
-              Based in<strong>{passContent.location}</strong>
-              <span className="pass-back-tools"><b>Technology stack</b>{passContent.tools.join(" · ")}</span>
-              <span className="pass-availability">{passContent.availability.map(line => <span key={line}>{line}</span>)}</span>
-              <span className="pass-contact">Get in Touch</span>
-              <TicketStub />
-            </span>
-            <span className="pass-edge pass-edge-left" />
-            <span className="pass-edge pass-edge-right" />
           </span>
         </button>
         <span className="sr-only" id="pass-description" aria-live="polite">

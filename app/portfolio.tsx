@@ -27,15 +27,16 @@ const journey = [
   ["Opening the files", "I brought the work, the decisions behind it and my background together on this page."],
 ];
 
-export function ToolStrip({ tools }: { tools: string[] }) {
-  const [paused, setPaused] = useState(false);
+export function ToolStrip({ tools }: { tools: { name: string; path: string }[] }) {
   return <div className="tools-strip" role="region" aria-label="Tools and technologies" tabIndex={0}>
-    <div className="tool-window"><div className="tool-track" style={{ animationPlayState: paused ? "paused" : "running" }}>
+    <div className="tool-window"><div className="tool-track">
       {[0, 1].map(n => <ul key={n} aria-hidden={n === 1}>
-        {tools.map(tool => <li key={tool}><span aria-hidden="true" />{tool}</li>)}
+        {tools.map(({ name, path }) => <li key={name}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d={path} /></svg>
+          {name}
+        </li>)}
       </ul>)}
     </div></div>
-    <button onClick={() => setPaused(!paused)} aria-label={paused ? "Resume technologies" : "Pause technologies"}>{paused ? "▶" : "Ⅱ"}</button>
   </div>;
 }
 

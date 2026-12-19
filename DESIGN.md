@@ -225,3 +225,8 @@ Use the native dialog, disclosures and radios alongside the existing pass simula
 The full-width homepage uses a sticky top bar that condenses into a pill. Its five destinations are Intro, Work, About, Journey and Hire Me. Education and Certifications remain in the Journey scroll range. The technology marquee runs in a separate full-width strip. The Backstage accent is #ff5e3a.
 
 The root ScrollMotion component drives Lenis from the GSAP ticker and forwards scroll events to ScrollTrigger. Reduced motion uses browser scrolling. The current navigation is a custom implementation. React Bits Pro Navigation 17 requires REACTBITS_LICENSE_KEY in the ignored .env.local before installation. Keep the key out of Git.
+
+### Hero motion checkpoint
+- Mask each name line for a staggered GSAP reveal. Scrub the heading up 80px to 96% scale over one viewport. Move the contour canvas down 38px relative to the hero for depth.
+- Recreate the reference recording with theme-aware procedural contours. Stop drawing offscreen. Reduced motion uses the static map and skips tilt and reveal.
+- Layer pointer foil tilt outside the flip rotor inside the existing swing. Use nine Simple Icons marks in the marquee. Hover or focus pauses it without a separate button.
