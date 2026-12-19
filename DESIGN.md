@@ -160,6 +160,24 @@ The five prototype workflows, content coverage, data relationships and implement
 
 The App Router preview consumes the approved Backstage, Porcelain, Forest, Bordeaux and Monochrome values from the same semantic color roles. Backstage is the default. Anton, Geist and IBM Plex Mono are served with the application. Shared layout tokens cover content width, page gutters, control height, borders and focus. The dashboard’s 46 px controls, 6 px control radius and 1 px borders inform the foundation. The preview’s fluid display size and gutters are foundation choices. The homepage layouts remain the source for the future hero and navigation.
 
+### Stage 4.2 · Backstage hero and navigation
+
+Ship the Stage 1.7 hero with the resting orange pass and existing theme roles. A same-site theme cookie lets the server render the visitor’s selected theme on reload. The mobile menu uses a modal dialog with a scrollable interior. The technology strip is manually scrollable at this stage.
+
+| Navigation | Planned target |
+| --- | --- |
+| Intro | `#intro` |
+| Work and View Work | `#featured-project`, with `#project-files` as the fallback |
+| About | `#about` for Behind the Screen |
+| Journey | `#journey` |
+| Education | `#education` |
+| Certificates | `#certifications` |
+| Hire Me and Get in Touch | `#contact` |
+
+Only Intro links to a mounted section. Keep the remaining items and hero CTAs unavailable until their destinations exist. The resting pass reserves its own layout space. Dragging, swinging and the 180° flip belong to the interactive pass stage.
+
+Add **Buy Me Momo** just above the footer in the later homepage and footer stage. Show a short message and an optional external support link. Hide the section until the owner enables it and supplies a valid external URL.
+
 ## Interactive Backstage Pass
 
 ### Preferred stack
@@ -177,3 +195,38 @@ The labeled Flip control reversibly rotates the pass 180° around its local vert
 ### Content and fallback
 
 Keep pass details, portrait, technology stack, availability and contact destination editable through the owner dashboard. Provide accessible HTML controls for mouse, touch and keyboard, preserve focus across the face change, and expose readable HTML alternatives for both faces. Provide a lightweight fallback for limited graphics performance and reduced motion. Reduced motion keeps the pass still and swaps faces immediately.
+
+### Hero fidelity checkpoint
+
+Continue homepage sections on `feature/hero`. The shared mask in `public/dk.svg` uses the outlined [Stage 1.7 DK](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=36-2062) with the ticket circle subtracted from the K. Regenerate the 16, 32 and 48 px favicon from this artwork when it changes. The pass name uses self-hosted Archivo Bold. Keep the pass at rest and the tool strip manually scrollable until their interactions ship.
+
+### Stage 4.3 · Physical Backstage Pass
+
+Continue homepage checkpoints on `feature/hero`. This revision replaces the stationary Flip button and horizontal pendulum. The entire ticket is one native button with Flip ↻ on each stub. A six-pixel drag threshold, pointer capture and click suppression separate taps from pulls. Touch gestures on the ticket drag it in either axis. The surrounding page scrolls normally.
+
+The existing DOM faces and CSS perspective remain readable without WebGL. The local Y flip and swivel take 780 ms. A damped gravity and tension model in `app/pass-motion.ts` drives translation and in-plane rotation. An SVG ribbon bends with slack and meets the buckle. The spring and curved ribbon approximate fabric without a cloth solver. The animation loop stops at rest. Strong desktop pulls may cross the name while leaving navigation and actions clear. Reduced motion keeps the pass stationary and swaps faces instantly.
+
+Use `passContent` for the future published CMS data. Get in Touch is printed artwork until the contact stage. Keep one activation target on the card. The technology strip and entrance sequence remain separate work.
+
+Checked Edge at 1440, 390 and 360 px, including simulated touch, keyboard, both release directions, lifting, scrolling beside the ticket, cancellation, resize, repeated flips and settling. Review touch feel on physical phones and WebKit rendering before release.
+
+### Pass palettes and desktop theme selector
+
+The pass now follows the active theme on both faces. Keep Backstage orange and use the semantic accent and on-accent pair for the other palettes. Derive the strap from the surface and ink. Theme changes only update paint, preserving the ongoing drag, swing and flip. The desktop picker opens above its trigger with separate swatch, name and checkmark columns. Escape returns focus to the trigger.
+
+### Public homepage review
+
+Work links to Featured Project and remains active through Project Files. The three expandable notes cover this portfolio and its pass and theme studies. Replace them with owner-approved projects when case-study routes exist. The Journey entries describe this build. Education uses the confirmed degree only. Portrait and certificate media remain placeholders.
+
+Use the native dialog, disclosures and radios alongside the existing pass simulation. The tool strip pauses in place and becomes manually scrollable for reduced motion. The hero contour SVG is original. Contact copies an inquiry locally until a destination and private inbox are available. Support requires visibility, a button label and a valid HTTPS URL.
+
+### Full-width navigation and motion foundation
+
+The full-width homepage uses a sticky top bar that condenses into a pill. Its five destinations are Intro, Work, About, Journey and Hire Me. Education and Certifications remain in the Journey scroll range. The technology marquee runs in a separate full-width strip. The Backstage accent is #ff5e3a.
+
+The root ScrollMotion component drives Lenis from the GSAP ticker and forwards scroll events to ScrollTrigger. Reduced motion uses browser scrolling. The current navigation is a custom implementation. React Bits Pro Navigation 17 requires REACTBITS_LICENSE_KEY in the ignored .env.local before installation. Keep the key out of Git.
+
+### Hero motion checkpoint
+- Mask each name line for a staggered GSAP reveal. Scrub the heading up 80px to 96% scale over one viewport. Move the contour canvas down 38px relative to the hero for depth.
+- Recreate the reference recording with theme-aware procedural contours. Stop drawing offscreen. Reduced motion uses the static map and skips tilt and reveal.
+- Layer pointer foil tilt outside the flip rotor inside the existing swing. Use nine Simple Icons marks in the marquee. Hover or focus pauses it without a separate button.
