@@ -52,7 +52,7 @@ function contours(ctx: CanvasRenderingContext2D, width: number, height: number, 
   ctx.globalAlpha = .13;
   ctx.stroke(lines[0]);
   ctx.strokeStyle = colors.getPropertyValue("--palette-accent");
-  ctx.globalAlpha = .55;
+  ctx.globalAlpha = .24;
   ctx.lineWidth = 1.4;
   ctx.stroke(lines[1]);
   ctx.lineWidth = 1;
@@ -67,8 +67,9 @@ export function HeroMotion() {
     media.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(hero.querySelectorAll(".hero-title i"), { yPercent: 100 },
         { yPercent: 0, duration: 1.05, stagger: .08, ease: "power4.out" });
-      gsap.timeline({scrollTrigger: {trigger: hero, start: 0, end: () => innerHeight, scrub: true}})
+      gsap.timeline({scrollTrigger: {trigger: hero, start: 0, end: () => innerHeight, scrub: 1}})
         .to(hero.querySelector(".hero-title"), { y: -80, scale: .96, ease: "none" }, 0)
+        .to(hero.querySelector(".scroll-hint"), { opacity: 0, duration: .16, ease: "none" }, 0)
         .to(layer, { y: 38, ease: "none" }, 0);
 
       const ctx = layer.getContext("2d");

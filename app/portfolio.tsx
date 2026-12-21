@@ -1,31 +1,25 @@
 "use client";
 
-import { FeaturedProject } from "./featured-project";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { themes } from "./themes";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const profile = {
   intro: "I’m Digdarshan, a UI/UX designer and web developer based in Kathmandu, Nepal.",
   story: "I like working on the part of a design you can’t see in a still frame. Take the pass above. I drew the notch in the K, then worked out how the ticket should turn when you pull it by one corner.",
   qualification: "Bachelor of Information Technology",
   college: "Texas College of Management & IT",
-  email: "", cv: "",
-};
-
-const support = {
-  visible: false, heading: "Buy Me a Momo", message: "", buttonLabel: "", destinationUrl: "",
+  email: "digdarshankhadka4321@gmail.com",
 };
 
 const files = [
-  { title: "Portfolio V2", category: "Design & development", summary: "One site for my design and development work.", note: "The desktop navigation becomes a full-screen menu on a phone. Both use the same section links and color settings.", target: "#featured-project", action: "View feature" },
-  { title: "Backstage pass", category: "Interaction study", summary: "A draggable ID card with a physical flip.", note: "Grab a corner to lift the pass, then let go. The strap bends under the weight of the ticket. Tap it or use Enter to read the reverse.", target: "#intro", action: "Try the pass" },
-  { title: "Five palettes", category: "Design system study", summary: "One identity across five color themes.", note: "Each palette pairs a ticket color with a contrasting ink. Change the theme in the navigation to see both sides of the ticket update.", target: "#intro", action: "View the hero" },
-];
-
-const journey = [
-  ["Finding the identity", "I explored three directions in Figma. The backstage ticket gave the name and monogram a place to live beyond the headline."],
-  ["Building the system", "I mapped the type, spacing and five palettes to shared styles so the desktop and mobile layouts could change together."],
-  ["Giving the pass weight", "I connected the strap to the ticket and tuned how a pull, a flick and a tap each feel."],
-  ["Opening the files", "I brought the work, the decisions behind it and my background together on this page."],
+  { title: "Portfolio V2", category: "Design & development", summary: "One site for my design and development work.", note: "The desktop navigation becomes a full-screen menu on a phone. Both use the same section links and color settings." },
+  { title: "Backstage pass", category: "Interaction study", summary: "A draggable ID card with a physical flip.", note: "Grab a corner to lift the pass, then let go. The strap bends under the weight of the ticket. Tap it or use Enter to read the reverse." },
+  { title: "Five palettes", category: "Design system study", summary: "One identity across five color themes.", note: "Each palette pairs a ticket color with a contrasting ink. Change the theme in the navigation to see both sides of the ticket update." },
 ];
 
 export function ToolStrip({ tools }: { tools: { name: string; path: string }[] }) {
@@ -41,75 +35,130 @@ export function ToolStrip({ tools }: { tools: { name: string; path: string }[] }
   </div>;
 }
 
+const statement = "I design interfaces that look sharp in a still frame, and build the motion that makes them feel alive.";
+const disciplines = [
+  ["UI/UX Design", "I start with the reading order, then build the type scale and components around it.", "Aa", "Figma · Layout · Typography"],
+  ["Motion & GSAP", "I tune the weight of a drag, the pause before a reveal and the way a card settles.", "↝", "GSAP · ScrollTrigger · Lenis"],
+  ["Frontend Development", "I turn those components into responsive pages that work with touch, a keyboard and reduced motion.", "</>", "React · Next.js · TypeScript"],
+];
+
 function Contact() {
+  const [time, setTime] = useState("");
   const [status, setStatus] = useState("");
-  async function compose(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const body = [data.get("subject"), data.get("message"), data.get("name"), data.get("email")].join("\n\n");
+  useEffect(() => {
+    const format = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kathmandu", timeStyle: "medium" });
+    const tick = () => setTime(format.format(new Date()));
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
+  }, []);
+  async function copy() {
     try {
-      await navigator.clipboard.writeText(body);
-      setStatus("Draft copied. No message was sent.");
+      await navigator.clipboard.writeText(profile.email);
+      setStatus("Email copied");
     } catch {
-      setStatus("Copy unavailable. You can still select and copy the text in each field.");
+      setStatus("Select the address to copy it manually.");
     }
   }
-  return <section id="contact" className="band panel" tabIndex={-1}><div className="spread split">
-    <div><h2>Let’s work <em>together.</em></h2>
-      <p className="lead">I’m open to job opportunities and freelance projects.</p>
-      {profile.email ? <a href={"mailto:" + profile.email}>{profile.email} ↗</a> :
-        <p>My contact address is coming soon. You can draft an inquiry here and copy it for later.</p>}
+  return <section id="contact" tabIndex={-1} className="chapter">
+    <div className="bio">
+      <h2>Behind the screen</h2>
+      <div><p>{profile.intro}</p><p>{profile.story}</p>
+        <details><summary>Education & certificates</summary>
+          <p>{profile.qualification}<br />{profile.college}</p>
+          <p>Certificates coming soon.</p>
+        </details>
+      </div>
     </div>
-    <form method="post" onSubmit={compose} onChange={() => setStatus("")}>
-      <label>Name<input name="name" autoComplete="name" required placeholder="Your name" /></label>
-      <label>Email address<input name="email" type="email" autoComplete="email" required placeholder="you@example.com" /></label>
-      <label>Subject<input name="subject" required placeholder="What’s it about?" /></label>
-      <label>Message<textarea name="message" required rows={5} placeholder="Tell me about your project." /></label>
-      <button className="solid">Copy inquiry <span aria-hidden="true">⧉</span></button>
-      <output aria-live="polite">{status}</output>
-    </form>
-  </div></section>;
+    <footer>
+      <h3>Let’s build<br />something<span>.</span></h3>
+      {profile.email && <div className="email"><a href={"mailto:" + profile.email}>{profile.email}</a>
+        <button onClick={copy}>Copy email ⧉</button><output>{status}</output></div>}
+      <div className="foot-line"><span>Kathmandu, Nepal · <time>{time}</time></span>
+        <a href="https://www.linkedin.com/in/digdarshan-khadka/">LinkedIn ↗</a><a href="#intro">Back to top ↑</a>
+      </div>
+    </footer>
+  </section>;
 }
 
-export function Portfolio() {
-  return <div className="portfolio">
-    <FeaturedProject project={files[0]} />
-    <section className="band" id="project-files" tabIndex={-1}><div className="spread">
-      <div className="heading"><h2>Project Files</h2><span>({String(files.length).padStart(2, "0")})</span></div>
-      {files.map((file,i) => <details className="file" key={file.title}>
-        <summary><span className="thumb" aria-hidden="true">0{i+1}</span><span><strong>{file.title}</strong>{file.summary}</span><span className="open" aria-hidden="true">Open file</span></summary>
-        <div className="notes"><b>{file.category}</b><p>{file.note}</p><a href={file.target}>{file.action} ↗</a></div>
-      </details>)}
-    </div></section>
-    <section id="about" className="band panel" tabIndex={-1}><div className="spread">
-      <h2>Behind the Screen</h2><div className="split">
-        <figure><div className="media">Portrait pending</div><figcaption>Digdarshan Khadka</figcaption></figure>
-        <div><p className="lead">{profile.intro}</p><p>{profile.story}</p>
-          <div className="interests"><b>Interests</b><p>Typography, interaction design and web development.</p></div>
-          {profile.cv && <a href={profile.cv}>Download CV ↓</a>}
-          <a href="#contact">Get in touch ↗</a>
-        </div></div>
-    </div></section>
-    <section id="journey" className="band" tabIndex={-1}><div className="spread">
-      <h2>Journey</h2><ol className="timeline">{journey.map(([title,body],i) =>
-        <li key={title}><span>Portfolio V2 / 0{i+1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
-    </div></section>
-    <section id="education" className="band panel" tabIndex={-1}><div className="spread">
-      <h2>Education</h2><div className="academic"><span>{profile.college}</span><h3>{profile.qualification}</h3></div>
-    </div></section>
-    <section id="certificates" className="band" tabIndex={-1}><div className="spread">
-      <h2>Certifications</h2><div className="credentials">{[1,2,3].map(n =>
-        <figure key={n}><div className="media">Certificate 0{n}</div><figcaption>Preview coming soon</figcaption></figure>)}</div>
-    </div></section>
+export function Portfolio({ children }: { children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState<number | null>(null);
+  useGSAP(() => {
+    const select = gsap.utils.selector(root);
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference) and (min-height: 560px)", () => {
+      const [manifesto] = select(".statement");
+      gsap.fromTo(select(".statement span"), {opacity: .15}, {
+        opacity: 1, stagger: .12, duration: .28, ease: "power4.out",
+        scrollTrigger: {trigger: manifesto, pin: true, scrub: 1, start: "top top", end: "+=120%"},
+      });
+
+      const [stage] = select(".gallery");
+      const [track] = select(".reel");
+      const cards = select(".study");
+      const distance = () => cards[cards.length - 1].offsetLeft - cards[0].offsetLeft;
+      const slide = gsap.to(track, {
+        x: () => -distance(), ease: "none",
+        scrollTrigger: {trigger: stage, pin: true, start: "top top", scrub: 1,
+          end: () => "+=" + distance(), invalidateOnRefresh: true},
+      });
+      function followFocus(event: Event) {
+        const index = cards.findIndex(card => card === event.target);
+        const trigger = slide.scrollTrigger;
+        if (index < 0 || !trigger || !(event.target as Element).matches(":focus-visible")) return;
+        const fraction = index / (cards.length - 1);
+        window.scrollTo(0, trigger.start + fraction * (trigger.end - trigger.start));
+        slide.progress(fraction);
+      }
+      track.addEventListener("focusin", followFocus);
+      const frames = select(".craft-frame");
+      select(".discipline").forEach((item, i) => {
+        if (!i) return;
+        gsap.timeline({scrollTrigger: {trigger: item, start: "top 70%", end: "top 46%", scrub: 1}})
+          .to(frames[i-1], {opacity: 0, y: -20, ease: "none"}, 0)
+          .fromTo(frames[i], {opacity: 0, y: 20}, {opacity: 1, y: 0, ease: "power4.out"}, 0);
+      });
+      gsap.from(select(".bio, footer h3"), {y: 32, opacity: 0, stagger: .12, ease: "power4.out",
+        scrollTrigger: {trigger: select("#contact")[0], start: "top 85%"}});
+      return () => track.removeEventListener("focusin", followFocus);
+    });
+    return () => media.revert();
+  }, {scope: root});
+
+  return <div ref={root} className="portfolio">
+    <section id="manifesto" tabIndex={-1}>
+      <div className="statement chapter"><p className="eyebrow">Manifesto</p>
+        <h2>{statement.split(" ").map((word,i) => <span key={i}>{word} </span>)}</h2>
+      </div>
+    </section>
+    <section id="work" tabIndex={-1}>
+      <div className="gallery chapter"><h2>Selected Work</h2>
+        <div className="reel">{files.map((file,i) =>
+          <button className="study" key={file.title} aria-expanded={open === i}
+            onClick={() => setOpen(open === i ? null : i)}>
+            <span className="art" aria-hidden="true">
+              {i === 0 && <><span className="work-mark" /><span className="version">V.02</span></>}
+              {i === 1 && <span className="ticket">Digdarshan<br />Khadka<span className="pass-barcode" /></span>}
+              {i === 2 && themes.map(t => <span key={t.id} className="sample" data-theme={t.id}>Aa</span>)}
+              <span className="peek">{file.note}</span>
+            </span>
+            <span className="caption"><span className="eyebrow">0{i+1} / 03</span>
+              <span>{file.title}</span><span>{file.category}</span><span>{open === i ? "−" : "+"}</span>
+            </span>
+            <span className="sr-only">{file.summary} {open === i && file.note}</span>
+          </button>)}</div>
+      </div>
+    </section>
+    <section id="craft" tabIndex={-1} className="chapter">
+      <h2>Craft & Stack</h2>
+      <div className="craft-grid"><div>{disciplines.map(([name, description,, tags]) =>
+        <div className="discipline" key={name}><h3>{name}</h3><p>{description}</p><small>{tags}</small></div>)}</div>
+        <div className="frames" aria-hidden="true">{disciplines.map(([name,, glyph, tags]) =>
+          <div key={name} className="craft-frame"><span>{glyph}</span>{tags}</div>)}</div>
+      </div>
+      {children}
+    </section>
     <Contact />
-    {support.visible && support.buttonLabel && URL.canParse(support.destinationUrl) &&
-      new URL(support.destinationUrl).protocol === "https:" && (
-        <aside className="band spread">
-          <h2>{support.heading}</h2>
-          <p>{support.message}</p>
-          <a href={support.destinationUrl}>{support.buttonLabel} ↗</a>
-        </aside>
-      )}
-    <footer className="spread"><a className="monogram" href="#intro" aria-label="DK, introduction" /><span>© Digdarshan Khadka</span><a href="#intro">Back to top ↑</a></footer>
   </div>;
 }

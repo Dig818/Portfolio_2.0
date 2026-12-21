@@ -124,3 +124,6 @@ Start from the [desktop dashboard](https://www.figma.com/design/X9kf9sYKnpBh0ciz
 Shared patterns on the [interaction component board](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=97-2472) cover focus, status feedback, error recovery, filter/search, selection, pagination, reorder, uploads and confirmations. The [Media picker](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=97-2417) is shared across editor examples.
 
 Figma uses prepared example states. Runtime editing and validation, live dragging and keyboard reordering, upload progress, authentication, persistence, publishing, copy and mail actions, focus management and screen-reader behavior require development. Confirm final media limits and owner content before release.
+
+### Current homepage mapping
+Keep the five public anchors intro, manifesto, work, craft and contact. Edit the manifesto as one sentence. Order three published studies for the horizontal gallery with title, role, summary, preview and interaction note. Order three craft disciplines with description, visual and tool tags. Place the bio, public email, LinkedIn link, education and published credentials in Contact. Preserve separate case-study records for future detail pages. The homepage currently uses local content.

@@ -18,8 +18,8 @@ export default async function HomePage() {
     <>
       <a href="#intro" className="skip-link">Skip to introduction</a>
       <SiteNavigation initialTheme={theme} />
-      <main className="hero-shell" id="intro" tabIndex={-1}>
-        <section className="hero-grid" aria-labelledby="hero-title">
+      <main className="hero-shell">
+        <section id="intro" tabIndex={-1} className="hero-grid" aria-labelledby="hero-title">
           <HeroMotion />
           <div className="hero-copy">
             <h1 id="hero-title" className="hero-title">
@@ -28,14 +28,14 @@ export default async function HomePage() {
             <p className="hero-role">{role}</p>
             <p className="hero-location">Kathmandu, Nepal</p>
             <div className="hero-actions">
-              <a href="#featured-project" className="hero-primary">View Work <span aria-hidden="true">↗</span></a>
+              <a href="#work" className="hero-primary">View Work <span aria-hidden="true">↗</span></a>
               <a href="#contact" className="hero-secondary">Get in Touch</a>
             </div>
           </div>
           <InteractivePass />
+          <a className="scroll-hint" href="#manifesto">Scroll ↓</a>
         </section>
-        <ToolStrip tools={tools} />
-        <Portfolio />
+        <Portfolio><ToolStrip tools={tools} /></Portfolio>
       </main>
     </>
   );

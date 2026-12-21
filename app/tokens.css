@@ -2,14 +2,14 @@
 :root,
 [data-theme="backstage"] {
   color-scheme: dark;
-  --palette-surface: #201929;
-  --palette-ink: #e2d4ff;
-  --palette-muted: #bdb0d0;
+  --palette-surface: #1a1621;
+  --palette-ink: #d4c5f9;
+  --palette-muted: #eae6df;
   --palette-accent: #ff5e3a;
-  --palette-panel: #271f31;
-  --palette-line: #514559;
+  --palette-panel: #1a1621;
+  --palette-line: rgba(255,255,255,0.1);
   --palette-media-slot: #e6dcd4;
-  --palette-on-accent: #24182b;
+  --palette-on-accent: #1a1621;
   --palette-control-border: #887897;
 }
 

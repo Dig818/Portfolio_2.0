@@ -234,3 +234,7 @@ The root ScrollMotion component drives Lenis from the GSAP ticker and forwards s
 ### Portfolio V2 showcase
 - Keep the Work anchor outside the pinned stage. Scrub the preview and specs together over 1,200px. The preview cycles through five local palettes without changing the visitor’s theme.
 - Use a scrolling reveal when content exceeds viewport height. Reduced motion shows the finished layout immediately. Scope GSAP cleanup to the featured project.
+
+### Continuous homepage — current public layout
+This supersedes the standalone feature, project list and Journey layouts. Use Intro, Manifesto, Selected Work, Craft & Stack and About & Hire Me in that order. Keep the fixed contour field, Backstage surface #1a1621, body #eae6df, display #d4c5f9, accent #ff5e3a and 10% white rules across all five. Visitor palette choices remain available.
+Use Lenis with GSAP, power4.out reveals and one-second scrubbing. Pin the word reveal and horizontal studies. Keep short viewports and reduced motion readable in normal flow. The footer contains education, certificates, LinkedIn, email copy and Kathmandu time.
