@@ -230,3 +230,7 @@ The root ScrollMotion component drives Lenis from the GSAP ticker and forwards s
 - Mask each name line for a staggered GSAP reveal. Scrub the heading up 80px to 96% scale over one viewport. Move the contour canvas down 38px relative to the hero for depth.
 - Recreate the reference recording with theme-aware procedural contours. Stop drawing offscreen. Reduced motion uses the static map and skips tilt and reveal.
 - Layer pointer foil tilt outside the flip rotor inside the existing swing. Use nine Simple Icons marks in the marquee. Hover or focus pauses it without a separate button.
+
+### Portfolio V2 showcase
+- Keep the Work anchor outside the pinned stage. Scrub the preview and specs together over 1,200px. The preview cycles through five local palettes without changing the visitor’s theme.
+- Use a scrolling reveal when content exceeds viewport height. Reduced motion shows the finished layout immediately. Scope GSAP cleanup to the featured project.

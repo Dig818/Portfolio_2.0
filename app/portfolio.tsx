@@ -1,5 +1,6 @@
 "use client";
 
+import { FeaturedProject } from "./featured-project";
 import { useState, type FormEvent } from "react";
 
 const profile = {
@@ -15,7 +16,7 @@ const support = {
 };
 
 const files = [
-  { title: "Portfolio V2", category: "Design & development", summary: "One site for my design and development work.", note: "The desktop sidebar becomes a full-screen menu on a phone. Both use the same section links and color settings.", target: "#featured-project", action: "View feature" },
+  { title: "Portfolio V2", category: "Design & development", summary: "One site for my design and development work.", note: "The desktop navigation becomes a full-screen menu on a phone. Both use the same section links and color settings.", target: "#featured-project", action: "View feature" },
   { title: "Backstage pass", category: "Interaction study", summary: "A draggable ID card with a physical flip.", note: "Grab a corner to lift the pass, then let go. The strap bends under the weight of the ticket. Tap it or use Enter to read the reverse.", target: "#intro", action: "Try the pass" },
   { title: "Five palettes", category: "Design system study", summary: "One identity across five color themes.", note: "Each palette pairs a ticket color with a contrasting ink. Change the theme in the navigation to see both sides of the ticket update.", target: "#intro", action: "View the hero" },
 ];
@@ -72,15 +73,7 @@ function Contact() {
 
 export function Portfolio() {
   return <div className="portfolio">
-    <section id="featured-project" className="band panel" tabIndex={-1}><div className="spread feature">
-      <div className="feature-head"><p className="kicker">Featured Project</p><h2>{files[0].title}</h2><p>{files[0].category}</p></div>
-      <div className="cover" aria-label="Portfolio artwork with mobile inset" role="img"><span className="cover-mark" /><span className="inset">DK<br />V.02</span></div>
-      <div className="feature-body"><p className="lead">{files[0].summary}</p>
-        <dl><dt>Problem</dt><dd>How do I show interaction design on a portfolio page?</dd><dt>My role</dt><dd>UI/UX design and web development</dd></dl>
-        <ul><li>Interactive backstage pass</li><li>Five color palettes</li><li>Keyboard and reduced-motion support</li></ul>
-        <p>Figma · Next.js · TypeScript · CSS</p><a className="solid" href="#project-files">Explore files ↓</a>
-      </div>
-    </div></section>
+    <FeaturedProject project={files[0]} />
     <section className="band" id="project-files" tabIndex={-1}><div className="spread">
       <div className="heading"><h2>Project Files</h2><span>({String(files.length).padStart(2, "0")})</span></div>
       {files.map((file,i) => <details className="file" key={file.title}>
