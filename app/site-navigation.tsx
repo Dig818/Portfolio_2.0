@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { themes, themeCookieName, type Theme } from "./themes";
@@ -22,12 +23,15 @@ function SectionLinks({ active, close }: { active: string; close?: () => void })
   );
 }
 
+type Origin = { x: number; y: number };
+
 function ThemePicker({ theme, onChange, id, desktop = false }: {
   theme: Theme;
-  onChange: (theme: Theme) => void;
+  onChange: (theme: Theme, origin?: Origin) => void;
   id: string;
   desktop?: boolean;
 }) {
+  const pointer = useRef<Origin | null>(null);
   const selected = themes.find((entry) => entry.id === theme);
   const picker = useRef<HTMLDetailsElement>(null);
 
@@ -61,11 +65,28 @@ function ThemePicker({ theme, onChange, id, desktop = false }: {
         <span className={desktop ? "desktop-current" : "theme-current"}>{selected?.label}</span>
         <span className="theme-expand" aria-hidden="true" />
       </summary>
-      <fieldset aria-label="Color theme" className="theme-options">
+      <fieldset aria-label="Color theme" className="theme-options"
+        onKeyDownCapture={() => { pointer.current = null; }}
+        onClickCapture={event => {
+          // A label forwards a second click to its hidden radio, sometimes at (0, 0).
+          if (!(event.target instanceof HTMLInputElement)) {
+            pointer.current = event.detail ? { x: event.clientX, y: event.clientY } : null;
+          }
+        }}>
         {themes.map(({ id: value, label, swatch }) => (
           <label key={value} className="theme-choice">
             <input className="sr-only" type="radio" name={id} value={value}
-              checked={theme === value} onChange={() => onChange(value)} />
+              checked={theme === value} onChange={event => {
+                const click = event.nativeEvent;
+                const point = pointer.current;
+                pointer.current = null;
+                if (click instanceof MouseEvent && click.detail) {
+                  onChange(value, point ?? { x: click.clientX, y: click.clientY });
+                } else {
+                  const rect = event.currentTarget.labels?.[0]?.getBoundingClientRect();
+                  onChange(value, rect && { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+                }
+              }} />
             <span className="theme-dot" style={{ backgroundColor: swatch }} aria-hidden="true" />
             <span>{label}</span>
           </label>
@@ -101,11 +122,64 @@ export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
     return () => desktop.removeEventListener("change", closeForDesktop);
   }, []);
 
+  const cancelReveal = useRef<(() => void) | null>(null);
+  useEffect(() => () => cancelReveal.current?.(), []);
+
   function changeTheme(next: Theme) {
     setTheme(next);
     document.documentElement.dataset.theme = next;
     const secure = window.location.protocol === "https:" ? "; Secure" : "";
     document.cookie = `${themeCookieName}=${next}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+  }
+
+  function revealTheme(next: Theme, origin?: Origin) {
+    cancelReveal.current?.();
+    const root = document.documentElement;
+    if (root.dataset.theme === next) return;
+    if (typeof document.startViewTransition !== "function" ||
+        !window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches ||
+        !window.CSS?.supports("clip-path", "circle(1px at 0px 0px)")) {
+      changeTheme(next);
+      return;
+    }
+
+    const { x, y } = origin ?? { x: innerWidth / 2, y: innerHeight / 2 };
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    let applied = false;
+    function apply() {
+      // A skipped transition can still invoke its update callback later.
+      if (applied) return;
+      applied = true;
+      flushSync(() => changeTheme(next));
+    }
+
+    let transition: ViewTransition;
+    function finish() {
+      if (cancelReveal.current !== cancel) return;
+      cancelReveal.current = null;
+      window.removeEventListener("resize", cancel);
+      root.removeAttribute("data-theme-reveal");
+      root.style.removeProperty("--reveal-origin");
+      root.style.removeProperty("--reveal-radius");
+    }
+    function cancel() {
+      transition.skipTransition();
+      finish();
+      apply();
+    }
+    root.style.setProperty("--reveal-origin", `${x}px ${y}px`);
+    root.style.setProperty("--reveal-radius", `${Math.ceil(radius)}px`);
+    root.setAttribute("data-theme-reveal", "");
+    cancelReveal.current = cancel;
+    try {
+      transition = document.startViewTransition(apply);
+      window.addEventListener("resize", cancel);
+      transition.ready.catch(() => {});
+      transition.finished.then(finish, finish);
+    } catch {
+      finish();
+      apply();
+    }
   }
 
   return (
@@ -114,7 +188,7 @@ export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
         <div className="nav-pill">
         <a href="#intro" className="monogram" aria-label="DK, introduction"></a>
         <SectionLinks active={active} />
-        <ThemePicker id="desktop-theme" theme={theme} onChange={changeTheme} desktop />
+        <ThemePicker id="desktop-theme" theme={theme} onChange={revealTheme} desktop />
         </div>
       </header>
       <header className="mobile-header" data-compact={compact}>
@@ -134,7 +208,7 @@ export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
         </div>
         <div className="mobile-menu-content" data-lenis-prevent="">
           <SectionLinks active={active} close={() => dialog.current?.close()} />
-          <ThemePicker id="mobile-theme" theme={theme} onChange={changeTheme} />
+          <ThemePicker id="mobile-theme" theme={theme} onChange={revealTheme} />
         </div>
       </dialog>
     </>

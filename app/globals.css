@@ -41,3 +41,20 @@ body {
   padding-inline: var(--space-group);
   font-size: var(--type-label);
 }
+
+/* Keep the outgoing page opaque beneath the incoming root snapshot. */
+html[data-theme-reveal]::view-transition { pointer-events: none; }
+html[data-theme-reveal]::view-transition-old(root),
+html[data-theme-reveal]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme-reveal]::view-transition-new(root) {
+    animation: reveal-theme 540ms cubic-bezier(.22,.68,.28,1) both;
+  }
+}
+@keyframes reveal-theme {
+  from { clip-path: circle(0px at var(--reveal-origin)); }
+  to { clip-path: circle(var(--reveal-radius) at var(--reveal-origin)); }
+}

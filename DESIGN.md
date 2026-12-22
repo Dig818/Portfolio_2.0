@@ -245,3 +245,6 @@ Edit the projects array in app/work.tsx to replace the numbered proofs. Set titl
 
 ### Monochrome and laminated pass
 Monochrome uses obsidian #121211, warm chalk #f1efe9 and 14% chalk rules. Keep #c8ff00 for controls, active states and availability. The pass uses graphite paper, a grain placeholder and pointer lighting. Copy Email shares the footer address and is independent of flip and drag.
+
+### Navbar theme reveal
+Both radio groups use the existing changeTheme setter inside a root View Transition. The circle starts at the pointer or keyboard option center. Resize or a new selection skips the active animation. Reduced motion and unsupported browsers switch immediately. The portfolio-theme cookie remains the server-rendered theme source.
