@@ -248,3 +248,6 @@ Monochrome uses obsidian #121211, warm chalk #f1efe9 and 14% chalk rules. Keep #
 
 ### Navbar theme reveal
 Both radio groups use the existing changeTheme setter inside a root View Transition. The circle starts at the pointer or keyboard option center. Resize or a new selection skips the active animation. Reduced motion and unsupported browsers switch immediately. The portfolio-theme cookie remains the server-rendered theme source.
+
+### Hero preloader
+Reuse the existing Anton heading and contour canvas. GSAP SplitText rolls matching glyph faces, then the canvas opens from the center and the measured words settle into their original two lines. Skip the sequence for reduced motion, hash navigation and restored scroll positions. A resize ends the sequence and releases the input lock.

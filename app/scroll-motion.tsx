@@ -13,6 +13,7 @@ export function ScrollMotion() {
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const lenis = new Lenis({
         autoRaf: false,
+        virtualScroll: () => !document.body.inert,
         prevent: node => node.matches("dialog, textarea, .theme-options"),
       });
       // Give same-page links a single scroll owner while retaining history and focus.

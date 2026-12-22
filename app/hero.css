@@ -502,3 +502,26 @@ input.pass-copy { font-size: 4.7cqw; padding-inline: 2cqw; user-select: text; cu
   }
   .pass-perspective:hover:not(:active) .pass-card::after { opacity: .29; }
 }
+
+/* Use the real title as the intro layer until its two words settle. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:has(.terrain[aria-busy]) {
+    overflow-y: scroll;
+  }
+  .terrain[aria-busy] { clip-path: inset(42% 38%); }
+  body:has(.terrain[aria-busy]) {
+    .top-bar, .mobile-header, .hero-role, .hero-location, .hero-actions,
+    .pass-stage, .scroll-hint, .portfolio { visibility: hidden; }
+    .hero-title {
+      position: fixed;
+      inset: 0;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: .18em;
+      font-size: min(10.6vw, 32svh);
+      margin: 0;
+      white-space: nowrap;
+    }
+  }
+}

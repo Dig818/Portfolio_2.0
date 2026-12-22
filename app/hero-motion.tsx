@@ -1,11 +1,12 @@
 "use client";
 
 import { useRef } from "react";
+import { SplitText } from "gsap/SplitText";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
 // Trace level sets of a slowly changing height field on a coarse grid.
 function contours(ctx: CanvasRenderingContext2D, width: number, height: number, time: number) {
@@ -58,22 +59,121 @@ function contours(ctx: CanvasRenderingContext2D, width: number, height: number, 
   ctx.lineWidth = 1;
 }
 
+const intro = {
+  turn: .46, stagger: .035, expand: .56, settle: .48, breakLead: .15, slide: .36,
+  turnEase: "power2.inOut", expandEase: "power2.inOut", settleEase: "power4.out",
+};
+
+function playIntro(hero: HTMLElement, terrain: HTMLElement) {
+  const words = Array.from(hero.querySelectorAll<HTMLElement>(".hero-title i"));
+  const body = document.body;
+  const root = document.documentElement;
+  const overflow = root.style.overflow;
+  const inert = body.inert;
+  const gutter = root.style.scrollbarGutter;
+  const removeCover = () => terrain.removeAttribute("aria-busy");
+  // Preserve deep links and browser scroll restoration.
+  if (location.hash || scrollY || words.length !== 2) {
+    removeCover();
+    return;
+  }
+
+  terrain.setAttribute("aria-busy", "true");
+  if (innerWidth > root.clientWidth) root.style.scrollbarGutter = "stable";
+  root.style.overflow = "hidden";
+  body.inert = true;
+  let done = false;
+  let split: SplitText | undefined;
+  let animation: gsap.core.Timeline | undefined;
+
+  function finish() {
+    if (done) return;
+    done = true;
+    window.removeEventListener("resize", finish);
+    animation?.revert();
+    split?.revert();
+    removeCover();
+    body.inert = inert;
+    root.style.overflow = overflow;
+    root.style.scrollbarGutter = gutter;
+    ScrollTrigger.refresh();
+  }
+
+  function settle() {
+    split?.revert();
+    split = undefined;
+    animation?.revert();
+    const start = words.map(word => word.getBoundingClientRect());
+    removeCover();
+    const end = words.map(word => word.getBoundingClientRect());
+    const supporting = document.querySelectorAll(
+      ".top-bar, .mobile-header, .hero-role, .hero-location, .hero-actions, .pass-stage, .scroll-hint"
+    );
+    const move = gsap.timeline({ onComplete: finish, defaults: { ease: intro.settleEase } });
+    animation = move;
+    words.forEach((word, i) => {
+      // Separate the baselines before the second word crosses under the first.
+      move.set(word.parentElement, { overflow: "visible" }, 0)
+        .set(word, {
+          transformOrigin: "0 0", x: start[i].left - end[i].left, y: start[i].top - end[i].top,
+          scale: start[i].width / end[i].width,
+        }, 0)
+        .to(word, { y: 0, duration: intro.settle }, 0)
+        .to(word, { x: 0, scale: 1, duration: intro.settle - intro.breakLead }, intro.breakLead);
+    });
+    move.from(supporting, { y: 14, opacity: 0, duration: intro.slide }, intro.breakLead);
+    move.progress(0, true);
+  }
+
+  window.addEventListener("resize", finish);
+  document.fonts.ready.then(() => {
+    if (done) return;
+    if (scrollY) return finish();
+    const depth = words[0].getBoundingClientRect().height / 2;
+    split = SplitText.create(words, { type: "chars", tag: "b", aria: "none" });
+    // Each slice rolls its original face upward and brings the same glyph in from below.
+    const faces = split.chars.map(letter => {
+      const face = document.createElement("b");
+      const front = document.createElement("b");
+      front.textContent = letter.textContent;
+      front.style.cssText = `display:block;font-weight:inherit;backface-visibility:hidden;transform:translateZ(${depth}px)`;
+      face.append(front);
+      letter.replaceChildren(face);
+      (letter as HTMLElement).style.cssText = "display:inline-block;font-weight:inherit;perspective:3em";
+      face.style.cssText = "display:block;font-weight:inherit;transform-style:preserve-3d";
+      const lower = front.cloneNode(true) as HTMLElement;
+      lower.style.cssText = `position:absolute;inset:0;font-weight:inherit;backface-visibility:hidden;transform:rotateX(-90deg) translateZ(${depth}px)`;
+      face.append(lower);
+      return face;
+    });
+    animation = gsap.timeline({ onComplete: settle })
+      .set(faces, { z: -depth })
+      .to(faces, { rotationX: 90, duration: intro.turn, stagger: intro.stagger, ease: intro.turnEase })
+      .fromTo(terrain, { clipPath: "inset(42% 38%)" },
+        { clipPath: "inset(0% 0%)", duration: intro.expand, ease: intro.expandEase });
+  }).catch(finish);
+  return finish;
+}
+
 export function HeroMotion() {
   const canvas = useRef<HTMLCanvasElement>(null);
   useGSAP(() => {
     const layer = canvas.current!;
     const hero = layer.closest("section")!;
     const media = gsap.matchMedia();
+    const terrain = layer.parentElement!;
+    let firstLoad = matchMedia("(prefers-reduced-motion: no-preference) and (scripting: enabled)").matches;
+    if (!firstLoad) terrain.removeAttribute("aria-busy");
     media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.fromTo(hero.querySelectorAll(".hero-title i"), { yPercent: 100 },
-        { yPercent: 0, duration: 1.05, stagger: .08, ease: "power4.out" });
+      const stopIntro = firstLoad ? playIntro(hero, terrain) : undefined;
+      firstLoad = false;
       gsap.timeline({scrollTrigger: {trigger: hero, start: 0, end: () => innerHeight, scrub: 1}})
         .to(hero.querySelector(".hero-title"), { y: -80, scale: .96, ease: "none" }, 0)
         .to(hero.querySelector(".scroll-hint"), { opacity: 0, duration: .16, ease: "none" }, 0)
         .to(layer, { y: 38, ease: "none" }, 0);
 
       const ctx = layer.getContext("2d");
-      if (!ctx) return;
+      if (!ctx) return stopIntro;
       let last = -1;
       function draw(time: number) {
         if (time-last < 1/24 || !ctx) return;
@@ -92,9 +192,9 @@ export function HeroMotion() {
         else gsap.ticker.remove(draw);
       });
       observer.observe(hero);
-      return () => { observer.disconnect(); gsap.ticker.remove(draw); };
+      return () => { stopIntro?.(); observer.disconnect(); gsap.ticker.remove(draw); };
     });
     return () => media.revert();
   }, []);
-  return <div className="terrain" aria-hidden="true"><canvas ref={canvas} /></div>;
+  return <div className="terrain" aria-busy="true" aria-hidden="true"><canvas ref={canvas} /></div>;
 }
