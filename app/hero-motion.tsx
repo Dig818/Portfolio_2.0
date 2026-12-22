@@ -60,7 +60,8 @@ function contours(ctx: CanvasRenderingContext2D, width: number, height: number, 
 }
 
 const intro = {
-  turn: .46, stagger: .035, expand: .56, settle: .48, breakLead: .15, slide: .36,
+  turn: .56, stagger: .042, expand: .68, settle: .65, breakLead: .2,
+  slide: .62, slideStagger: .055, slideEase: "power3.out",
   turnEase: "power2.inOut", expandEase: "power2.inOut", settleEase: "power4.out",
 };
 
@@ -72,12 +73,20 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
   const inert = body.inert;
   const gutter = root.style.scrollbarGutter;
   const removeCover = () => terrain.removeAttribute("aria-busy");
-  // Preserve deep links and browser scroll restoration.
-  if (location.hash || scrollY || words.length !== 2) {
+  // Refresh starts at the hero. Direct links and history visits keep their destination.
+  const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  const reload = navigation?.type === "reload";
+  if (words.length !== 2 || (!reload && (location.hash || scrollY))) {
     removeCover();
     return;
   }
 
+  const restoration = history.scrollRestoration;
+  if (reload) {
+    history.scrollRestoration = "manual";
+    if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
   terrain.setAttribute("aria-busy", "true");
   if (innerWidth > root.clientWidth) root.style.scrollbarGutter = "stable";
   root.style.overflow = "hidden";
@@ -93,6 +102,7 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
     animation?.revert();
     split?.revert();
     removeCover();
+    if (reload) history.scrollRestoration = restoration;
     body.inert = inert;
     root.style.overflow = overflow;
     root.style.scrollbarGutter = gutter;
@@ -106,9 +116,9 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
     const start = words.map(word => word.getBoundingClientRect());
     removeCover();
     const end = words.map(word => word.getBoundingClientRect());
-    const supporting = document.querySelectorAll(
+    const supporting = Array.from(document.querySelectorAll<HTMLElement>(
       ".top-bar, .mobile-header, .hero-role, .hero-location, .hero-actions, .pass-stage, .scroll-hint"
-    );
+    )).filter(element => element.offsetHeight > 0);
     const move = gsap.timeline({ onComplete: finish, defaults: { ease: intro.settleEase } });
     animation = move;
     words.forEach((word, i) => {
@@ -121,14 +131,17 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
         .to(word, { y: 0, duration: intro.settle }, 0)
         .to(word, { x: 0, scale: 1, duration: intro.settle - intro.breakLead }, intro.breakLead);
     });
-    move.from(supporting, { y: 14, opacity: 0, duration: intro.slide }, intro.breakLead);
+    move.from(supporting, {
+      y: 20, opacity: 0, duration: intro.slide, stagger: intro.slideStagger, ease: intro.slideEase,
+    }, intro.breakLead);
     move.progress(0, true);
   }
 
   window.addEventListener("resize", finish);
   document.fonts.ready.then(() => {
     if (done) return;
-    if (scrollY) return finish();
+    if (scrollY && !reload) return finish();
+    if (scrollY) window.scrollTo({ top: 0, behavior: "instant" });
     const depth = words[0].getBoundingClientRect().height / 2;
     split = SplitText.create(words, { type: "chars", tag: "b", aria: "none" });
     // Each slice rolls its original face upward and brings the same glyph in from below.
