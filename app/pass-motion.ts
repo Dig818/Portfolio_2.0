@@ -8,7 +8,7 @@ type Grab = {
 
 // Coordinates are CSS pixels relative to the fixed top pin. The card rotates
 // about its own top center, independently of the flip inside it.
-export function suspendPass(root: HTMLElement, card: HTMLButtonElement) {
+export function suspendPass(root: HTMLElement, card: HTMLDivElement) {
   const paths = root.querySelectorAll("path");
   const marks = root.querySelectorAll<HTMLElement>(".pass-strap span");
   const grid = root.closest(".hero-grid")!;
@@ -129,6 +129,7 @@ export function suspendPass(root: HTMLElement, card: HTMLButtonElement) {
   }
 
   function down(e: PointerEvent) {
+    if (e.target instanceof Element && e.target.closest(".pass-copy")) return;
     if (grab || !e.isPrimary || e.button !== 0) return;
     suppress = false;
     const pin = root.getBoundingClientRect();
@@ -184,6 +185,7 @@ export function suspendPass(root: HTMLElement, card: HTMLButtonElement) {
   }
 
   function click(e: MouseEvent) {
+    if (e.target instanceof Element && e.target.closest(".pass-copy")) return;
     if (suppress && e.detail > 0) {
       e.preventDefault();
       e.stopPropagation();

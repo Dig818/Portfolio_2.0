@@ -242,3 +242,6 @@ Use Lenis with GSAP, power4.out reveals and one-second scrubbing. Pin the word r
 ### Work motion and navigation
 The navigation now contains Work, Craft and Hire Me. The DK mark returns to Intro and the manifesto stays in the page flow. The Work pin moves each file independently. The next file starts raised, smaller and tilted on the right, then turns face-on as the previous file tips away to the left. Scrolling back reverses this sequence. For reduced motion or heights below 560px, present a vertical list.
 Edit the projects array in app/work.tsx to replace the numbered proofs. Set title, image (a path relative to public beginning with /) and alt. The preview dialog contains the full image.
+
+### Monochrome and laminated pass
+Monochrome uses obsidian #121211, warm chalk #f1efe9 and 14% chalk rules. Keep #c8ff00 for controls, active states and availability. The pass uses graphite paper, a grain placeholder and pointer lighting. Copy Email shares the footer address and is independent of flip and drag.

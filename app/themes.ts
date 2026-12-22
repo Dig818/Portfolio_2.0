@@ -3,7 +3,7 @@ export const themes = [
   { id: "porcelain", label: "Porcelain", swatch: "#2855e7" },
   { id: "forest", label: "Forest", swatch: "#ffe45c" },
   { id: "bordeaux", label: "Bordeaux", swatch: "#ad2850" },
-  { id: "monochrome", label: "Monochrome", swatch: "#ffffff" },
+  { id: "monochrome", label: "Monochrome", swatch: "#c8ff00" },
 ] as const;
 export type Theme = (typeof themes)[number]["id"];
 export const themeCookieName = "portfolio-theme";

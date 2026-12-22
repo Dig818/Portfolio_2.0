@@ -16,6 +16,12 @@
   --woven-mark: var(--palette-muted);
 }
 
+[data-theme="monochrome"] .pass-stage {
+  --pass-paper: #292825;
+  --pass-ink: var(--palette-ink);
+  --pass-glint: #55534d;
+  --pass-dot: var(--palette-accent);
+}
 [data-theme="backstage"] .pass-stage {
   --pass-ink: #251827;
   --pass-portrait: #dbd4cc;
@@ -307,23 +313,38 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   border: 1px solid var(--pass-glint);
   background: var(--pass-ink);
 }
-.pass-identity { display: grid; grid-template-columns: 32.8cqw 45.625cqw; gap: 8.75cqw; align-items: stretch; }
-.pass-brand {
-  border-bottom: 2cqw solid var(--pass-ink);
-  padding-top: 2.5cqw;
-  height: 42.5cqw;
+.pass-identity, .pass-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 4.5cqw/1 var(--font-mono);
+  text-transform: uppercase;
 }
-.pass-brand::before { width: 23.57cqw; }
-.pass-portrait { aspect-ratio: 146 / 148; background: var(--pass-portrait); border-radius: 2cqw; }
-.pass-name { margin-block-start: 5.625cqw; margin-left: -0.625cqw; font: 700 10.09cqw/1.115 "Archivo", sans-serif; letter-spacing: -0.04em; }
-.pass-role { margin-block-start: 5.625cqw; font-size: 5.31cqw; line-height: 1.18; letter-spacing: -0.02em; font-weight: 600; }
+.pass-brand::before { width: 17cqw; }
+.pass-portrait {
+  display: block;
+  height: 30cqw;
+  margin: 3cqw 0;
+  background-color: var(--pass-portrait);
+  background-image: radial-gradient(color-mix(in srgb, var(--pass-ink) 20%, transparent) .6px, transparent .9px);
+  background-size: 3px 3px;
+  border-radius: 2cqw;
+}
+.pass-name { font: 10.6cqw/1.17 var(--font-display); text-transform: uppercase; }
+.pass-role { font-size: 5.6cqw; font-weight: 600; letter-spacing: -.025em; }
+.pass-meta { margin-top: 4cqw; font-size: 4.25cqw; }
+.pass-meta span::before {
+  content: ""; display: inline-block; width: 3cqw; height: 3cqw;
+  background: var(--pass-dot,currentColor); border-radius: 50%; margin-right: 1.6cqw;
+}
 .pass-stub {
   position: absolute;
   inset: auto 0 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8cqw 6cqw 5cqw;
+  padding: 4cqw 6cqw;
+  text-transform: uppercase;
   border-top: 1px dashed var(--pass-rule);
   font: 4cqw/1 var(--font-mono);
 }
@@ -429,21 +450,28 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   border-radius: 5.5cqw;
   -webkit-touch-callout: none;
 }
-.pass-perspective:focus-visible { outline-offset: 6px; }
-.pass-flip { font: 600 5.1cqw/1 var(--font-sans); margin-right: 5cqw; }
-.pass-name, .pass-role, .pass-availability, .pass-availability span,
-.pass-back-tools, .pass-back strong, .pass-back b { display: block; }
+.flip-control { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; }
+.pass-perspective:has(.flip-control:focus-visible) { outline: 2px solid var(--palette-accent); outline-offset: 6px; }
+.flip-control:focus-visible { outline: none; }
+.pass-name, .pass-role { display: block; }
 .pass-perspective:active { cursor: grabbing; }
 .pass-rotor { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 780ms cubic-bezier(.38,.02,.25,1.12); }
 .pass-rotor[data-back="true"] { transform: rotateY(180deg); }
 .pass-rotor .pass-card { top: 0; height: 100%; backface-visibility: hidden; box-shadow: 2px 3px 0 var(--pass-edge); }
 .pass-front { transform: translateZ(2px); }
 .pass-back { transform: rotateY(180deg) translateZ(2px); font-size: 4.85cqw; line-height: 1.4; }
-.pass-back strong { font-size: 7.5cqw; font-weight: 650; letter-spacing: -.03em; }
-.pass-back-tools { margin-top: 4cqw; padding-top: 4cqw; border-top: 1px solid var(--pass-rule); }
-.pass-back b { font-weight: 650; margin-bottom: 1cqw; }
-.pass-availability { margin-top: 5cqw; }
-.pass-contact { display: inline-block; margin-top: 4cqw; padding: 2.5cqw 4cqw; background: var(--pass-ink); color: var(--pass-paper); border-radius: 4px; font-weight: 600; }
+.pass-back { font-size: 5cqw; letter-spacing: -.035em; }
+.pass-back strong { display: block; margin: 5cqw 0 2cqw; font: 500 4cqw var(--font-mono); text-transform: uppercase; }
+.pass-tags { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5cqw; }
+.pass-tags span { border: 1px solid var(--pass-rule); border-radius: 1.5cqw; text-align: center; padding: 1cqw; }
+.pass-copy {
+  display: block; width: 100%; margin-top: 2.5cqw; min-height: max(44px,15cqw);
+  background: var(--pass-ink); color: var(--pass-paper); border-radius: 2cqw;
+  font-size: 5.5cqw; font-weight: 650; cursor: pointer; overflow-wrap: anywhere;
+}
+.pass-copy:focus-visible { outline: 2px solid var(--pass-ink); }
+.pass-copy:hover { text-decoration: underline; }
+input.pass-copy { font-size: 4.7cqw; padding-inline: 2cqw; user-select: text; cursor: text; }
 .pass-edge { position: absolute; top: 4%; width: 4px; height: 92%; background: var(--pass-edge); border-left: 1px solid var(--pass-glint); }
 .pass-edge-left { left: -2px; transform: rotateY(90deg); }
 .pass-edge-right { right: -2px; transform: rotateY(90deg); }
@@ -468,14 +496,9 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
-    --light-x: var(--cursor-x, 50%);
-    background: linear-gradient(115deg, transparent 32%, #73f7ff85, #fff, #f4abff99, transparent 68%);
-    background-size: 190% 190%;
-    background-position: calc(100% - var(--light-x, 50%)) var(--light-y, 50%);
-    mask-image: radial-gradient(circle at var(--light-x, 50%) var(--light-y, 50%), black, transparent 65%);
+    background: radial-gradient(ellipse 65% 52% at var(--cursor-x,50%) var(--light-y,50%), #fffefaac, #fffefa38 45%, transparent 100%);
     opacity: 0;
-    transition: opacity 220ms, background-position 180ms ease-out;
+    transition: opacity 200ms;
   }
-  .pass-back::after { --light-x: calc(100% - var(--cursor-x, 50%)); }
   .pass-perspective:hover:not(:active) .pass-card::after { opacity: .29; }
 }

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { contactEmail } from "./contact";
 import { Work, animateWork } from "./work";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -13,7 +14,7 @@ const profile = {
   story: "I like working on the part of a design you can’t see in a still frame. Take the pass above. I drew the notch in the K, then worked out how the ticket should turn when you pull it by one corner.",
   qualification: "Bachelor of Information Technology",
   college: "Texas College of Management & IT",
-  email: "digdarshankhadka4321@gmail.com",
+  email: contactEmail,
 };
 
 export function ToolStrip({ tools }: { tools: { name: string; path: string }[] }) {

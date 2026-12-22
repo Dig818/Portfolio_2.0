@@ -51,7 +51,7 @@ function contours(ctx: CanvasRenderingContext2D, width: number, height: number, 
   ctx.strokeStyle = colors.getPropertyValue("--palette-ink");
   ctx.globalAlpha = .13;
   ctx.stroke(lines[0]);
-  ctx.strokeStyle = colors.getPropertyValue("--palette-accent");
+  ctx.strokeStyle = colors.getPropertyValue("--contour-highlight") || colors.getPropertyValue("--palette-accent");
   ctx.globalAlpha = .24;
   ctx.lineWidth = 1.4;
   ctx.stroke(lines[1]);

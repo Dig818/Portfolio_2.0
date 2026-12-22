@@ -242,3 +242,7 @@ html:has(.file-dialog[open]) { overflow: hidden; }
   .tool-window { overflow: auto; }
   .tool-track ul[aria-hidden=true] { display: none; }
 }
+
+[data-theme="monochrome"] :is(.eyebrow, footer h3 span, .discipline small, .file-register) {
+  color: var(--palette-ink);
+}
