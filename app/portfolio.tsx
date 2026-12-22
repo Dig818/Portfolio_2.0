@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { themes } from "./themes";
+import { Work, animateWork } from "./work";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -15,12 +15,6 @@ const profile = {
   college: "Texas College of Management & IT",
   email: "digdarshankhadka4321@gmail.com",
 };
-
-const files = [
-  { title: "Portfolio V2", category: "Design & development", summary: "One site for my design and development work.", note: "The desktop navigation becomes a full-screen menu on a phone. Both use the same section links and color settings." },
-  { title: "Backstage pass", category: "Interaction study", summary: "A draggable ID card with a physical flip.", note: "Grab a corner to lift the pass, then let go. The strap bends under the weight of the ticket. Tap it or use Enter to read the reverse." },
-  { title: "Five palettes", category: "Design system study", summary: "One identity across five color themes.", note: "Each palette pairs a ticket color with a contrasting ink. Change the theme in the navigation to see both sides of the ticket update." },
-];
 
 export function ToolStrip({ tools }: { tools: { name: string; path: string }[] }) {
   return <div className="tools-strip" role="region" aria-label="Tools and technologies" tabIndex={0}>
@@ -83,7 +77,6 @@ function Contact() {
 
 export function Portfolio({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState<number | null>(null);
   useGSAP(() => {
     const select = gsap.utils.selector(root);
     const media = gsap.matchMedia();
@@ -94,24 +87,7 @@ export function Portfolio({ children }: { children: ReactNode }) {
         scrollTrigger: {trigger: manifesto, pin: true, scrub: 1, start: "top top", end: "+=120%"},
       });
 
-      const [stage] = select(".gallery");
-      const [track] = select(".reel");
-      const cards = select(".study");
-      const distance = () => cards[cards.length - 1].offsetLeft - cards[0].offsetLeft;
-      const slide = gsap.to(track, {
-        x: () => -distance(), ease: "none",
-        scrollTrigger: {trigger: stage, pin: true, start: "top top", scrub: 1,
-          end: () => "+=" + distance(), invalidateOnRefresh: true},
-      });
-      function followFocus(event: Event) {
-        const index = cards.findIndex(card => card === event.target);
-        const trigger = slide.scrollTrigger;
-        if (index < 0 || !trigger || !(event.target as Element).matches(":focus-visible")) return;
-        const fraction = index / (cards.length - 1);
-        window.scrollTo(0, trigger.start + fraction * (trigger.end - trigger.start));
-        slide.progress(fraction);
-      }
-      track.addEventListener("focusin", followFocus);
+      const cleanUpWork = animateWork(root.current!);
       const frames = select(".craft-frame");
       select(".discipline").forEach((item, i) => {
         if (!i) return;
@@ -121,7 +97,7 @@ export function Portfolio({ children }: { children: ReactNode }) {
       });
       gsap.from(select(".bio, footer h3"), {y: 32, opacity: 0, stagger: .12, ease: "power4.out",
         scrollTrigger: {trigger: select("#contact")[0], start: "top 85%"}});
-      return () => track.removeEventListener("focusin", followFocus);
+      return cleanUpWork;
     });
     return () => media.revert();
   }, {scope: root});
@@ -132,24 +108,7 @@ export function Portfolio({ children }: { children: ReactNode }) {
         <h2>{statement.split(" ").map((word,i) => <span key={i}>{word} </span>)}</h2>
       </div>
     </section>
-    <section id="work" tabIndex={-1}>
-      <div className="gallery chapter"><h2>Selected Work</h2>
-        <div className="reel">{files.map((file,i) =>
-          <button className="study" key={file.title} aria-expanded={open === i}
-            onClick={() => setOpen(open === i ? null : i)}>
-            <span className="art" aria-hidden="true">
-              {i === 0 && <><span className="work-mark" /><span className="version">V.02</span></>}
-              {i === 1 && <span className="ticket">Digdarshan<br />Khadka<span className="pass-barcode" /></span>}
-              {i === 2 && themes.map(t => <span key={t.id} className="sample" data-theme={t.id}>Aa</span>)}
-              <span className="peek">{file.note}</span>
-            </span>
-            <span className="caption"><span className="eyebrow">0{i+1} / 03</span>
-              <span>{file.title}</span><span>{file.category}</span><span>{open === i ? "−" : "+"}</span>
-            </span>
-            <span className="sr-only">{file.summary} {open === i && file.note}</span>
-          </button>)}</div>
-      </div>
-    </section>
+    <Work />
     <section id="craft" tabIndex={-1} className="chapter">
       <h2>Craft & Stack</h2>
       <div className="craft-grid"><div>{disciplines.map(([name, description,, tags]) =>

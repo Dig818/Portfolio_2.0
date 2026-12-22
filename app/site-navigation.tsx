@@ -6,8 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { themes, themeCookieName, type Theme } from "./themes";
 
 const destinations = [
-  ["intro", "Intro"], ["manifesto", "Manifesto"], ["work", "Work"],
-  ["craft", "Craft"], ["contact", "Hire Me"],
+  ["work", "Work"], ["craft", "Craft"], ["contact", "Hire Me"],
 ];
 
 function SectionLinks({ active, close }: { active: string; close?: () => void }) {
@@ -78,14 +77,14 @@ function ThemePicker({ theme, onChange, id, desktop = false }: {
 
 export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
   const [theme, setTheme] = useState(initialTheme);
-  const [active, setActive] = useState("intro");
+  const [active, setActive] = useState("");
   const [compact, setCompact] = useState(false);
   useGSAP(() => {
     const sections = destinations.map(([id]) => document.getElementById(id)!);
     function update() {
       setCompact(scrollY > 64);
       const current = sections.filter(el => el.getBoundingClientRect().top <= innerHeight * .35).pop();
-      setActive(innerHeight + scrollY >= document.documentElement.scrollHeight - 2 ? "contact" : current?.id ?? "intro");
+      setActive(innerHeight + scrollY >= document.documentElement.scrollHeight - 2 ? "contact" : current?.id ?? "");
 
     }
     ScrollTrigger.create({ start: 0, end: "max", onUpdate: update, onRefresh: update });

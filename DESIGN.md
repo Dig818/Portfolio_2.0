@@ -238,3 +238,7 @@ The root ScrollMotion component drives Lenis from the GSAP ticker and forwards s
 ### Continuous homepage — current public layout
 This supersedes the standalone feature, project list and Journey layouts. Use Intro, Manifesto, Selected Work, Craft & Stack and About & Hire Me in that order. Keep the fixed contour field, Backstage surface #1a1621, body #eae6df, display #d4c5f9, accent #ff5e3a and 10% white rules across all five. Visitor palette choices remain available.
 Use Lenis with GSAP, power4.out reveals and one-second scrubbing. Pin the word reveal and horizontal studies. Keep short viewports and reduced motion readable in normal flow. The footer contains education, certificates, LinkedIn, email copy and Kathmandu time.
+
+### Work motion and navigation
+The navigation now contains Work, Craft and Hire Me. The DK mark returns to Intro and the manifesto stays in the page flow. The Work pin moves each file independently. The next file starts raised, smaller and tilted on the right, then turns face-on as the previous file tips away to the left. Scrolling back reverses this sequence. For reduced motion or heights below 560px, present a vertical list.
+Edit the projects array in app/work.tsx to replace the numbered proofs. Set title, image (a path relative to public beginning with /) and alt. The preview dialog contains the full image.

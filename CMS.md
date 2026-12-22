@@ -127,3 +127,6 @@ Figma uses prepared example states. Runtime editing and validation, live draggin
 
 ### Current homepage mapping
 Keep the five public anchors intro, manifesto, work, craft and contact. Edit the manifesto as one sentence. Order three published studies for the horizontal gallery with title, role, summary, preview and interaction note. Order three craft disciplines with description, visual and tool tags. Place the bio, public email, LinkedIn link, education and published credentials in Contact. Preserve separate case-study records for future detail pages. The homepage currently uses local content.
+
+### Work preview update
+The public Work section now uses three ordered placeholder files. Map title, published image and descriptive alt text from each project when the CMS is connected. Keep the number derived from display order. With no published image, render the numbered production file. Role and summary are reserved for project details.
