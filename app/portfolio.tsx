@@ -106,7 +106,7 @@ export function Portfolio({ children }: { children: ReactNode }) {
 
   return <div ref={root} className="portfolio">
     <section id="manifesto" tabIndex={-1}>
-      <div className="statement chapter"><p className="eyebrow">Manifesto</p>
+      <div className="statement chapter">
         <h2 aria-label={statement}>
           {Array.from(statement, (letter, i) =>
             letter === " " ? " " : <span aria-hidden="true" key={i}>{letter}</span>
