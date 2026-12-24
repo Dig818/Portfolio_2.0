@@ -30,7 +30,7 @@ export function ToolStrip({ tools }: { tools: { name: string; path: string }[] }
   </div>;
 }
 
-const statement = "I design interfaces that look sharp in a still frame, and build the motion that makes them feel alive.";
+const statement = "I design interfaces that look sharp in a still frame. Then I build the motion that makes them feel alive, from the first scroll to the way a button responds to a tap.";
 const disciplines = [
   ["UI/UX Design", "I start with the reading order, then build the type scale and components around it.", "Aa", "Figma · Layout · Typography"],
   ["Motion & GSAP", "I tune the weight of a drag, the pause before a reveal and the way a card settles.", "↝", "GSAP · ScrollTrigger · Lenis"],
@@ -84,8 +84,9 @@ export function Portfolio({ children }: { children: ReactNode }) {
     media.add("(prefers-reduced-motion: no-preference) and (min-height: 560px)", () => {
       const [manifesto] = select(".statement");
       gsap.fromTo(select(".statement h2 span"), {opacity: .15}, {
-        opacity: 1, stagger: .04, duration: .24, ease: "power4.out",
-        scrollTrigger: {trigger: manifesto, pin: true, scrub: 1, start: "top top", end: "+=120%"},
+        // Overlap 24 letters so the leading edge fades in gradually.
+        opacity: 1, stagger: .04, duration: .96, ease: "sine.inOut",
+        scrollTrigger: {trigger: manifesto, pin: true, scrub: 1, start: "top top", end: "+=245%"},
       });
 
       const cleanUpWork = animateWork(root.current!);
