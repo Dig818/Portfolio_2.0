@@ -88,3 +88,17 @@
   --leading-display: 1.05;
   --leading-body: 1.55;
 }
+
+:root {
+  --work-topo-opacity: .18;
+  --work-topo-blend: overlay;
+  --work-topo-reduced: .10;
+  --pill-alpha: 72%;
+  --pill-mobile-alpha: 80%;
+  --pill-reduced-alpha: 92%;
+  --pill-rim: rgb(255 255 255 / 8%);
+  --pill-frost: blur(16px) saturate(140%);
+  --pill-morph: 460ms;
+  --pill-delay: calc(var(--pill-morph) + 80ms);
+  --pill-fade: 240ms;
+}

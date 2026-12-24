@@ -88,3 +88,20 @@ Production Next.js on local headless Edge. DevTools Protocol performance metrics
 - Fail for zero long tasks. Browser startup also produced tasks over 50 ms. Avoided blur and limited the project filters to visible artwork. The desktop run still showed outliers. No claim of sustained device FPS or zero forced layouts.
 - Lighthouse 12, provided throttling on local Edge, before final filter scoping. Desktop performance 86, LCP 2250 ms, CLS 0, TBT 30 ms. Mobile emulation performance 97, LCP 2219 ms, CLS 0, TBT 71 ms.
 - Inconclusive for LCP parity. Single-run observer readings before and after were 2616 → 2560 ms desktop and 2160 → 2232 ms mobile. Repeat on target hardware. Physical Android, native history gestures, reduced transparency and full assistive technology testing remain open.
+
+## Work and Craft refinement
+
+T4 typography zoom → T6 push-back → T3 seamless blend. The zoom and reading pause remain intact. The gallery surface is visible from the start, with no opacity tween on the contours. The graphic layer starts at −0.4 depth. It travels only as Work exits. The T6 planes compensate native scroll on outer wrappers while the inner transforms share a 1600px perspective. A complete return swaps the source and destination. A partial reversal retraces the current score to avoid discontinuities.
+
+The Work and Craft scores use 1400ms desktop or 1000ms below 768px. These times set relative choreography under scroll. Wall time depends on input. Work uses .8 scrub, Craft uses .6. The 35% overlap marker, 80/160ms layer starts, 200ms type start, 18ms glyph stagger and 8ms scale accent in the final 200ms live in app/motion-tokens.ts. CSS values live in app/tokens.css. Reduced motion uses a 240ms fade for T6. Focus follows explicit Craft links, never ordinary scrolling.
+
+### Local production review
+
+Edge headless with scripted 1.8s scroll windows. Values are mean animation callback rates, not compositor frame guarantees. Browser emulation uses desktop hardware.
+
+| Viewport | Work forward / reverse | Craft forward / reverse | CLS |
+|---|---|---|---|
+| 1440 × 900 | 120 / 137 | 64 / 109 | 0 |
+| 390 × 844 | 142 / 142 | 89 / 111 | 0 |
+
+No tasks above 50ms during the final sampled windows. An earlier desktop pass averaged 58 on the Craft entrance. Performance varies. Real mid-tier Android, sustained presentation rates and startup long tasks are outside these results. Repeated navigation left no will-change or returning markers. The reduced-motion test focused the Craft heading. The reduced-transparency check reported .92 with no backdrop filter and normal 10% contours.

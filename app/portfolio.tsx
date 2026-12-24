@@ -117,15 +117,19 @@ export function Portfolio({ children }: { children: ReactNode }) {
       </div>
     </section>
     <Work />
-    <section id="craft" tabIndex={-1} className="chapter">
-      <TransitionStage variant="T6" />
-      <h2 data-arrival="">Craft & Stack</h2>
-      <div className="craft-grid"><div>{disciplines.map(([name, description,, tags]) =>
-        <div className="discipline" data-follow="" key={name}><h3>{name}</h3><p>{description}</p><small>{tags}</small></div>)}</div>
-        <div className="frames" aria-hidden="true">{disciplines.map(([name,, glyph, tags]) =>
-          <div key={name} className="craft-frame"><span>{glyph}</span>{tags}</div>)}</div>
+    <section id="craft" tabIndex={-1}>
+      <div className="craft-lock">
+        <div className="craft-plane chapter">
+          <TransitionStage variant="T6" />
+          <h2 tabIndex={-1} data-arrival="">Craft & Stack</h2>
+          <div className="craft-grid"><div>{disciplines.map(([name, description,, tags]) =>
+            <div className="discipline" data-follow="" key={name}><h3>{name}</h3><p>{description}</p><small>{tags}</small></div>)}</div>
+            <div className="frames" aria-hidden="true">{disciplines.map(([name,, glyph, tags]) =>
+              <div key={name} className="craft-frame"><span>{glyph}</span>{tags}</div>)}</div>
+          </div>
+          {children}
+        </div>
       </div>
-      {children}
     </section>
     <Contact />
   </div>;

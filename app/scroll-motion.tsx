@@ -11,6 +11,13 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 export function ScrollMotion() {
   useGSAP(() => {
     const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: reduce)", () => {
+      const focusCraft = () => {
+        if (location.hash === "#craft") document.querySelector<HTMLElement>("#craft h2")?.focus({preventScroll: true});
+      };
+      window.addEventListener("hashchange", focusCraft);
+      return () => window.removeEventListener("hashchange", focusCraft);
+    });
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const lenis = new Lenis({
         autoRaf: false, lerp: motion.lerp,
@@ -30,7 +37,7 @@ export function ScrollMotion() {
         target.focus({ preventScroll: true });
         // Focus and sticky-header clicks can move native scroll between ticker frames.
         const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-        const destination = window.scrollY + target.getBoundingClientRect().top - padding;
+        const destination = window.scrollY + target.getBoundingClientRect().top - (target.id === "craft" ? 0 : padding);
         const heading = target.querySelector<HTMLElement>("h1,h2");
         lenis.scrollTo(destination, { duration: .85, onComplete: () => {
           if (heading && document.activeElement === target) {
