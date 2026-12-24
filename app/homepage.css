@@ -273,7 +273,8 @@ html:has(.file-dialog[open]) { overflow: hidden; }
   .frames { display: none; }
   .craft-grid { grid-template-columns: 1fr; }
   .discipline { min-height: 0; }
-  .statement span { opacity: 1; }
+  /* Override inline scrub values if motion preferences change mid-reveal. */
+  .statement h2 span { opacity: 1 !important; }
 }
 @media (prefers-reduced-motion:reduce) {
   .terrain { background: var(--palette-ink); mask: url("/contours.svg") center/cover; opacity: .08; }

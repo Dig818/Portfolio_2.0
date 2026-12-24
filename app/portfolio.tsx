@@ -83,8 +83,8 @@ export function Portfolio({ children }: { children: ReactNode }) {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference) and (min-height: 560px)", () => {
       const [manifesto] = select(".statement");
-      gsap.fromTo(select(".statement span"), {opacity: .15}, {
-        opacity: 1, stagger: .12, duration: .28, ease: "power4.out",
+      gsap.fromTo(select(".statement h2 span"), {opacity: .15}, {
+        opacity: 1, stagger: .04, duration: .24, ease: "power4.out",
         scrollTrigger: {trigger: manifesto, pin: true, scrub: 1, start: "top top", end: "+=120%"},
       });
 
@@ -106,7 +106,11 @@ export function Portfolio({ children }: { children: ReactNode }) {
   return <div ref={root} className="portfolio">
     <section id="manifesto" tabIndex={-1}>
       <div className="statement chapter"><p className="eyebrow">Manifesto</p>
-        <h2>{statement.split(" ").map((word,i) => <span key={i}>{word} </span>)}</h2>
+        <h2 aria-label={statement}>
+          {Array.from(statement, (letter, i) =>
+            letter === " " ? " " : <span aria-hidden="true" key={i}>{letter}</span>
+          )}
+        </h2>
       </div>
     </section>
     <Work />
