@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { contactEmail } from "./contact";
+import { TransitionStage, useSectionTransition } from "./section-transition";
 import { Work, animateWork } from "./work";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -56,9 +57,10 @@ function Contact() {
     }
   }
   return <section id="contact" tabIndex={-1} className="chapter">
-    <div className="bio">
+    <TransitionStage variant="T3" />
+    <div className="bio" data-arrival="">
       <h2>Behind the screen</h2>
-      <div><p>{profile.intro}</p><p>{profile.story}</p>
+      <div><p data-follow="">{profile.intro}</p><p data-follow="">{profile.story}</p>
         <details><summary>Education & certificates</summary>
           <p>{profile.qualification}<br />{profile.college}</p>
           <p>Certificates coming soon.</p>
@@ -83,7 +85,9 @@ export function Portfolio({ children }: { children: ReactNode }) {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference) and (min-height: 560px)", () => {
       const [manifesto] = select(".statement");
-      gsap.fromTo(select(".statement h2 span"), {opacity: .15}, {
+      const letters = select(".statement h2 span");
+      gsap.set(letters, { opacity: .15 });
+      gsap.to(letters, {
         // Overlap 24 letters so the leading edge fades in gradually.
         opacity: 1, stagger: .04, duration: .96, ease: "sine.inOut",
         scrollTrigger: {trigger: manifesto, pin: true, scrub: 1, start: "top top", end: "+=245%"},
@@ -97,17 +101,23 @@ export function Portfolio({ children }: { children: ReactNode }) {
           .to(frames[i-1], {opacity: 0, y: -20, ease: "none"}, 0)
           .fromTo(frames[i], {opacity: 0, y: 20}, {opacity: 1, y: 0, ease: "power4.out"}, 0);
       });
-      gsap.from(select(".bio, footer h3"), {y: 32, opacity: 0, stagger: .12, ease: "power4.out",
+      gsap.from(select("footer h3"), {y: 32, opacity: 0, stagger: .12, ease: "power4.out",
         scrollTrigger: {trigger: select("#contact")[0], start: "top 85%"}});
       return cleanUpWork;
     });
     return () => media.revert();
   }, {scope: root});
 
+  useSectionTransition({from: ".hero-location", to: "#manifesto", variant: "T1"});
+  useSectionTransition({from: ".statement h2", to: "#work", variant: "T5"});
+  useSectionTransition({from: ".work-sheet", to: "#craft", variant: "T6"});
+  useSectionTransition({from: ".tool-window", to: "#contact", variant: "T3"});
+
   return <div ref={root} className="portfolio">
     <section id="manifesto" tabIndex={-1}>
+      <TransitionStage variant="T1" />
       <div className="statement chapter">
-        <h2 aria-label={statement}>
+        <h2 data-arrival="" aria-label={statement}>
           {Array.from(statement, (letter, i) =>
             letter === " " ? " " : <span aria-hidden="true" key={i}>{letter}</span>
           )}
@@ -116,9 +126,10 @@ export function Portfolio({ children }: { children: ReactNode }) {
     </section>
     <Work />
     <section id="craft" tabIndex={-1} className="chapter">
-      <h2>Craft & Stack</h2>
+      <TransitionStage variant="T6" />
+      <h2 data-arrival="">Craft & Stack</h2>
       <div className="craft-grid"><div>{disciplines.map(([name, description,, tags]) =>
-        <div className="discipline" key={name}><h3>{name}</h3><p>{description}</p><small>{tags}</small></div>)}</div>
+        <div className="discipline" data-follow="" key={name}><h3>{name}</h3><p>{description}</p><small>{tags}</small></div>)}</div>
         <div className="frames" aria-hidden="true">{disciplines.map(([name,, glyph, tags]) =>
           <div key={name} className="craft-frame"><span>{glyph}</span>{tags}</div>)}</div>
       </div>

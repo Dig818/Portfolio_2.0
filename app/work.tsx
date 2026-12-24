@@ -1,3 +1,4 @@
+import { TransitionStage } from "./section-transition";
 import Image from "next/image";
 import { useRef, type CSSProperties } from "react";
 import gsap from "gsap";
@@ -191,14 +192,17 @@ function ProjectFile({ project, index }: { project: Project; index: number }) {
 export function Work() {
   return <section id="work" tabIndex={-1} aria-labelledby="work-heading">
     <div className="gallery chapter" style={layout}>
-      <div className="work-heading">
-        <h2 id="work-heading">Selected Work</h2>
-        <span className="eyebrow">({twoDigits(projects.length)})</span>
+      <div className="work-sheet">
+        <TransitionStage variant="T5" />
+        <div className="work-heading">
+          <h2 id="work-heading">Selected Work</h2>
+          <span className="eyebrow" data-hover="">({twoDigits(projects.length)})</span>
+        </div>
+        <div className="reel" data-arrival="">
+          {projects.map((project, index) => <ProjectFile key={project.title} project={project} index={index} />)}
+        </div>
+        <div className="file-rail" aria-hidden="true"><div className="file-progress" /></div>
       </div>
-      <div className="reel">
-        {projects.map((project, index) => <ProjectFile key={project.title} project={project} index={index} />)}
-      </div>
-      <div className="file-rail" aria-hidden="true"><div className="file-progress" /></div>
     </div>
   </section>;
 }

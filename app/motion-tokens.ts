@@ -1,0 +1,15 @@
+export const motion = {
+  arrive: ".16,1,.3,1", exit: ".7,0,.84,0",
+  perspective: 1600, overlap: .35, scrub: .6, lerp: .09,
+  depth: { background: -.4, mid: 0, foreground: .6 },
+  duration: 1200, settleMs: 8, settleScale: 1.002,
+  layerMs: 40, glyphMs: 18, listMs: 60, bodyMs: 80,
+  crossfadeMs: 240, rise: 12, hover: 6, hoverMs: 400,
+  saturation: { out: .65, incoming: .6 },
+  edge: { bars: 18, pattern: [.24, .8, .4, 1, .56, .32] },
+  panel: { x: .16, y: .28, offset: 22 },
+  recess: { scale: .88, z: -160, y: 48 },
+  blend: { y: 14 },
+} as const;
+
+export type Variant = "T1" | "T5" | "T6" | "T3";

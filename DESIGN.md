@@ -259,3 +259,6 @@ Wait for Anton before showing the slices. Apply both measured word transforms im
 The three 16:9 project slots follow a pinned arc. Each incoming frame rises from the right-hand stack and settles flat at center as the previous frame bows down and left. Scroll progress drives 20 transformed strips so reversing the scroll retraces the bend. Tune geometry and timing in the work config in app/work.tsx. Reduced motion and short screens use a vertical list. Keep the numbered placeholders until approved project media and alt text are available.
 
 The longer Manifesto reveals individual letters over 245% of the viewport height, overlapping 24 letters with a smooth sine fade. Keep spaces natural and expose the complete heading to screen readers.
+
+### Chapter transitions
+Keep the five sections and existing pins. The hero edge echoes the pass barcode, a narrow panel opens into the first project, the final sheet recedes into Craft, and a theme-colored veil leads into Contact. See [MOTION.md](MOTION.md) for the reference catalog, motion score, adaptations and review cases.

@@ -3,6 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "./motion-tokens";
 import Lenis from "lenis";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -12,7 +13,7 @@ export function ScrollMotion() {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const lenis = new Lenis({
-        autoRaf: false,
+        autoRaf: false, lerp: motion.lerp,
         virtualScroll: () => !document.body.inert,
         prevent: node => node.matches("dialog, textarea, .theme-options"),
       });
@@ -30,7 +31,13 @@ export function ScrollMotion() {
         // Focus and sticky-header clicks can move native scroll between ticker frames.
         const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
         const destination = window.scrollY + target.getBoundingClientRect().top - padding;
-        lenis.scrollTo(destination, { duration: .85 });
+        const heading = target.querySelector<HTMLElement>("h1,h2");
+        lenis.scrollTo(destination, { duration: .85, onComplete: () => {
+          if (heading && document.activeElement === target) {
+            heading.tabIndex = -1;
+            heading.focus({ preventScroll: true });
+          }
+        }});
       }
       document.addEventListener("click", follow);
       const tick = (seconds: number) => lenis.raf(seconds * 1000);
