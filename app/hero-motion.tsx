@@ -62,7 +62,7 @@ function contours(ctx: CanvasRenderingContext2D, width: number, height: number, 
 const intro = {
   turn: .56, stagger: .042, expand: .68, settle: .65, breakLead: .2,
   slide: .62, slideStagger: .055, slideEase: "power3.out",
-  turnEase: "power2.inOut", expandEase: "power2.inOut", settleEase: "power4.out",
+  turnEase: "power2.inOut", expandEase: "power2.inOut", settleEase: "power2.inOut",
 };
 
 function playIntro(hero: HTMLElement, terrain: HTMLElement) {
@@ -119,14 +119,15 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
     const supporting = Array.from(document.querySelectorAll<HTMLElement>(
       ".top-bar, .mobile-header, .hero-role, .hero-location, .hero-actions, .pass-stage, .scroll-hint"
     )).filter(element => element.offsetHeight > 0);
-    const move = gsap.timeline({ onComplete: finish, defaults: { ease: intro.settleEase } });
+    const move = gsap.timeline({ paused: true, onComplete: finish, defaults: { ease: intro.settleEase } });
     animation = move;
     words.forEach((word, i) => {
-      // Separate the baselines before the second word crosses under the first.
-      move.set(word.parentElement, { overflow: "visible" }, 0)
+      // Invert the layout change in this paint, before the next GSAP tick.
+      move.set(word.parentElement, { overflow: "visible", immediateRender: true }, 0)
         .set(word, {
+          immediateRender: true,
           transformOrigin: "0 0", x: start[i].left - end[i].left, y: start[i].top - end[i].top,
-          scale: start[i].width / end[i].width,
+          scaleX: start[i].width / end[i].width, scaleY: start[i].height / end[i].height,
         }, 0)
         .to(word, { y: 0, duration: intro.settle }, 0)
         .to(word, { x: 0, scale: 1, duration: intro.settle - intro.breakLead }, intro.breakLead);
@@ -134,7 +135,7 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
     move.from(supporting, {
       y: 20, opacity: 0, duration: intro.slide, stagger: intro.slideStagger, ease: intro.slideEase,
     }, intro.breakLead);
-    move.progress(0, true);
+    move.play();
   }
 
   window.addEventListener("resize", finish);

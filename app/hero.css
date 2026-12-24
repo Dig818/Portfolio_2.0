@@ -510,6 +510,8 @@ input.pass-copy { font-size: 4.7cqw; padding-inline: 2cqw; user-select: text; cu
   }
   .terrain[aria-busy] { clip-path: inset(42% 38%); }
   body:has(.terrain[aria-busy]) {
+    /* SplitText inserts the glyphs only after the display font is ready. */
+    .hero-title:not(:has(i b)) { visibility: hidden; }
     .top-bar, .mobile-header, .hero-role, .hero-location, .hero-actions,
     .pass-stage, .scroll-hint, .portfolio { visibility: hidden; }
     .hero-title {

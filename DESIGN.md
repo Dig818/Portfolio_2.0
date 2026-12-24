@@ -251,3 +251,6 @@ Both radio groups use the existing changeTheme setter inside a root View Transit
 
 ### Hero preloader
 Reuse the existing Anton heading and contour canvas. GSAP SplitText rolls matching glyph faces, then the canvas opens from the center and the measured words settle into their original two lines. Refresh restarts at the hero and clears any section hash. Direct links and restored history visits retain their destination. Supporting elements slide in with a 55ms stagger. Reduced motion skips the sequence. A resize ends the sequence and releases the input lock.
+
+### Refresh stability
+Wait for Anton before showing the slices. Apply both measured word transforms immediately on the paused timeline before starting playback so the final layout cannot flash for a frame.
