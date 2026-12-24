@@ -47,14 +47,14 @@ T4 replaces the earlier T5 panel. T2 and T5 would duplicate the takeover. T7 nee
 ## 3. Engineering map
 
 - [app/motion-tokens.ts](app/motion-tokens.ts) owns the curves, times, stage depth and variant parameters.
-- [app/section-transition.tsx](app/section-transition.tsx) exports TransitionStage and useSectionTransition({ from, to, variant, direction?, reduced? }). The typography function implements T4. The other builders are edge (sequential bar lifts), recess (vertical counter-travel and Z retreat) and blend (veil and text).
+- [app/section-transition.tsx](app/section-transition.tsx) exports TransitionStage and useSectionTransition({ from, to, variant, direction?, reduced? }). The typography function implements T4. Its pinned timeline finishes the letters, holds for 42vh and zooms for 112vh before the Work entrance. The gallery inherits the final stroke color. The other builders are edge (sequential bar lifts), recess (vertical counter-travel and Z retreat) and blend (veil and text).
 - [app/portfolio.tsx](app/portfolio.tsx) binds the four movements. [app/work.tsx](app/work.tsx) keeps the existing card mesh and pin inside the sheet. [app/scroll-motion.tsx](app/scroll-motion.tsx) owns the only Lenis loop and hash navigation.
 - [app/homepage.css](app/homepage.css) contains stage clipping, theme bindings and the transform-based compact header.
 - [stories/Chapters.stories.tsx](stories/Chapters.stories.tsx) contains isolated two-plane scroll fixtures. Run npx storybook dev -p 6006. Scroll down for Forward and up for Back. Use the viewport toolbar to combine direction and preference with a phone width.
 
 ## 4. Motion contract
 
-The page uses real scroll positions. No route is committed during same-document travel. One reversible timeline per boundary avoids duplicate entrance tweens. Preserve the existing letter stagger and project bend. Keep focus with the reader during passive scrolling. Move it on deliberate navigation only. Use the compact arrow on fine pointers during motion and preserve scrollbar geometry. Interactive controls retain their own cursors. Keep sound off. Reduced motion drops 3D travel and uses a short heading fade. Reduced transparency removes transition filters and the veil. No full-page blur or duplicated artwork.
+The page uses real scroll positions. No route is committed during same-document travel. One reversible timeline per boundary avoids duplicate entrance tweens. Preserve the existing letter stagger and project bend. T4 starts the Work heading at entry because the outgoing zoom has already finished. Keep focus with the reader during passive scrolling. Move it on deliberate navigation only. Use the compact arrow on fine pointers during motion and preserve scrollbar geometry. Interactive controls retain their own cursors. Keep sound off. Reduced motion drops 3D travel and uses a short heading fade. Reduced transparency removes transition filters and the veil. No full-page blur or duplicated artwork.
 
 | Detail | Implementation |
 |---|---|

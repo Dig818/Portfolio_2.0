@@ -264,3 +264,5 @@ The longer Manifesto reveals individual letters over 245% of the viewport height
 Keep the five sections and existing pins. The hero edge echoes the pass barcode, the completed Manifesto zooms into an I as the first project enters, the final sheet recedes into Craft, and a theme-colored veil leads into Contact. See [MOTION.md](MOTION.md) for the reference catalog, motion score, adaptations and review cases.
 
 The preloader prepares both glyph faces while hidden and waits for a short run of stable frames before revealing the rolling title. A deadline prevents slow devices waiting indefinitely.
+
+The Manifesto pin now owns the reveal, reading pause and type zoom on one timeline. After the 245vh reveal, keep the full sentence still for 42vh, then zoom for 112vh. Selected Work uses the outgoing ink as its paper and the original surface as its text in every theme. The individual files retain their dark or light theme artwork.

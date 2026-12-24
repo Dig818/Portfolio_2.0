@@ -80,19 +80,12 @@ function Contact() {
 
 export function Portfolio({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
+  // Register the upstream pin before measuring Work and Craft.
+  useSectionTransition({from: ".statement h2", to: "#work", variant: "T4"});
   useGSAP(() => {
     const select = gsap.utils.selector(root);
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference) and (min-height: 560px)", () => {
-      const [manifesto] = select(".statement");
-      const letters = select(".statement h2 span");
-      gsap.set(letters, { opacity: .15 });
-      gsap.to(letters, {
-        // Overlap 24 letters so the leading edge fades in gradually.
-        opacity: 1, stagger: .04, duration: .96, ease: "sine.inOut",
-        scrollTrigger: {trigger: manifesto, pin: true, scrub: 1, start: "top top", end: "+=245%"},
-      });
-
       const cleanUpWork = animateWork(root.current!);
       const frames = select(".craft-frame");
       select(".discipline").forEach((item, i) => {
@@ -109,7 +102,6 @@ export function Portfolio({ children }: { children: ReactNode }) {
   }, {scope: root});
 
   useSectionTransition({from: ".hero-location", to: "#manifesto", variant: "T1"});
-  useSectionTransition({from: ".statement h2", to: "#work", variant: "T4"});
   useSectionTransition({from: ".work-sheet", to: "#craft", variant: "T6"});
   useSectionTransition({from: ".tool-window", to: "#contact", variant: "T3"});
 

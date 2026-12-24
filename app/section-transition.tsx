@@ -45,10 +45,9 @@ function score() {
 }
 
 function typography({ outgoing, incoming, opaque }: Scene) {
-  const tl = score();
-  const glyphs = Array.from(outgoing.querySelectorAll("span")).filter(
-    glyph => glyph.textContent?.toLowerCase() === "i"
-  );
+  const page = outgoing.parentElement!;
+  const letters = Array.from(outgoing.querySelectorAll("span"));
+  const glyphs = letters.filter(glyph => glyph.textContent?.toLowerCase() === "i");
   // Measure in local layout coordinates, unaffected by the current scrub transform.
   const center = () => ({ x: outgoing.offsetWidth / 2, y: outgoing.offsetHeight / 2 });
   let stem: HTMLElement | undefined;
@@ -66,20 +65,30 @@ function typography({ outgoing, incoming, opaque }: Scene) {
     stem?.removeAttribute("data-stem");
   });
 
-  const { scale, close, release } = m.zoom;
-  // Only widen the selected stroke at high magnification to bound the text texture.
-  tl.fromTo(outgoing, { scale: 1, x: 0, y: 0 }, {
-    scale, duration: close, ease: "power2.in",
-    x: () => stem ? (center().x - stem.offsetLeft - stem.offsetWidth/2) * scale : 0,
-    y: () => stem ? (center().y - stem.offsetTop - stem.offsetHeight/2) * scale + innerHeight * m.zoom.travel : 0,
-  }, 0)
+  // Timeline units are viewport heights. A single playhead keeps the complete
+  // sentence on screen for the hold, even on a flick or a direction change.
+  const { reveal, hold, duration, feather, scale } = m.zoom;
+  const step = reveal / (letters.length - 1 + feather);
+  const zoomAt = reveal + hold;
+  gsap.set(letters, { opacity: .15 });
+  const reading = gsap.timeline({ paused: true })
+    .to(letters, { opacity: 1, stagger: step, duration: feather * step, ease: "sine.inOut" })
+    .fromTo(outgoing, { scale: 1, x: 0, y: 0 }, {
+      scale, duration, ease: "power4.in",
+      x: () => stem ? (center().x - stem.offsetLeft - stem.offsetWidth/2) * scale : 0,
+      y: () => stem ? (center().y - stem.offsetTop - stem.offsetHeight/2) * scale : 0,
+    }, zoomAt)
     .fromTo(outgoing, { "--stem-width": 0 }, {
-      "--stem-width": m.zoom.stem, duration: close-start, ease: exit,
-    }, start)
-    .fromTo(outgoing, {opacity: 1}, {opacity: opaque ? 1 : 0, duration: release-close}, close)
-    .fromTo(incoming, {y: m.rise, opacity: opaque ? 1 : 0},
-      {y: 0, opacity: 1, duration: settle-close}, close);
-  return tl;
+      "--stem-width": m.zoom.stem, duration: duration * .22, ease: "power2.in",
+    }, zoomAt + duration * .78);
+  ScrollTrigger.create({
+    trigger: page, start: "top top", end: () => "+=" + innerHeight * (zoomAt + duration),
+    pin: true, scrub: m.scrub, animation: reading, invalidateOnRefresh: true,
+  });
+
+  // Work only enters once the enlarged stroke has become its background.
+  return score().fromTo(incoming, {y: m.rise, opacity: opaque ? 1 : 0},
+    {y: 0, opacity: 1, duration: settle-start}, start);
 }
 
 function edge({ field, outgoing, direction }: Scene) {
@@ -138,7 +147,7 @@ export function useSectionTransition({from, to, variant, direction = 1, reduced 
         gsap.set(chars, {y: m.rise, opacity: opaque ? 1 : 0});
         tl.to(chars, {
           y: 0, opacity: 1, stagger: beat(m.glyphMs), duration: beat(m.bodyMs),
-        }, start);
+        }, variant === "T4" ? 0 : start);
       }
       const copy = section.querySelectorAll("[data-follow]");
       if (copy.length) tl.fromTo(copy, { opacity: opaque ? 1 : 0, y: m.rise }, {
@@ -174,7 +183,7 @@ export function useSectionTransition({from, to, variant, direction = 1, reduced 
         for (const el of targets) el.style.willChange = active ? "transform, opacity" : "";
       }
       ScrollTrigger.create({
-        invalidateOnRefresh: variant === "T4", trigger: section, start: "top bottom", end: "top 10%",
+        trigger: section, start: "top bottom", end: "top 10%",
         scrub: m.scrub, animation: tl,
         onToggle: self => promote(self.isActive),
         onScrubComplete: self => {
