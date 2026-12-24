@@ -254,3 +254,6 @@ Reuse the existing Anton heading and contour canvas. GSAP SplitText rolls matchi
 
 ### Refresh stability
 Wait for Anton before showing the slices. Apply both measured word transforms immediately on the paused timeline before starting playback so the final layout cannot flash for a frame.
+
+### Selected Work motion
+The three 16:9 project slots follow a pinned arc. Each incoming frame rises from the right-hand stack and settles flat at center as the previous frame bows down and left. Scroll progress drives 20 transformed strips so reversing the scroll retraces the bend. Tune geometry and timing in the work config in app/work.tsx. Reduced motion and short screens use a vertical list. Keep the numbered placeholders until approved project media and alt text are available.
