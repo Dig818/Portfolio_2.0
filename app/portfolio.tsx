@@ -5,7 +5,8 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { contactEmail } from "./contact";
-import { Work, animateWork } from "./work";
+import { pushBack } from "./push-back";
+import { Work } from "./work";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -82,14 +83,7 @@ export function Portfolio({ children }: { children: ReactNode }) {
     const select = gsap.utils.selector(root);
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference) and (min-height: 560px)", () => {
-      const [manifesto] = select(".statement");
-      gsap.fromTo(select(".statement h2 span"), {opacity: .15}, {
-        // Overlap 24 letters so the leading edge fades in gradually.
-        opacity: 1, stagger: .04, duration: .96, ease: "sine.inOut",
-        scrollTrigger: {trigger: manifesto, pin: true, scrub: 1, start: "top top", end: "+=245%"},
-      });
-
-      const cleanUpWork = animateWork(root.current!);
+      const cleanUpWork = pushBack(root.current!);
       const frames = select(".craft-frame");
       select(".discipline").forEach((item, i) => {
         if (!i) return;
@@ -105,16 +99,21 @@ export function Portfolio({ children }: { children: ReactNode }) {
   }, {scope: root});
 
   return <div ref={root} className="portfolio">
-    <section id="manifesto" tabIndex={-1}>
-      <div className="statement chapter">
-        <h2 aria-label={statement}>
-          {Array.from(statement, (letter, i) =>
-            letter === " " ? " " : <span aria-hidden="true" key={i}>{letter}</span>
-          )}
-        </h2>
+    <div className="push-track">
+      <div id="work" tabIndex={-1} aria-labelledby="work-heading" />
+      <div className="push-stage">
+        <section id="manifesto" tabIndex={-1}>
+          <div className="statement chapter">
+            <h2 aria-label={statement}>
+              {Array.from(statement, (letter, i) =>
+                letter === " " ? " " : <span aria-hidden="true" key={i}>{letter}</span>
+              )}
+            </h2>
+          </div>
+        </section>
+        <Work />
       </div>
-    </section>
-    <Work />
+    </div>
     <section id="craft" tabIndex={-1} className="chapter">
       <h2>Craft & Stack</h2>
       <div className="craft-grid"><div>{disciplines.map(([name, description,, tags]) =>

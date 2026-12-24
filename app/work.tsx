@@ -11,7 +11,7 @@ const work = {
   captionGap: "clamp(.625rem, 1.1vw, 1.25rem)",
   railBottom: "6svh",
   hover: { duration: ".4s", scale: 1.025, ease: "cubic-bezier(.22,1,.36,1)" },
-  scrub: .65, stepHeight: .95, perspective: 1750,
+  stepHeight: .95, perspective: 1750,
   slices: 20, bend: .065, restingBend: -.28,
   exitViewport: .88, exitWidths: 1.65, captionLift: 20,
   ease: "sine.inOut",
@@ -84,22 +84,15 @@ function makeBend(card: HTMLElement) {
   return { state, render, dispose() { mesh.remove(); art.style.removeProperty("opacity"); } };
 }
 
-// Called in Portfolio's useGSAP media context, after the manifesto pin.
-export function animateWork(root: HTMLElement) {
+export function animateWork(root: HTMLElement, master: gsap.core.Timeline, startAt: number) {
   const stage = root.querySelector<HTMLElement>(".gallery")!;
   const cards = Array.from(stage.querySelectorAll<HTMLButtonElement>(".file-card"));
   const reel = stage.querySelector<HTMLElement>(".reel")!;
   reel.dataset.pinned = "true";
 
   const bends = cards.map(makeBend);
-  const timeline = gsap.timeline({
-    defaults: { ease: work.ease },
-    scrollTrigger: {
-      trigger: stage, start: "top top", pin: true, scrub: work.scrub,
-      end: () => "+=" + (cards.length - 1) * innerHeight * work.stepHeight,
-      invalidateOnRefresh: true,
-    },
-  });
+  const timeline = gsap.timeline({ defaults: { ease: work.ease } });
+  const distance = (cards.length - 1) * work.stepHeight;
 
   cards.forEach((card, index) => {
     const caption = card.querySelector(".file-caption");
@@ -138,13 +131,15 @@ export function animateWork(root: HTMLElement) {
     scaleX: 1, duration: cards.length - 1, ease: "none",
   }, 0);
 
+  master.add(timeline.duration(distance), startAt);
+
   function followFocus(event: Event) {
     const index = cards.findIndex(card => card === event.target);
-    const trigger = timeline.scrollTrigger;
+    const trigger = master.scrollTrigger;
     if (index < 0 || !trigger || !cards[index].matches(":focus-visible")) return;
-    const progress = index / (cards.length - 1);
+    const progress = (startAt + index * work.stepHeight) / master.duration();
     window.scrollTo(0, trigger.start + progress * (trigger.end - trigger.start));
-    timeline.progress(progress);
+    master.progress(progress);
   }
   reel.addEventListener("focusin", followFocus);
   return () => {
@@ -189,7 +184,7 @@ function ProjectFile({ project, index }: { project: Project; index: number }) {
 }
 
 export function Work() {
-  return <section id="work" tabIndex={-1} aria-labelledby="work-heading">
+  return <section className="work-plane" aria-labelledby="work-heading">
     <div className="gallery chapter" style={layout}>
       <div className="work-heading">
         <h2 id="work-heading">Selected Work</h2>
