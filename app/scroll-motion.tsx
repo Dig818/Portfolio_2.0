@@ -29,35 +29,15 @@ export function ScrollMotion() {
         target.focus({ preventScroll: true });
         // Focus and sticky-header clicks can move native scroll between ticker frames.
         const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-        const destination = window.scrollY + target.getBoundingClientRect().top - (target.matches(".is-staged #work") ? 0 : padding);
+        const destination = window.scrollY + target.getBoundingClientRect().top - padding;
         lenis.scrollTo(destination, { duration: .85 });
       }
       document.addEventListener("click", follow);
-      // Let Lenis own the final few pixels too. Never snap during the overlap.
-      function settlePush() {
-        if (lenis.isScrolling || lenis.isTouching || document.body.inert ||
-            document.querySelector("dialog[open]")) return;
-        const marker = document.querySelector(".is-staged #work");
-        const stage = document.querySelector<HTMLElement>(".is-staged .push-stage");
-        if (!marker || !stage) return;
-        const remaining = marker.getBoundingClientRect().top;
-        const height = stage.offsetHeight;
-        if (remaining <= 1 || remaining >= height - 1) return;
-        if (remaining > height * .15 && remaining < height * .85) return;
-        const offset = remaining < height / 2 ? remaining : remaining - height;
-        lenis.scrollTo(window.scrollY + offset, { duration: .32 });
-      }
-      let idle: number | undefined;
-      lenis.on("scroll", () => {
-        window.clearTimeout(idle);
-        idle = window.setTimeout(settlePush, 260);
-      });
       const tick = (seconds: number) => lenis.raf(seconds * 1000);
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
       return () => {
-        window.clearTimeout(idle);
         document.removeEventListener("click", follow);
         gsap.ticker.remove(tick);
         lenis.destroy();

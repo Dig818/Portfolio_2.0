@@ -286,32 +286,3 @@ html:has(.file-dialog[open]) { overflow: hidden; }
 [data-theme="monochrome"] :is(.eyebrow, footer h3 span, .discipline small, .file-register) {
   color: var(--palette-ink);
 }
-
-/* The Work hash stays in document space while both visual planes stick. */
-.push-track { display: grid; position: relative; }
-.push-stage { display: contents; }
-.push-track #work { grid-row: 2; }
-.push-track.is-staged { display: block; height: var(--track-height); }
-.is-staged #work { position: absolute; top: var(--work-start); scroll-margin-top: -5rem; }
-.is-staged .push-stage {
-  display: block;
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: clip;
-  perspective: 1600px;
-  perspective-origin: 50% 45%;
-}
-.is-staged :is(#manifesto,.work-plane) {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-}
-.push-stage[data-phase="push"] > section { will-change: transform, opacity, filter; pointer-events: none; }
-.push-stage[data-phase="read"] .work-plane,
-.push-stage[data-phase="work"] #manifesto { visibility: hidden; }
-.push-stage[data-phase="read"] #manifesto,
-.push-stage[data-phase="work"] .work-plane { filter: none !important; transform: none !important; }
-@media (max-width: 767.99px) {
-  .is-staged .push-stage { perspective: 1200px; }
-}

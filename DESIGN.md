@@ -259,6 +259,3 @@ Wait for Anton before showing the slices. Apply both measured word transforms im
 The three 16:9 project slots follow a pinned arc. Each incoming frame rises from the right-hand stack and settles flat at center as the previous frame bows down and left. Scroll progress drives 20 transformed strips so reversing the scroll retraces the bend. Tune geometry and timing in the work config in app/work.tsx. Reduced motion and short screens use a vertical list. Keep the numbered placeholders until approved project media and alt text are available.
 
 The longer Manifesto reveals individual letters over 245% of the viewport height, overlapping 24 letters with a smooth sine fade. Keep spaces natural and expose the complete heading to screen readers.
-
-### Manifesto to Selected Work
-One sticky stage runs the 245svh letter reveal, a 100svh Push Back transition and 95svh per project change. The document-space #work marker targets the first flat card. Lenis settles the outer 15% of the transition after scrolling stops. Mobile halves the depth, caps blur at 6px and removes tilt. Reduced motion, reduced transparency and short viewports keep the two sections in normal flow.
