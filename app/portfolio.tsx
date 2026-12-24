@@ -109,7 +109,7 @@ export function Portfolio({ children }: { children: ReactNode }) {
   }, {scope: root});
 
   useSectionTransition({from: ".hero-location", to: "#manifesto", variant: "T1"});
-  useSectionTransition({from: ".statement h2", to: "#work", variant: "T5"});
+  useSectionTransition({from: ".statement h2", to: "#work", variant: "T4"});
   useSectionTransition({from: ".work-sheet", to: "#craft", variant: "T6"});
   useSectionTransition({from: ".tool-window", to: "#contact", variant: "T3"});
 

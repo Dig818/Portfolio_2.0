@@ -8,7 +8,7 @@ import type { Variant } from "../app/motion-tokens";
 
 const chapters = {
   T1: ["Digdarshan Khadka", "I design interfaces"],
-  T5: ["I design interfaces", "Selected Work"],
+  T4: ["I design interfaces", "Selected Work"],
   T6: ["Project 03", "Craft & Stack"],
   T3: ["Craft & Stack", "Behind the screen"],
 };
@@ -23,7 +23,7 @@ function Boundary({variant, reverse, reduced}: Props) {
   }, [reverse, variant, reduced]);
   const style = { height: "100vh", display: "grid", placeItems: "center", position: "relative" } as const;
   return <main className="portfolio">
-    <div style={style}><h2 id="before">{from}</h2></div>
+    <div style={{...style, overflow:"clip"}}><h2 id="before" style={{position: "relative"}}>{Array.from(from, (letter, i) => <span key={i}>{letter}</span>)}</h2></div>
     <section style={style} id="after">
       <TransitionStage variant={variant} />
       <div data-arrival="" style={{position: "relative"}}><h2>{to}</h2></div>
@@ -43,11 +43,11 @@ export const T1ForwardReduced: Story = { args: { variant: "T1", reverse: false, 
 export const T1BackMotion: Story = { args: { variant: "T1", reverse: true, reduced: false } };
 export const T1BackReduced: Story = { args: { variant: "T1", reverse: true, reduced: true } };
 export const T1Mobile: Story = { args: { variant: "T1" }, globals: { viewport: { value: "mobile2" } } };
-export const T5ForwardMotion: Story = { args: { variant: "T5", reverse: false, reduced: false } };
-export const T5ForwardReduced: Story = { args: { variant: "T5", reverse: false, reduced: true } };
-export const T5BackMotion: Story = { args: { variant: "T5", reverse: true, reduced: false } };
-export const T5BackReduced: Story = { args: { variant: "T5", reverse: true, reduced: true } };
-export const T5Mobile: Story = { args: { variant: "T5" }, globals: { viewport: { value: "mobile2" } } };
+export const T4ForwardMotion: Story = { args: { variant: "T4", reverse: false, reduced: false } };
+export const T4ForwardReduced: Story = { args: { variant: "T4", reverse: false, reduced: true } };
+export const T4BackMotion: Story = { args: { variant: "T4", reverse: true, reduced: false } };
+export const T4BackReduced: Story = { args: { variant: "T4", reverse: true, reduced: true } };
+export const T4Mobile: Story = { args: { variant: "T4" }, globals: { viewport: { value: "mobile2" } } };
 export const T6ForwardMotion: Story = { args: { variant: "T6", reverse: false, reduced: false } };
 export const T6ForwardReduced: Story = { args: { variant: "T6", reverse: false, reduced: true } };
 export const T6BackMotion: Story = { args: { variant: "T6", reverse: true, reduced: false } };

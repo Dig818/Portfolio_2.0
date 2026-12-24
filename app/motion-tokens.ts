@@ -7,9 +7,9 @@ export const motion = {
   crossfadeMs: 240, rise: 12, hover: 6, hoverMs: 400,
   saturation: { out: .65, incoming: .6 },
   edge: { bars: 18, pattern: [.24, .8, .4, 1, .56, .32] },
-  panel: { x: .16, y: .28, offset: 22 },
+  zoom: { scale: 13, travel: .27, close: .62, release: .86, stem: 18 },
   recess: { scale: .88, z: -160, y: 48 },
   blend: { y: 14 },
 } as const;
 
-export type Variant = "T1" | "T5" | "T6" | "T3";
+export type Variant = "T1" | "T4" | "T6" | "T3";

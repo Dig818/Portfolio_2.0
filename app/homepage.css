@@ -308,10 +308,6 @@ html:has(.file-dialog[open]) { overflow: hidden; }
   perspective-origin: 50% 45%;
 }
 .scene-field { height: 100%; transform-style: preserve-3d; }
-[data-variant="T5"] .scene-field {
-  border: 1px solid var(--palette-line);
-  border-radius: .75rem;
-}
 .reel { position: relative; }
 #manifesto, #craft, #contact { position: relative; }
 .transition-stage { height: 100svh; }
@@ -322,10 +318,6 @@ html:has(.file-dialog[open]) { overflow: hidden; }
   background: var(--palette-ink);
   opacity: .19;
   transform-origin: bottom;
-}
-[data-variant="T5"] .scene-field {
-  background: color-mix(in srgb, var(--palette-ink) 9%, var(--palette-surface));
-  transform-origin: center top;
 }
 [data-variant="T3"] { top: -20svh; }
 [data-variant="T3"] .scene-field {
@@ -346,4 +338,15 @@ html:has(.file-dialog[open]) { overflow: hidden; }
   .hero-shell:has(.transition-stage[data-moving]) {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='24'%3E%3Cpath transform='scale(.85)' fill='black' stroke='white' stroke-width='1.6' stroke-linejoin='round' d='M2 2v19l5-5 4 8 4-2-4-8h7Z'/%3E%3C/svg%3E") 2 2, auto;
   }
+}
+
+.statement { overflow: clip; }
+.statement h2 { position: relative; }
+[data-stem] { position: relative; }
+[data-stem]::after {
+  content: "";
+  position: absolute;
+  inset: 28% 15%;
+  background: currentColor;
+  transform: scaleX(var(--stem-width, 0)) scaleY(clamp(1, var(--stem-width, 0), 2));
 }

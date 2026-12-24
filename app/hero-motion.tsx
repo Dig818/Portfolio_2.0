@@ -62,7 +62,7 @@ function contours(ctx: CanvasRenderingContext2D, width: number, height: number, 
 const intro = {
   turn: .56, stagger: .042, expand: .68, settle: .65, breakLead: .2,
   slide: .62, slideStagger: .055, slideEase: "power3.out",
-  turnEase: "power2.inOut", expandEase: "power2.inOut", settleEase: "power2.inOut",
+  turnEase: "sine.inOut", expandEase: "power2.inOut", settleEase: "power2.inOut",
 };
 
 function playIntro(hero: HTMLElement, terrain: HTMLElement) {
@@ -72,7 +72,10 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
   const overflow = root.style.overflow;
   const inert = body.inert;
   const gutter = root.style.scrollbarGutter;
-  const removeCover = () => terrain.removeAttribute("aria-busy");
+  const removeCover = () => {
+    terrain.removeAttribute("aria-busy");
+    terrain.removeAttribute("data-rolling");
+  };
   // Refresh starts at the hero. Direct links and history visits keep their destination.
   const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
   const reload = navigation?.type === "reload";
@@ -94,10 +97,12 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
   let done = false;
   let split: SplitText | undefined;
   let animation: gsap.core.Timeline | undefined;
+  let launchFrame = 0;
 
   function finish() {
     if (done) return;
     done = true;
+    cancelAnimationFrame(launchFrame);
     window.removeEventListener("resize", finish);
     animation?.revert();
     split?.revert();
@@ -160,11 +165,29 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
       face.append(lower);
       return face;
     });
-    animation = gsap.timeline({ onComplete: settle })
-      .set(faces, { z: -depth })
+    // Pre-position both planes before the first visible frame, including cold reloads.
+    gsap.set(faces, { z: -depth, rotationX: 0 });
+    animation = gsap.timeline({ paused: true, onComplete: settle })
       .to(faces, { rotationX: 90, duration: intro.turn, stagger: intro.stagger, ease: intro.turnEase })
       .fromTo(terrain, { clipPath: "inset(42% 38%)" },
         { clipPath: "inset(0% 0%)", duration: intro.expand, ease: intro.expandEase });
+    // Hydration and the first contour paint can occupy several hundred ms.
+    // Warm up behind the cover, then start on a fresh tick, even on slow devices.
+    let last = performance.now();
+    const deadline = last + 850;
+    let steady = 0;
+    function launch(now: number) {
+      if (done) return;
+      steady = now > last && now - last < 40 ? steady + 1 : 0;
+      last = now;
+      if (steady < 3 && now < deadline) {
+        launchFrame = requestAnimationFrame(launch);
+        return;
+      }
+      animation?.time(intro.stagger * 2).play();
+      terrain.setAttribute("data-rolling", "");
+    }
+    launchFrame = requestAnimationFrame(launch);
   }).catch(finish);
   return finish;
 }

@@ -193,7 +193,7 @@ export function Work() {
   return <section id="work" tabIndex={-1} aria-labelledby="work-heading">
     <div className="gallery chapter" style={layout}>
       <div className="work-sheet">
-        <TransitionStage variant="T5" />
+        <TransitionStage variant="T4" />
         <div className="work-heading">
           <h2 id="work-heading">Selected Work</h2>
           <span className="eyebrow" data-hover="">({twoDigits(projects.length)})</span>

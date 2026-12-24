@@ -261,4 +261,6 @@ The three 16:9 project slots follow a pinned arc. Each incoming frame rises from
 The longer Manifesto reveals individual letters over 245% of the viewport height, overlapping 24 letters with a smooth sine fade. Keep spaces natural and expose the complete heading to screen readers.
 
 ### Chapter transitions
-Keep the five sections and existing pins. The hero edge echoes the pass barcode, a narrow panel opens into the first project, the final sheet recedes into Craft, and a theme-colored veil leads into Contact. See [MOTION.md](MOTION.md) for the reference catalog, motion score, adaptations and review cases.
+Keep the five sections and existing pins. The hero edge echoes the pass barcode, the completed Manifesto zooms into an I as the first project enters, the final sheet recedes into Craft, and a theme-colored veil leads into Contact. See [MOTION.md](MOTION.md) for the reference catalog, motion score, adaptations and review cases.
+
+The preloader prepares both glyph faces while hidden and waits for a short run of stable frames before revealing the rolling title. A deadline prevents slow devices waiting indefinitely.

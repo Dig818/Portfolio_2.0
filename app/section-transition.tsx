@@ -44,15 +44,42 @@ function score() {
     .addLabel("overlap", start).addLabel("arrive", settle).addLabel("settle", 1);
 }
 
-function panel({field, incoming, direction, opaque}: Scene) {
-  // The panel opens vertically before the artwork reaches its full width.
-  return score()
-    .fromTo(field, { scaleY: m.panel.y, yPercent: m.panel.offset * direction },
-      { scaleY: 1, yPercent: 0, duration: start }, 0)
-    .fromTo(field, { scaleX: m.panel.x }, { scaleX: 1, duration: start }, beat(m.layerMs))
-    .fromTo(field, { opacity: 1 }, { opacity: 0, duration: m.overlap, ease: exit }, start)
-    .fromTo(incoming, { scale: m.panel.x, opacity: opaque ? 1 : 0, yPercent: m.panel.offset * direction },
-      { scale: 1, opacity: 1, yPercent: 0, duration: settle-start }, start);
+function typography({ outgoing, incoming, opaque }: Scene) {
+  const tl = score();
+  const glyphs = Array.from(outgoing.querySelectorAll("span")).filter(
+    glyph => glyph.textContent?.toLowerCase() === "i"
+  );
+  // Measure in local layout coordinates, unaffected by the current scrub transform.
+  const center = () => ({ x: outgoing.offsetWidth / 2, y: outgoing.offsetHeight / 2 });
+  let stem: HTMLElement | undefined;
+  function measure() {
+    const { x, y } = center();
+    const distance = (el: HTMLElement) => Math.hypot(el.offsetLeft - x, el.offsetTop - y);
+    stem?.removeAttribute("data-stem");
+    stem = glyphs.sort((a,b) => distance(a) - distance(b))[0];
+    stem?.setAttribute("data-stem", "");
+  }
+  measure();
+  ScrollTrigger.addEventListener("refreshInit", measure);
+  gsap.context(() => () => {
+    ScrollTrigger.removeEventListener("refreshInit", measure);
+    stem?.removeAttribute("data-stem");
+  });
+
+  const { scale, close, release } = m.zoom;
+  // Only widen the selected stroke at high magnification to bound the text texture.
+  tl.fromTo(outgoing, { scale: 1, x: 0, y: 0 }, {
+    scale, duration: close, ease: "power2.in",
+    x: () => stem ? (center().x - stem.offsetLeft - stem.offsetWidth/2) * scale : 0,
+    y: () => stem ? (center().y - stem.offsetTop - stem.offsetHeight/2) * scale + innerHeight * m.zoom.travel : 0,
+  }, 0)
+    .fromTo(outgoing, { "--stem-width": 0 }, {
+      "--stem-width": m.zoom.stem, duration: close-start, ease: exit,
+    }, start)
+    .fromTo(outgoing, {opacity: 1}, {opacity: opaque ? 1 : 0, duration: release-close}, close)
+    .fromTo(incoming, {y: m.rise, opacity: opaque ? 1 : 0},
+      {y: 0, opacity: 1, duration: settle-close}, close);
+  return tl;
 }
 
 function edge({ field, outgoing, direction }: Scene) {
@@ -81,7 +108,7 @@ function blend({ field, incoming, direction, opaque }: Scene) {
       { y: 0, opacity: 1, duration: settle-start }, start);
 }
 
-const variants = { T1: edge, T5: panel, T6: recess, T3: blend };
+const variants = { T1: edge, T4: typography, T6: recess, T3: blend };
 
 export function useSectionTransition({from, to, variant, direction = 1, reduced = false}: Options) {
   useGSAP(() => {
@@ -108,7 +135,8 @@ export function useSectionTransition({from, to, variant, direction = 1, reduced 
       // The Manifesto already owns each letter's opacity during its pinned reveal.
       if (variant !== "T1") {
         const chars = SplitText.create(heading, {type: "chars", tag: "span"}).chars;
-        tl.fromTo(chars, {y: m.rise, opacity: opaque ? 1 : 0}, {
+        gsap.set(chars, {y: m.rise, opacity: opaque ? 1 : 0});
+        tl.to(chars, {
           y: 0, opacity: 1, stagger: beat(m.glyphMs), duration: beat(m.bodyMs),
         }, start);
       }
@@ -118,7 +146,7 @@ export function useSectionTransition({from, to, variant, direction = 1, reduced 
       }, start + beat(m.bodyMs));
       tl.to(incoming, {scale: m.settleScale, duration: beat(m.settleMs), ease: exit}, settle)
         .to(incoming, {scale: 1, duration: beat(m.settleMs)}, 1);
-      if (!opaque) {
+      if (!opaque && variant !== "T4") {
         // Filter the visible file, not the full sheet containing all 60 bend strips.
         const ink = outgoing.querySelector(".file-card:last-of-type .file-art") ?? outgoing;
         const face = incoming.querySelector(".file-card:first-of-type .file-art") ?? incoming;
@@ -146,7 +174,7 @@ export function useSectionTransition({from, to, variant, direction = 1, reduced 
         for (const el of targets) el.style.willChange = active ? "transform, opacity" : "";
       }
       ScrollTrigger.create({
-        trigger: section, start: "top bottom", end: "top 10%",
+        invalidateOnRefresh: variant === "T4", trigger: section, start: "top bottom", end: "top 10%",
         scrub: m.scrub, animation: tl,
         onToggle: self => promote(self.isActive),
         onScrubComplete: self => {
