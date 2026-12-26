@@ -137,14 +137,24 @@ function chapterArrival({section, incoming, opaque, ms}: Scene) {
   return tl;
 }
 
-function edge({ field, outgoing, direction }: Scene) {
-  return score()
+function edge({ field, outgoing, incoming, direction, opaque }: Scene) {
+  const tl = score()
     .fromTo(field.children, { scaleY: 0 }, {
       scaleY: (i: number) => m.edge.pattern[i % m.edge.pattern.length],
-      stagger: { amount: start, from: direction === 1 ? "start" : "end" },
-      duration: start, yoyo: true, repeat: 1, ease: "sine.inOut",
+      // Each bar completes its own pulse so the wave retraces smoothly on reversal.
+      stagger: { amount: start, from: direction === 1 ? "start" : "end", repeat: 1, yoyo: true },
+      duration: start, ease: "sine.inOut",
     }, 0)
-    .to(outgoing, { y: -m.rise * direction, duration: start * 2, ease: exit }, 0);
+    .to(outgoing, { y: -m.rise * direction, duration: start * 2, ease: "sine.inOut" }, 0);
+  if (!opaque) {
+    tl.fromTo(outgoing, {filter: "saturate(1)"}, {
+      filter: `saturate(${m.saturation.out})`, ease: "sine.inOut", duration: start * 2,
+    }, 0)
+      .fromTo(incoming, {filter: `saturate(${m.saturation.incoming})`},
+        {filter: "saturate(1)", duration: m.overlap}, start)
+      .set(incoming, {filter: "none"}, start + m.overlap);
+  }
+  return tl;
 }
 
 function recess({ outgoing, incoming, direction }: Scene) {
@@ -190,15 +200,13 @@ export function useSectionTransition({from, to, variant, direction = 1, reduced 
       const build = variants[variant];
       const ms = ctx.conditions?.mobile ? m.chapter.mobileMs : m.chapter.desktopMs;
       const tl = build({ field, outgoing, incoming, direction, opaque: Boolean(opaque), ms, section });
-      if (variant !== "T4") {
-        // The Manifesto already owns each letter's opacity during its pinned reveal.
-        if (variant !== "T1") {
-          const chars = SplitText.create(heading, {type: "chars", tag: "span"}).chars;
-          gsap.set(chars, {y: m.rise, opacity: opaque ? 1 : 0});
-          tl.to(chars, {
-            y: 0, opacity: 1, stagger: beat(m.glyphMs), duration: beat(m.bodyMs),
-          }, start);
-        }
+      // Only the pinned typography timeline should transform the Manifesto heading.
+      if (variant !== "T4" && variant !== "T1") {
+        const chars = SplitText.create(heading, {type: "chars", tag: "span"}).chars;
+        gsap.set(chars, {y: m.rise, opacity: opaque ? 1 : 0});
+        tl.to(chars, {
+          y: 0, opacity: 1, stagger: beat(m.glyphMs), duration: beat(m.bodyMs),
+        }, start);
         const copy = section.querySelectorAll("[data-follow]");
         if (copy.length) tl.fromTo(copy, { opacity: opaque ? 1 : 0, y: m.rise }, {
           opacity: 1, y: 0, duration: start, stagger: beat(m.listMs),

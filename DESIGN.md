@@ -276,3 +276,5 @@ Repaint the fixed contours on theme and size changes even when the Hero is offsc
 The sun opens a vertical palette rail on desktop and a horizontal row inside the mobile menu. Each swatch previews its theme’s ink, surface and accent. Keep native radio controls, the circular reveal and cookie persistence.
 
 Keep the header offset on section anchors so focusing the theme picker leaves scroll progress alone. Finish the theme ripple early after 16px of travel to avoid displaying a stale viewport. Palette changes never refresh pins. Measure Manifesto before Work when layout changes.
+
+Hero → Manifesto uses individually staggered barcode pulses. Keep the heading transform exclusive to the pinned type zoom so reverse scrolling retraces the same path.
