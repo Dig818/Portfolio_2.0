@@ -93,33 +93,30 @@ function typography(scene: Scene) {
 }
 
 // Author in seconds. ScrollTrigger maps the complete score onto the boundary.
-function chapterArrival({section, incoming, opaque, ms}: Scene, push = false) {
+function chapterArrival({section, incoming, opaque, ms}: Scene) {
   const c = m.chapter;
   const total = ms / 1000;
-  const at = push ? total * m.overlap : 0;
-  const span = total - at;
+  const span = total;
   const tl = gsap.timeline({defaults: {ease: arrive}})
     .addLabel("overlap", total * m.overlap)
-    .addLabel("arrive", at + span * c.fade)
+    .addLabel("arrive", span * c.fade)
     .addLabel("settle", total - c.settleWindowMs / 1000);
   const heading = section.querySelector("h2")!;
   const chars = SplitText.create(heading, {type: "chars", tag: "span"}).chars;
   const show = opaque ? 1 : 0;
-  const mid = push ? section.querySelector(".craft-grid") : incoming;
-  const front = section.querySelector(push ? ".frames" : ".work-heading");
+  const front = section.querySelector(".work-heading");
   const layer = (node: Element | null, delay: number, y: number) => {
     if (node) tl.fromTo(node, {y, opacity: show}, {
       y: 0, opacity: 1, duration: span - delay / 1000,
-    }, at + delay / 1000);
+    }, delay / 1000);
   };
-  layer(mid, c.midMs, m.rise);
+  layer(incoming, c.midMs, m.rise);
   layer(front, c.foregroundMs, m.rise * m.depth.foreground);
   gsap.set(chars, {y: m.rise, opacity: show});
   tl.to(chars, { y: 0, opacity: 1, stagger: m.glyphMs / 1000,
-    duration: (span - c.titleMs / 1000) * m.overlap }, at + c.titleMs / 1000);
-  const settleTarget = push ? heading : incoming;
-  tl.to(settleTarget, {scale: m.settleScale, duration: m.settleMs / 1000, ease: exit}, "settle")
-    .to(settleTarget, {scale: 1, duration: (c.settleWindowMs - m.settleMs) / 1000}, "settle+=" + m.settleMs / 1000);
+    duration: (span - c.titleMs / 1000) * m.overlap }, c.titleMs / 1000);
+  tl.to(incoming, {scale: m.settleScale, duration: m.settleMs / 1000, ease: exit}, "settle")
+    .to(incoming, {scale: 1, duration: (c.settleWindowMs - m.settleMs) / 1000}, "settle+=" + m.settleMs / 1000);
   return tl;
 }
 
@@ -133,66 +130,12 @@ function edge({ field, outgoing, direction }: Scene) {
     .to(outgoing, { y: -m.rise * direction, duration: start * 2, ease: exit }, 0);
 }
 
-// Both directions use the same poses. Select a new lead plane only at a
-// completed endpoint, so a mid-scrub reversal retraces the current animation.
-function planeScore(scene: Scene, back: boolean) {
-  const { outgoing: sheet, section, incoming, opaque, ms } = scene;
-  const craft = section.querySelector<HTMLElement>(".craft-plane") ?? incoming;
-  const [from, to] = back ? [craft, sheet] : [sheet, craft];
-  const c = m.chapter;
-  const duration = ms / 1000;
-  const at = duration * m.overlap;
-  const span = duration - at;
-  const neutral = {scale: 1, z: 0, y: 0, rotationX: 0, transformPerspective: m.perspective,
-    filter: opaque ? "none" : c.clear};
-  const tl = gsap.timeline({paused: true, defaults: { immediateRender: false }});
-  tl.set(to, {opacity: 0}, 0)
-    .fromTo(from, neutral, {...c.out, duration, ease: exit, filter: opaque ? "none" : c.dim}, 0)
-    .fromTo(from, {opacity: 1}, {opacity: 0, duration: duration * (1-c.fade), ease: exit}, duration * c.fade)
-    .fromTo(to, {...c.in, transformPerspective: m.perspective, filter: opaque ? "none" : c.soft},
-      {...neutral, duration: span, ease: arrive}, at)
-    .fromTo(to, {opacity: 0}, {opacity: 1, duration: span * c.fade, ease: arrive}, at);
-  const layers = [".work-heading", ".reel", ".work-topo"];
-  layers.forEach((selector, index) => {
-    const layer = sheet.querySelector(selector);
-    if (!layer) return;
-    const delay = back ? at + (layers.length - 1 - index) * c.midMs / 1000 : index * m.layerMs / 1000;
-    const depth = [m.depth.foreground, m.depth.mid, m.depth.background][index];
-    const rest = {z: 0, yPercent: 0};
-    const displaced = {z: -c.depthTravel * depth, yPercent: c.topoTravel * depth};
-    tl.fromTo(layer, back ? displaced : rest, {
-      ...(back ? rest : displaced), duration: duration - delay, ease: back ? arrive : exit,
-    }, delay);
-  });
-  return tl;
-}
-
-function pushBack(scene: Scene) {
-  const details = chapterArrival(scene, true).pause();
-  const forward = planeScore(scene, false);
-  const reverse = planeScore(scene, true);
-  const position = { progress: 0 };
-  let back = scene.direction === -1;
-  let previous = back ? 1 : 0;
-  const sheet = scene.outgoing.closest("#work");
-  function render() {
-    const p = position.progress;
-    if (previous === 1 && p < 1) back = true;
-    if (previous === 0 && p > 0) back = false;
-    sheet?.toggleAttribute("data-returning", back && p > 0 && p < 1);
-    details.progress(back ? 1 : p);
-    if (back) reverse.progress(1-p);
-    else forward.progress(p);
-    previous = p;
-  }
-  // Render the first frame before the page is painted.
-  gsap.set(scene.section.querySelector(".craft-plane") ?? scene.incoming, {opacity: 0});
-  gsap.context(() => () => sheet?.removeAttribute("data-returning"));
-  return gsap.timeline({onUpdate: render})
-    .addLabel("overlap", scene.ms * m.overlap / 1000)
-    .addLabel("arrive", scene.ms * m.chapter.fade / 1000)
-    .addLabel("settle", (scene.ms - m.chapter.settleWindowMs) / 1000)
-    .to(position, {progress: 1, duration: scene.ms / 1000, ease: "none"});
+function recess({ outgoing, incoming, direction }: Scene) {
+  return score()
+    .to(outgoing, { yPercent: m.recess.y * direction, duration: 1, ease: "none" }, 0)
+    .to(outgoing, { scale: m.recess.scale, transformPerspective: m.perspective,
+      z: m.recess.z, duration: start, ease: exit }, 0)
+    .fromTo(incoming, { y: m.recess.y * direction }, { y: 0, duration: settle-start }, start);
 }
 
 function blend({ field, incoming, direction, opaque }: Scene) {
@@ -203,7 +146,7 @@ function blend({ field, incoming, direction, opaque }: Scene) {
       { y: 0, opacity: 1, duration: settle-start }, start);
 }
 
-const variants = { T1: edge, T4: typography, T6: pushBack, T3: blend };
+const variants = { T1: edge, T4: typography, T6: recess, T3: blend };
 
 export function useSectionTransition({from, to, variant, direction = 1, reduced = false}: Options) {
   useGSAP(() => {
@@ -221,14 +164,6 @@ export function useSectionTransition({from, to, variant, direction = 1, reduced 
       const incoming = section.querySelector<HTMLElement>("[data-arrival]")!;
       const heading = section.querySelector<HTMLElement>("h2")!;
       if (reduce || reduced) {
-        if (variant === "T6") {
-          const fade = gsap.timeline({paused: true, defaults: { duration: m.crossfadeMs / 1000, ease: "none" }})
-            .fromTo(outgoing, {opacity: 1}, {opacity: 0}, 0)
-            .fromTo(section, {opacity: 0}, {opacity: 1}, 0);
-          ScrollTrigger.create({ trigger: section, start: m.chapter.reducedStart, animation: fade,
-            toggleActions: "play none none reverse" });
-          return;
-        }
         if (!opaque) gsap.fromTo(heading, {opacity: .6}, {opacity: 1, duration: m.crossfadeMs/1000,
           scrollTrigger: { trigger: section, start: "top bottom", once: true }});
         return;
@@ -236,7 +171,7 @@ export function useSectionTransition({from, to, variant, direction = 1, reduced 
       const build = variants[variant];
       const ms = ctx.conditions?.mobile ? m.chapter.mobileMs : m.chapter.desktopMs;
       const tl = build({ field, outgoing, incoming, direction, opaque: Boolean(opaque), ms, section });
-      if (variant === "T1" || variant === "T3") {
+      if (variant !== "T4") {
         // The Manifesto already owns each letter's opacity during its pinned reveal.
         if (variant !== "T1") {
           const chars = SplitText.create(heading, {type: "chars", tag: "span"}).chars;
@@ -262,19 +197,7 @@ export function useSectionTransition({from, to, variant, direction = 1, reduced 
         }
       }
       stage.hidden = Boolean(opaque);
-      const push = variant === "T6";
-      const plane = section.querySelector<HTMLElement>(".craft-plane");
-      const workLock = outgoing.closest<HTMLElement>(".work-lock");
-      const craftLock = section.querySelector<HTMLElement>(".craft-lock");
-      const targets = push && plane ? [outgoing, plane] : [field, incoming];
-      // Cancel native travel on the outer wrappers. Only the depth score is damped.
-      function align(progress: number) {
-        if (!push || !workLock || !craftLock) return;
-        const active = progress > 0 && progress < 1;
-        workLock.style.translate = active ? `0 ${progress * innerHeight}px` : "";
-        craftLock.style.translate = active ? `0 ${(progress - 1) * innerHeight}px` : "";
-        section.toggleAttribute("data-crossing", active);
-      }
+      const targets = variant === "T6" ? [incoming] : [field, incoming];
       incoming.dataset.depth = String(m.depth.mid);
       heading.dataset.foreground = String(m.depth.foreground);
       // The zoom owns the Manifesto heading's x translation, even after a fast jump.
@@ -290,12 +213,10 @@ export function useSectionTransition({from, to, variant, direction = 1, reduced 
       if (matchMedia("(hover:hover)").matches) section.addEventListener("pointermove", move);
       function promote(active: boolean) {
         stage.toggleAttribute("data-moving", active);
-        for (const el of targets) el.style.willChange = active ? (push && !opaque ? "transform, opacity, filter" : "transform, opacity") : "";
+        for (const el of targets) el.style.willChange = active ? "transform, opacity" : "";
       }
       ScrollTrigger.create({
-        trigger: section, start: "top bottom", end: push ? "top top" : "top 10%",
-        onUpdate: self => align(self.progress),
-        onRefresh: self => align(self.progress),
+        trigger: section, start: "top bottom", end: "top 10%",
         scrub: variant === "T4" ? m.chapter.workScrub : m.scrub, animation: tl,
         onToggle: self => promote(self.isActive),
         onScrubComplete: self => {
@@ -308,7 +229,6 @@ export function useSectionTransition({from, to, variant, direction = 1, reduced 
       });
       return () => {
         section.removeEventListener("pointermove", move);
-        align(0);
         resetHover.kill();
         drift.tween.kill();
         promote(false);

@@ -268,4 +268,4 @@ The preloader prepares both glyph faces while hidden and waits for a short run o
 The Manifesto pin now owns the reveal, reading pause and type zoom on one timeline. After the 245vh reveal, keep the full sentence still for 42vh, then zoom for 112vh. Selected Work uses the outgoing ink as its paper and the original surface as its text in every theme. The individual files retain their dark or light theme artwork.
 
 ### Work and Craft refinement
-The compact navbar waits for the 460ms control motion plus 80ms before frosting. Work keeps the Manifesto ink as paper, with the opposite-color contour asset at 18% overlay. Work entry uses .8 scrub. The T6 push-back swaps the two planes for a full return trip and retraces the active motion on partial reversals. See MOTION.md for measurements.
+The compact navbar waits for the 460ms control motion plus 80ms before frosting. Work keeps the Manifesto ink as paper, with the opposite-color contour asset at 18% overlay. Work entry uses .8 scrub. Work → Craft uses the earlier scroll-linked sheet recession from 1e9b738. Keep the sections in document flow without a full-screen blur or crossfade. See MOTION.md for measurements.

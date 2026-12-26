@@ -162,7 +162,7 @@ body { isolation: isolate; color: var(--palette-muted); }
   padding: var(--file-top) var(--file-inset) var(--file-inset);
 }
 .gallery:has(.reel[data-pinned]) { padding: 0; }
-.gallery:not(:has(.reel[data-pinned])) { background: var(--work-paper); }
+#work .gallery { background: var(--work-paper); }
 .work-sheet { overflow: clip; }
 .gallery:has(.reel[data-pinned]) .work-sheet {
   position: relative;
@@ -412,29 +412,3 @@ html:has(.file-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-transparency: reduce) {
   #work .work-topo { opacity: var(--work-topo-reduced); mix-blend-mode: normal; }
 }
-
-.gallery:has(.reel[data-pinned]) { overflow: visible; }
-.craft-plane { transform-origin: center 50svh; }
-#craft[data-crossing] .craft-plane {
-  background: var(--palette-surface);
-  clip-path: inset(0 0 calc(100% - 115vh));
-}
-#craft[data-crossing] .transition-stage .scene-field {
-  mask: url("/contours.svg") center / cover;
-  background: var(--palette-ink);
-  opacity: var(--work-topo-reduced);
-}
-#craft[data-crossing] h2, #craft[data-crossing] .craft-grid { position: relative; }
-#craft[data-crossing] .craft-lock {
-  overflow: clip;
-  pointer-events: none;
-  clip-path: inset(0 0 calc(100% - 100vh));
-}
-#craft:not([data-crossing]) .craft-plane { filter: none !important; }
-.hero-shell:not(:has(#craft[data-crossing])) .work-sheet { filter: none !important; }
-#craft { overflow: clip; }
-#craft[data-crossing] { overflow: visible; }
-.hero-shell { overflow-x: clip; }
-
-#work[data-returning] { position: relative; z-index: 1; }
-#work[data-returning] .work-lock { pointer-events: none; }

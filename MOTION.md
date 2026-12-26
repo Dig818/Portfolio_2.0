@@ -89,7 +89,11 @@ Production Next.js on local headless Edge. DevTools Protocol performance metrics
 - Lighthouse 12, provided throttling on local Edge, before final filter scoping. Desktop performance 86, LCP 2250 ms, CLS 0, TBT 30 ms. Mobile emulation performance 97, LCP 2219 ms, CLS 0, TBT 71 ms.
 - Inconclusive for LCP parity. Single-run observer readings before and after were 2616 → 2560 ms desktop and 2160 → 2232 ms mobile. Repeat on target hardware. Physical Android, native history gestures, reduced transparency and full assistive technology testing remain open.
 
-## Work and Craft refinement
+## Current Work exit
+
+Restored the original T6 recession from 1e9b738. The sheet scales to .88 and moves back 160px as Craft scrolls into view. The new T4 entrance, contours and frosted navigation remain.
+
+## Historical Work and Craft refinement (25b7f44)
 
 T4 typography zoom → T6 push-back → T3 seamless blend. The zoom and reading pause remain intact. The gallery surface is visible from the start, with no opacity tween on the contours. The graphic layer starts at −0.4 depth. It travels only as Work exits. The T6 planes compensate native scroll on outer wrappers while the inner transforms share a 1600px perspective. A complete return swaps the source and destination. A partial reversal retraces the current score to avoid discontinuities.
 

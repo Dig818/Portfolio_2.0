@@ -37,7 +37,7 @@ export function ScrollMotion() {
         target.focus({ preventScroll: true });
         // Focus and sticky-header clicks can move native scroll between ticker frames.
         const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-        const destination = window.scrollY + target.getBoundingClientRect().top - (target.id === "craft" ? 0 : padding);
+        const destination = window.scrollY + target.getBoundingClientRect().top - padding;
         const heading = target.querySelector<HTMLElement>("h1,h2");
         lenis.scrollTo(destination, { duration: .85, onComplete: () => {
           if (heading && document.activeElement === target) {

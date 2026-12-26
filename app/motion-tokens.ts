@@ -10,14 +10,10 @@ export const motion = {
   zoom: { reveal: 2.45, hold: .42, duration: 1.12, feather: 24, scale: 30, stem: 15 },
   chapter: {
     desktopMs: 1400, mobileMs: 1000, mobile: "(max-width: 767px)",
-    workScrub: .8, reducedStart: "top 65%", midMs: 80, foregroundMs: 160, titleMs: 200,
-    settleWindowMs: 200, fade: .7, depthTravel: 24, topoTravel: 5,
-    out: { scale: .92, z: -180, y: -24, rotationX: 2.5 },
-    in: { scale: 1.08, z: 120, y: 32, rotationX: -2 },
-    dim: "blur(10px) saturate(65%) brightness(72%)",
-    soft: "blur(12px) saturate(60%) brightness(70%)",
-    clear: "blur(0px) saturate(100%) brightness(100%)",
+    workScrub: .8, midMs: 80, foregroundMs: 160, titleMs: 200,
+    settleWindowMs: 200, fade: .7,
   },
+  recess: { scale: .88, z: -160, y: 48 },
   blend: { y: 14 },
 } as const;
 

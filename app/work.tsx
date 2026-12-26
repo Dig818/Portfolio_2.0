@@ -193,19 +193,17 @@ function ProjectFile({ project, index }: { project: Project; index: number }) {
 export function Work() {
   return <section id="work" tabIndex={-1} aria-labelledby="work-heading">
     <div className="gallery chapter" style={layout}>
-      <div className="work-lock">
-        <div className="work-sheet">
-          <div aria-hidden="true" className="work-topo" data-depth={motion.depth.background} />
-          <TransitionStage variant="T4" />
-          <div className="work-heading">
-            <h2 id="work-heading">Selected Work</h2>
-            <span className="eyebrow" data-hover="">({twoDigits(projects.length)})</span>
-          </div>
-          <div className="reel" data-arrival="">
-            {projects.map((project, index) => <ProjectFile key={project.title} project={project} index={index} />)}
-          </div>
-          <div className="file-rail" aria-hidden="true"><div className="file-progress" /></div>
+      <div className="work-sheet">
+        <div aria-hidden="true" className="work-topo" data-depth={motion.depth.background} />
+        <TransitionStage variant="T4" />
+        <div className="work-heading">
+          <h2 id="work-heading">Selected Work</h2>
+          <span className="eyebrow" data-hover="">({twoDigits(projects.length)})</span>
         </div>
+        <div className="reel" data-arrival="">
+          {projects.map((project, index) => <ProjectFile key={project.title} project={project} index={index} />)}
+        </div>
+        <div className="file-rail" aria-hidden="true"><div className="file-progress" /></div>
       </div>
     </div>
   </section>;
