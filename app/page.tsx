@@ -1,46 +1,41 @@
-import { ThemePreview } from "./theme-preview";
+import { HeroMotion } from "./hero-motion";
+import { siHtml5, siCss, siJavascript, siReact, siNextdotjs, siTailwindcss, siFigma, siPython, siDjango } from "simple-icons";
+import { Portfolio, ToolStrip } from "./portfolio";
 
-const swatches = [
-  { name: "Surface", color: "border-control-border bg-surface" },
-  { name: "Panel", color: "border-control-border bg-panel" },
-  { name: "Ink", color: "border-transparent bg-ink" },
-  { name: "Accent", color: "border-transparent bg-accent" },
-  { name: "Media", color: "border-transparent bg-media-slot" },
-];
+import { InteractivePass } from "./interactive-pass";
+import { getRequestTheme } from "./request-theme";
+import { SiteNavigation } from "./site-navigation";
 
-export default function FoundationPage() {
+const role = "UI/UX Designer & Web Developer";
+const labels = ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS", "Figma", "Python", "Django"];
+
+const tools = [siHtml5, siCss, siJavascript, siReact, siNextdotjs, siTailwindcss, siFigma, siPython, siDjango]
+  .map(({ path }, index) => ({ name: labels[index], path }));
+
+export default async function HomePage() {
+  const theme = await getRequestTheme();
   return (
     <>
-      <header className="border-b border-line">
-        <div className="foundation-content flex min-h-20 flex-wrap items-center justify-between gap-3 py-3">
-          <p className="text-sm font-semibold">Digdarshan Khadka</p>
-          <ThemePreview />
-        </div>
-      </header>
-      <main className="foundation-content grid gap-(--space-stack) py-(--space-section)">
-        <h1 className="font-display text-(length:--type-display) leading-(--leading-display) uppercase">
-          Portfolio foundation
-        </h1>
-        <p className="max-w-[55ch] text-muted">
-          Preview the portfolio’s typography, color roles, and controls. Backstage is the default theme.
-        </p>
-        <section
-          aria-labelledby="palette-title"
-          className="grid gap-(--space-stack) rounded-(--panel-radius) border border-line bg-panel p-(--space-stack)"
-        >
-          <h2 id="palette-title" className="text-lg font-semibold">Theme palette</h2>
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-5">
-            {swatches.map(({ name, color }) => (
-              <li key={name} className="min-w-0">
-                <div aria-hidden="true" className={`h-12 rounded-(--control-radius) border ${color}`} />
-                <span className="mt-2 block font-mono text-xs text-muted">{name}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="w-fit rounded-(--control-radius) bg-accent px-3 py-2 text-sm font-semibold text-on-accent">
-            Accent text contrast
-          </p>
+      <a href="#intro" className="skip-link">Skip to introduction</a>
+      <SiteNavigation initialTheme={theme} />
+      <main className="hero-shell">
+        <section id="intro" tabIndex={-1} className="hero-grid" aria-labelledby="hero-title">
+          <HeroMotion />
+          <div className="hero-copy">
+            <h1 id="hero-title" className="hero-title">
+              <span><i>Digdarshan</i></span>{" "}<span><i>Khadka</i></span>
+            </h1>
+            <p className="hero-role">{role}</p>
+            <p className="hero-location">Kathmandu, Nepal</p>
+            <div className="hero-actions">
+              <a href="#work" className="hero-primary">View Work <span aria-hidden="true">↗</span></a>
+              <a href="#contact" className="hero-secondary">Get in Touch</a>
+            </div>
+          </div>
+          <InteractivePass />
+          <a className="scroll-hint" href="#manifesto">Scroll ↓</a>
         </section>
+        <Portfolio><ToolStrip tools={tools} /></Portfolio>
       </main>
     </>
   );

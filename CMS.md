@@ -43,6 +43,10 @@ Use keyboard-visible focus, labeled controls, status text as well as color, stat
 - Keep editor actions reachable on mobile. Provide keyboard-accessible **Move up** and **Move down** controls for case-study blocks, retain focus after moving a block, and announce its new position.
 - Give keyboard focus a visible ring and identify validation errors with explicit messages. Verify contrast and touch targets at actual screen sizes.
 
+## Buy Me Momo
+
+In the later homepage and footer stage, place this section immediately above the footer. Provide admin fields for visibility, heading, short message, button label and destination URL. Default visibility off. Render the section only when enabled with a valid external HTTPS destination. Show the optional link when a button label is present. Keep the content editable without a redeploy.
+
 ## Data and authorization
 
 Use Next.js App Router and TypeScript with Supabase PostgreSQL, Auth and Storage in development. Candidate records are profiles and links, hero and pass settings, projects and published revisions, ordered project blocks, ordered media attachments, featured settings, technologies, journey entries, education, certifications, website settings and messages.
@@ -120,3 +124,9 @@ Start from the [desktop dashboard](https://www.figma.com/design/X9kf9sYKnpBh0ciz
 Shared patterns on the [interaction component board](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=97-2472) cover focus, status feedback, error recovery, filter/search, selection, pagination, reorder, uploads and confirmations. The [Media picker](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=97-2417) is shared across editor examples.
 
 Figma uses prepared example states. Runtime editing and validation, live dragging and keyboard reordering, upload progress, authentication, persistence, publishing, copy and mail actions, focus management and screen-reader behavior require development. Confirm final media limits and owner content before release.
+
+### Current homepage mapping
+Keep the five public anchors intro, manifesto, work, craft and contact. Edit the manifesto as one sentence. Order three published studies for the horizontal gallery with title, role, summary, preview and interaction note. Order three craft disciplines with description, visual and tool tags. Place the bio, public email, LinkedIn link, education and published credentials in Contact. Preserve separate case-study records for future detail pages. The homepage currently uses local content.
+
+### Work preview update
+The public Work section now uses three ordered placeholder files. Map title, published image and descriptive alt text from each project when the CMS is connected. Keep the number derived from display order. With no published image, render the numbered production file. Role and summary are reserved for project details.

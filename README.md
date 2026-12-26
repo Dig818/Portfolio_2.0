@@ -1,6 +1,6 @@
 # Portfolio 2.0
 
-Next.js App Router foundation for Digdarshan Khadka’s portfolio.
+Next.js App Router portfolio for Digdarshan Khadka.
 
 ## Local development
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000 and use **Preview theme** to compare the five approved palettes. The preview starts in Backstage on a fresh load.
+Open http://localhost:3000 and use **Theme** in the desktop sidebar or mobile menu. First-time visitors see Backstage. The site remembers the selected palette on reload.
 
 ## Checks
 
@@ -21,4 +21,4 @@ npm run type-check
 npm run build
 ```
 
-Theme values and layout tokens are in `app/tokens.css`. Tailwind aliases are in `app/globals.css`. The preview uses self-hosted Anton, Geist and IBM Plex Mono.
+Theme values and layout tokens are in `app/tokens.css`. Tailwind aliases are in `app/globals.css`. The hero uses self-hosted Anton, Geist and IBM Plex Mono.

@@ -160,6 +160,24 @@ The five prototype workflows, content coverage, data relationships and implement
 
 The App Router preview consumes the approved Backstage, Porcelain, Forest, Bordeaux and Monochrome values from the same semantic color roles. Backstage is the default. Anton, Geist and IBM Plex Mono are served with the application. Shared layout tokens cover content width, page gutters, control height, borders and focus. The dashboard’s 46 px controls, 6 px control radius and 1 px borders inform the foundation. The preview’s fluid display size and gutters are foundation choices. The homepage layouts remain the source for the future hero and navigation.
 
+### Stage 4.2 · Backstage hero and navigation
+
+Ship the Stage 1.7 hero with the resting orange pass and existing theme roles. A same-site theme cookie lets the server render the visitor’s selected theme on reload. The mobile menu uses a modal dialog with a scrollable interior. The technology strip is manually scrollable at this stage.
+
+| Navigation | Planned target |
+| --- | --- |
+| Intro | `#intro` |
+| Work and View Work | `#featured-project`, with `#project-files` as the fallback |
+| About | `#about` for Behind the Screen |
+| Journey | `#journey` |
+| Education | `#education` |
+| Certificates | `#certifications` |
+| Hire Me and Get in Touch | `#contact` |
+
+Only Intro links to a mounted section. Keep the remaining items and hero CTAs unavailable until their destinations exist. The resting pass reserves its own layout space. Dragging, swinging and the 180° flip belong to the interactive pass stage.
+
+Add **Buy Me Momo** just above the footer in the later homepage and footer stage. Show a short message and an optional external support link. Hide the section until the owner enables it and supplies a valid external URL.
+
 ## Interactive Backstage Pass
 
 ### Preferred stack
@@ -177,3 +195,89 @@ The labeled Flip control reversibly rotates the pass 180° around its local vert
 ### Content and fallback
 
 Keep pass details, portrait, technology stack, availability and contact destination editable through the owner dashboard. Provide accessible HTML controls for mouse, touch and keyboard, preserve focus across the face change, and expose readable HTML alternatives for both faces. Provide a lightweight fallback for limited graphics performance and reduced motion. Reduced motion keeps the pass still and swaps faces immediately.
+
+### Hero fidelity checkpoint
+
+Continue homepage sections on `feature/hero`. The shared mask in `public/dk.svg` uses the outlined [Stage 1.7 DK](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=36-2062) with the ticket circle subtracted from the K. Regenerate the 16, 32 and 48 px favicon from this artwork when it changes. The pass name uses self-hosted Archivo Bold. Keep the pass at rest and the tool strip manually scrollable until their interactions ship.
+
+### Stage 4.3 · Physical Backstage Pass
+
+Continue homepage checkpoints on `feature/hero`. This revision replaces the stationary Flip button and horizontal pendulum. The entire ticket is one native button with Flip ↻ on each stub. A six-pixel drag threshold, pointer capture and click suppression separate taps from pulls. Touch gestures on the ticket drag it in either axis. The surrounding page scrolls normally.
+
+The existing DOM faces and CSS perspective remain readable without WebGL. The local Y flip and swivel take 780 ms. A damped gravity and tension model in `app/pass-motion.ts` drives translation and in-plane rotation. An SVG ribbon bends with slack and meets the buckle. The spring and curved ribbon approximate fabric without a cloth solver. The animation loop stops at rest. Strong desktop pulls may cross the name while leaving navigation and actions clear. Reduced motion keeps the pass stationary and swaps faces instantly.
+
+Use `passContent` for the future published CMS data. Get in Touch is printed artwork until the contact stage. Keep one activation target on the card. The technology strip and entrance sequence remain separate work.
+
+Checked Edge at 1440, 390 and 360 px, including simulated touch, keyboard, both release directions, lifting, scrolling beside the ticket, cancellation, resize, repeated flips and settling. Review touch feel on physical phones and WebKit rendering before release.
+
+### Pass palettes and desktop theme selector
+
+The pass now follows the active theme on both faces. Keep Backstage orange and use the semantic accent and on-accent pair for the other palettes. Derive the strap from the surface and ink. Theme changes only update paint, preserving the ongoing drag, swing and flip. The desktop picker opens above its trigger with separate swatch, name and checkmark columns. Escape returns focus to the trigger.
+
+### Public homepage review
+
+Work links to Featured Project and remains active through Project Files. The three expandable notes cover this portfolio and its pass and theme studies. Replace them with owner-approved projects when case-study routes exist. The Journey entries describe this build. Education uses the confirmed degree only. Portrait and certificate media remain placeholders.
+
+Use the native dialog, disclosures and radios alongside the existing pass simulation. The tool strip pauses in place and becomes manually scrollable for reduced motion. The hero contour SVG is original. Contact copies an inquiry locally until a destination and private inbox are available. Support requires visibility, a button label and a valid HTTPS URL.
+
+### Full-width navigation and motion foundation
+
+The full-width homepage uses a sticky top bar that condenses into a pill. Its five destinations are Intro, Work, About, Journey and Hire Me. Education and Certifications remain in the Journey scroll range. The technology marquee runs in a separate full-width strip. The Backstage accent is #ff5e3a.
+
+The root ScrollMotion component drives Lenis from the GSAP ticker and forwards scroll events to ScrollTrigger. Reduced motion uses browser scrolling. The current navigation is a custom implementation. React Bits Pro Navigation 17 requires REACTBITS_LICENSE_KEY in the ignored .env.local before installation. Keep the key out of Git.
+
+### Hero motion checkpoint
+- Mask each name line for a staggered GSAP reveal. Scrub the heading up 80px to 96% scale over one viewport. Move the contour canvas down 38px relative to the hero for depth.
+- Recreate the reference recording with theme-aware procedural contours. Stop drawing offscreen. Reduced motion uses the static map and skips tilt and reveal.
+- Layer pointer foil tilt outside the flip rotor inside the existing swing. Use nine Simple Icons marks in the marquee. Hover or focus pauses it without a separate button.
+
+### Portfolio V2 showcase
+- Keep the Work anchor outside the pinned stage. Scrub the preview and specs together over 1,200px. The preview cycles through five local palettes without changing the visitor’s theme.
+- Use a scrolling reveal when content exceeds viewport height. Reduced motion shows the finished layout immediately. Scope GSAP cleanup to the featured project.
+
+### Continuous homepage — current public layout
+This supersedes the standalone feature, project list and Journey layouts. Use Intro, Manifesto, Selected Work, Craft & Stack and About & Hire Me in that order. Keep the fixed contour field, Backstage surface #1a1621, body #eae6df, display #d4c5f9, accent #ff5e3a and 10% white rules across all five. Visitor palette choices remain available.
+Use Lenis with GSAP, power4.out reveals and one-second scrubbing. Pin the word reveal and horizontal studies. Keep short viewports and reduced motion readable in normal flow. The footer contains education, certificates, LinkedIn, email copy and Kathmandu time.
+
+### Work motion and navigation
+The navigation now contains Work, Craft and Hire Me. The DK mark returns to Intro and the manifesto stays in the page flow. The Work pin moves each file independently. The next file starts raised, smaller and tilted on the right, then turns face-on as the previous file tips away to the left. Scrolling back reverses this sequence. For reduced motion or heights below 560px, present a vertical list.
+Edit the projects array in app/work.tsx to replace the numbered proofs. Set title, image (a path relative to public beginning with /) and alt. The preview dialog contains the full image.
+
+### Monochrome and laminated pass
+Monochrome uses obsidian #121211, warm chalk #f1efe9 and 14% chalk rules. Keep #c8ff00 for controls, active states and availability. The pass uses graphite paper, a grain placeholder and pointer lighting. Copy Email shares the footer address and is independent of flip and drag.
+
+### Navbar theme reveal
+Both radio groups use the existing changeTheme setter inside a root View Transition. The circle starts at the pointer or keyboard option center. Resize or a new selection skips the active animation. Reduced motion and unsupported browsers switch immediately. The portfolio-theme cookie remains the server-rendered theme source.
+
+### Hero preloader
+Reuse the existing Anton heading and contour canvas. GSAP SplitText rolls matching glyph faces, then the canvas opens from the center and the measured words settle into their original two lines. Refresh restarts at the hero and clears any section hash. Direct links and restored history visits retain their destination. Supporting elements slide in with a 55ms stagger. Reduced motion skips the sequence. A resize ends the sequence and releases the input lock.
+
+### Refresh stability
+Wait for Anton before showing the slices. Apply both measured word transforms immediately on the paused timeline before starting playback so the final layout cannot flash for a frame.
+
+### Selected Work motion
+The three 16:9 project slots follow a pinned arc. Each incoming frame rises from the right-hand stack and settles flat at center as the previous frame bows down and left. Scroll progress drives 20 transformed strips so reversing the scroll retraces the bend. Tune geometry and timing in the work config in app/work.tsx. Reduced motion and short screens use a vertical list. Keep the numbered placeholders until approved project media and alt text are available.
+
+The longer Manifesto reveals individual letters over 245% of the viewport height, overlapping 24 letters with a smooth sine fade. Keep spaces natural and expose the complete heading to screen readers.
+
+### Chapter transitions
+Keep the five sections and existing pins. The hero edge echoes the pass barcode, the completed Manifesto zooms into an I as the first project enters, the final sheet recedes into Craft, and a theme-colored veil leads into Contact. See [MOTION.md](MOTION.md) for the reference catalog, motion score, adaptations and review cases.
+
+The preloader prepares both glyph faces while hidden and waits for a short run of stable frames before revealing the rolling title. A deadline prevents slow devices waiting indefinitely.
+
+The Manifesto pin now owns the reveal, reading pause and type zoom on one timeline. After the 245vh reveal, keep the full sentence still for 42vh, then zoom for 112vh. Selected Work uses the outgoing ink as its paper and the original surface as its text in every theme. The individual files retain their dark or light theme artwork.
+
+### Work and Craft refinement
+The navbar starts frosting past 6px of scroll with a 180ms fade and a concurrent 200ms morph. Only the open mobile menu retains a header divider. The preloader keeps the contours fully clipped until the title rolls. Work keeps the Manifesto ink as paper. Work entry and exit use .8 scrub. Ease the sheet back gradually over its full travel into Craft without a full-screen blur or crossfade. See MOTION.md for measurements.
+
+### Theme continuity
+Repaint the fixed contours on theme and size changes even when the Hero is offscreen. Keep the Selected Work background solid, retaining the contour texture inside project proofs and in the surrounding sections. Project colors follow the theme and stay unchanged as the sheet recedes into Craft.
+
+The sun opens a vertical palette rail on desktop and a horizontal row inside the mobile menu. Each swatch previews its theme’s ink, surface and accent. Keep native radio controls, the circular reveal and cookie persistence.
+
+Keep the header offset on section anchors so focusing the theme picker leaves scroll progress alone. Finish the theme ripple early after 16px of travel to avoid displaying a stale viewport. Palette changes never refresh pins. Measure Manifesto before Work when layout changes.
+
+Hero → Manifesto uses individually staggered barcode pulses. Keep the heading transform exclusive to the pinned type zoom so reverse scrolling retraces the same path.
+
+### Contact flow
+Hire Me and Get in Touch use #contact to focus the actions below the footer headline. Offer a project inquiry by email, the owner’s LinkedIn profile and a selectable address with copy feedback. The biography remains part of the same chapter. Add the form with private inbox storage and spam protection in the CMS stage.
