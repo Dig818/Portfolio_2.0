@@ -187,12 +187,12 @@ export function useSectionTransition({from, to, variant, direction = 1, reduced 
         tl.to(incoming, {scale: m.settleScale, duration: beat(m.settleMs), ease: exit}, settle)
           .to(incoming, {scale: 1, duration: beat(m.settleMs)}, 1);
         if (!opaque) {
-          // Filter the visible file, not the full sheet containing all 60 bend strips.
-          const ink = outgoing.querySelector(".file-card:last-of-type .file-art") ?? outgoing;
-          const face = incoming.querySelector(".file-card:first-of-type .file-art") ?? incoming;
-          tl.to(ink, { filter: `saturate(${m.saturation.out})`, ease: exit,
-            duration: start * 2 }, 0);
-          tl.fromTo(face, {filter: `saturate(${m.saturation.incoming})`},
+          // Recede the Work sheet without tinting project artwork or its bend strips.
+          if (variant !== "T6") {
+            tl.to(outgoing, { filter: `saturate(${m.saturation.out})`, ease: exit,
+              duration: start * 2 }, 0);
+          }
+          tl.fromTo(incoming, {filter: `saturate(${m.saturation.incoming})`},
             {filter: "none", duration: m.overlap}, start);
         }
       }

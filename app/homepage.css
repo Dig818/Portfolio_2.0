@@ -162,8 +162,8 @@ body { isolation: isolate; color: var(--palette-muted); }
   padding: var(--file-top) var(--file-inset) var(--file-inset);
 }
 .gallery:has(.reel[data-pinned]) { padding: 0; }
-#work .gallery { background: var(--work-paper); }
-.work-sheet { overflow: clip; }
+#work .gallery { isolation: isolate; background: var(--work-paper); }
+.work-sheet { position: relative; overflow: clip; }
 .gallery:has(.reel[data-pinned]) .work-sheet {
   position: relative;
   padding-inline: var(--file-inset);
@@ -333,6 +333,7 @@ html:has(.file-dialog[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion:reduce) {
   .terrain { background: var(--palette-ink); mask: url("/contours.svg") center/cover; opacity: .08; }
+  .terrain canvas { display: none; }
   .tool-track { animation: none; }
   .tool-window { overflow: auto; }
   .tool-track ul[aria-hidden=true] { display: none; }
@@ -394,11 +395,7 @@ html:has(.file-dialog[open]) { overflow: hidden; }
   transform: scaleX(var(--stem-width, 0)) scaleY(clamp(1, calc(var(--stem-width, 0) * .3), 4));
 }
 
-.work-sheet {
-  position: relative;
-  isolation: isolate;
-  background: var(--work-paper);
-}
+/* Keep the texture on the full paper plane as the project sheet recedes. */
 #work .work-topo {
   position: absolute;
   inset: -6%;
@@ -407,8 +404,7 @@ html:has(.file-dialog[open]) { overflow: hidden; }
   mask: url("/contours.svg") center / cover;
   background: var(--topo-stroke);
   opacity: var(--work-topo-opacity);
-  mix-blend-mode: var(--work-topo-blend);
 }
 @media (prefers-reduced-transparency: reduce) {
-  #work .work-topo { opacity: var(--work-topo-reduced); mix-blend-mode: normal; }
+  #work .work-topo { opacity: var(--work-topo-reduced); }
 }

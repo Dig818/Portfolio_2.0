@@ -211,10 +211,8 @@ export function HeroMotion() {
 
       const ctx = layer.getContext("2d");
       if (!ctx) return stopIntro;
-      let last = -1;
-      function draw(time: number) {
-        if (time-last < 1/24 || !ctx) return;
-        last = time;
+      let last = 0;
+      const repaint = () => {
         const w = layer.clientWidth, h = layer.clientHeight;
         const ratio = Math.min(devicePixelRatio, 1.5);
         if (layer.width !== Math.round(w*ratio) || layer.height !== Math.round(h*ratio)) {
@@ -222,14 +220,31 @@ export function HeroMotion() {
           layer.height = Math.round(h*ratio);
           ctx.setTransform(ratio,0,0,ratio,0,0);
         }
-        contours(ctx,w,h,time*.23);
+        contours(ctx,w,h,last*.23);
+      };
+      function draw(time: number) {
+        if (time-last < 1/24) return;
+        last = time;
+        repaint();
       }
+      // The fixed canvas remains visible after the hero's animation pauses.
+      // Paint the same frame in the new palette before the theme reveal snapshots it.
+      const palette = new MutationObserver(repaint);
+      palette.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      const size = new ResizeObserver(repaint);
+      size.observe(layer);
       const observer = new IntersectionObserver(([entry]) => {
         if (entry.isIntersecting) gsap.ticker.add(draw);
         else gsap.ticker.remove(draw);
       });
       observer.observe(hero);
-      return () => { stopIntro?.(); observer.disconnect(); gsap.ticker.remove(draw); };
+      return () => {
+        stopIntro?.();
+        observer.disconnect();
+        palette.disconnect();
+        size.disconnect();
+        gsap.ticker.remove(draw);
+      };
     });
     return () => media.revert();
   }, []);

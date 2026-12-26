@@ -62,7 +62,7 @@ The page uses real scroll positions. No route is committed during same-document 
 | Depth | Decorative field, incoming content and foreground heading. Use 1600px perspective on the sheet. Natural document order and the two incumbent pins stay intact. |
 | Settle | 1.002 peak over eight nominal milliseconds each way. Actual visible frames depend on the scroll rate and display refresh. |
 | Stagger | 18ms heading glyphs, 80ms copy lead and 60ms between items. The Manifesto keeps its separate 24-letter feather. |
-| Surface | Saturation exits toward 65% and arrives from 60%. Only filter the visible file on the reel. No blur, sound or elastic easing. |
+| Surface | Saturation exits toward 65% and arrives from 60% on text and tools. Keep the entire project reel unfiltered, including the final file and bend strips. No blur, sound or elastic easing. |
 | Feedback | Pointer drift up to 6px for 400ms after arrival on hover devices. Compact pointer over open space, transparent scrollbar colors on supported desktops. |
 | Navigation | Scroll upward to retrace the same timeline. The Back fixtures also model mirrored geometry. No new route, global view transition or input lock. |
 | Accessibility | Fallback fades the heading in over 240ms without moving the sections. Reduced transparency disables the decorative field, saturation and incoming opacity tween. |

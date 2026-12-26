@@ -193,8 +193,8 @@ function ProjectFile({ project, index }: { project: Project; index: number }) {
 export function Work() {
   return <section id="work" tabIndex={-1} aria-labelledby="work-heading">
     <div className="gallery chapter" style={layout}>
+      <div aria-hidden="true" className="work-topo" data-depth={motion.depth.background} />
       <div className="work-sheet">
-        <div aria-hidden="true" className="work-topo" data-depth={motion.depth.background} />
         <TransitionStage variant="T4" />
         <div className="work-heading">
           <h2 id="work-heading">Selected Work</h2>
