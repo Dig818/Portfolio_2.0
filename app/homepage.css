@@ -83,8 +83,6 @@ html { scroll-padding-top: 5rem; }
   }
   .nav-pill .monogram { justify-self: start; }
   .nav-pill .theme-picker { justify-self: end; }
-  .nav-pill summary { min-width: 10rem; border-radius: 2rem; }
-  .nav-pill .theme-expand { margin-left: auto; }
   .nav-pill .section-links {
     display: grid;
     position: relative;
@@ -142,7 +140,6 @@ body { isolation: isolate; color: var(--palette-muted); }
   --work-type: var(--palette-surface);
 }
 #work .gallery {
-  --topo-stroke: var(--work-type);
   border-top: 0;
   --palette-ink: var(--work-type);
   --palette-surface: var(--work-paper);
@@ -162,7 +159,7 @@ body { isolation: isolate; color: var(--palette-muted); }
   padding: var(--file-top) var(--file-inset) var(--file-inset);
 }
 .gallery:has(.reel[data-pinned]) { padding: 0; }
-#work .gallery { isolation: isolate; background: var(--work-paper); }
+#work .gallery { background: var(--work-paper); }
 .work-sheet { position: relative; overflow: clip; }
 .gallery:has(.reel[data-pinned]) .work-sheet {
   position: relative;
@@ -393,18 +390,4 @@ html:has(.file-dialog[open]) { overflow: hidden; }
   inset: 28% 15%;
   background: currentColor;
   transform: scaleX(var(--stem-width, 0)) scaleY(clamp(1, calc(var(--stem-width, 0) * .3), 4));
-}
-
-/* Keep the texture on the full paper plane as the project sheet recedes. */
-#work .work-topo {
-  position: absolute;
-  inset: -6%;
-  z-index: -1;
-  pointer-events: none;
-  mask: url("/contours.svg") center / cover;
-  background: var(--topo-stroke);
-  opacity: var(--work-topo-opacity);
-}
-@media (prefers-reduced-transparency: reduce) {
-  #work .work-topo { opacity: var(--work-topo-reduced); }
 }

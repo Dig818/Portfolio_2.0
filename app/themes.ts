@@ -1,9 +1,9 @@
 export const themes = [
-  { id: "backstage", label: "Backstage", swatch: "#ff5e3a" },
-  { id: "porcelain", label: "Porcelain", swatch: "#2855e7" },
-  { id: "forest", label: "Forest", swatch: "#ffe45c" },
-  { id: "bordeaux", label: "Bordeaux", swatch: "#ad2850" },
-  { id: "monochrome", label: "Monochrome", swatch: "#c8ff00" },
+  { id: "backstage", label: "Backstage" },
+  { id: "porcelain", label: "Porcelain" },
+  { id: "forest", label: "Forest" },
+  { id: "bordeaux", label: "Bordeaux" },
+  { id: "monochrome", label: "Monochrome" },
 ] as const;
 export type Theme = (typeof themes)[number]["id"];
 export const themeCookieName = "portfolio-theme";

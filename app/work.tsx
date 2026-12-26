@@ -1,4 +1,3 @@
-import { motion } from "./motion-tokens";
 import { TransitionStage } from "./section-transition";
 import Image from "next/image";
 import { useRef, type CSSProperties } from "react";
@@ -193,7 +192,6 @@ function ProjectFile({ project, index }: { project: Project; index: number }) {
 export function Work() {
   return <section id="work" tabIndex={-1} aria-labelledby="work-heading">
     <div className="gallery chapter" style={layout}>
-      <div aria-hidden="true" className="work-topo" data-depth={motion.depth.background} />
       <div className="work-sheet">
         <TransitionStage variant="T4" />
         <div className="work-heading">

@@ -271,4 +271,6 @@ The Manifesto pin now owns the reveal, reading pause and type zoom on one timeli
 The compact navbar waits for the 460ms control motion plus 80ms before frosting. Work keeps the Manifesto ink as paper. Work entry uses .8 scrub. Work → Craft uses the earlier scroll-linked sheet recession from 1e9b738. Keep the sections in document flow without a full-screen blur or crossfade. See MOTION.md for measurements.
 
 ### Theme continuity
-Repaint the fixed contours on theme and size changes even when the Hero is offscreen. Keep the Work texture on the full gallery background at 12% normal opacity (10% with reduced transparency) so it remains visible on both light and dark paper. Project colors follow the theme and stay unchanged as the sheet recedes into Craft.
+Repaint the fixed contours on theme and size changes even when the Hero is offscreen. Keep the Selected Work background solid, retaining the contour texture inside project proofs and in the surrounding sections. Project colors follow the theme and stay unchanged as the sheet recedes into Craft.
+
+The sun opens a vertical palette rail on desktop and a horizontal row inside the mobile menu. Each swatch previews its theme’s ink, surface and accent. Keep native radio controls, the circular reveal and cookie persistence.

@@ -90,9 +90,6 @@
 }
 
 :root {
-  /* Normal compositing keeps contours visible on near-black and near-white paper. */
-  --work-topo-opacity: .12;
-  --work-topo-reduced: .10;
   --pill-alpha: 72%;
   --pill-mobile-alpha: 80%;
   --pill-reduced-alpha: 92%;

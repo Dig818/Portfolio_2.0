@@ -60,10 +60,14 @@ function ThemePicker({ theme, onChange, id, desktop = false }: {
         }
       } : undefined}>
       <summary>
-        <span className="theme-dot bg-accent" aria-hidden="true" />
+        <svg className="theme-sun" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="5" fill="var(--palette-accent)" />
+          <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2M4.2 19.8l2.2-2.2M17.6 6.4l2.2-2.2"
+            stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
         <span className={desktop ? "sr-only" : undefined}>Theme</span>
-        <span className={desktop ? "desktop-current" : "theme-current"}>{selected?.label}</span>
-        <span className="theme-expand" aria-hidden="true" />
+        <span className={desktop ? "sr-only" : "theme-current"}>{selected?.label}</span>
+        {!desktop && <span className="theme-expand" aria-hidden="true" />}
       </summary>
       <fieldset aria-label="Color theme" className="theme-options"
         onKeyDownCapture={() => { pointer.current = null; }}
@@ -73,7 +77,7 @@ function ThemePicker({ theme, onChange, id, desktop = false }: {
             pointer.current = event.detail ? { x: event.clientX, y: event.clientY } : null;
           }
         }}>
-        {themes.map(({ id: value, label, swatch }) => (
+        {themes.map(({ id: value, label }) => (
           <label key={value} className="theme-choice">
             <input className="sr-only" type="radio" name={id} value={value}
               checked={theme === value} onChange={event => {
@@ -87,8 +91,8 @@ function ThemePicker({ theme, onChange, id, desktop = false }: {
                   onChange(value, rect && { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
                 }
               }} />
-            <span className="theme-dot" style={{ backgroundColor: swatch }} aria-hidden="true" />
-            <span>{label}</span>
+            <span className="theme-dot" data-theme={value} aria-hidden="true" />
+            <span className={desktop ? "theme-name" : "sr-only"}>{label}</span>
           </label>
         ))}
       </fieldset>
