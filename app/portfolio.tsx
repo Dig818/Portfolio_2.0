@@ -16,6 +16,7 @@ const profile = {
   qualification: "Bachelor of Information Technology",
   college: "Texas College of Management & IT",
   email: contactEmail,
+  linkedIn: "https://www.linkedin.com/in/digdarshan-khadka/",
 };
 
 export function ToolStrip({ tools }: { tools: { name: string; path: string }[] }) {
@@ -56,7 +57,7 @@ function Contact() {
       setStatus("Select the address to copy it manually.");
     }
   }
-  return <section id="contact" tabIndex={-1} className="chapter">
+  return <section id="about" className="chapter">
     <TransitionStage variant="T3" />
     <div className="bio" data-arrival="">
       <h2>Behind the screen</h2>
@@ -69,10 +70,20 @@ function Contact() {
     </div>
     <footer>
       <h3>Let’s build<br />something<span>.</span></h3>
-      {profile.email && <div className="email"><a href={"mailto:" + profile.email}>{profile.email}</a>
-        <button onClick={copy}>Copy email ⧉</button><output>{status}</output></div>}
+      <div id="contact" className="email" role="group" aria-label="Contact Digdarshan" tabIndex={-1}>
+        <p>Tell me what you’re building, what you need help with and when you’d like to launch.</p>
+        <div className="contact-actions">
+          {profile.email && <a className="contact-primary" href={`mailto:${profile.email}?subject=Project%20inquiry`}>Email me ↗</a>}
+          <a href={profile.linkedIn}>Connect on LinkedIn ↗</a>
+        </div>
+        {profile.email && <div className="contact-address">
+          <span>{profile.email}</span>
+          <button type="button" onClick={copy}>Copy email ⧉</button>
+          <output>{status}</output>
+        </div>}
+      </div>
       <div className="foot-line"><span>Kathmandu, Nepal · <time>{time}</time></span>
-        <a href="https://www.linkedin.com/in/digdarshan-khadka/">LinkedIn ↗</a><a href="#intro">Back to top ↑</a>
+        <a href="#intro">Back to top ↑</a>
       </div>
     </footer>
   </section>;
@@ -95,7 +106,7 @@ export function Portfolio({ children }: { children: ReactNode }) {
           .fromTo(frames[i], {opacity: 0, y: 20}, {opacity: 1, y: 0, ease: "power4.out"}, 0);
       });
       gsap.from(select("footer h3"), {y: 32, opacity: 0, stagger: .12, ease: "power4.out",
-        scrollTrigger: {trigger: select("#contact")[0], start: "top 85%"}});
+        scrollTrigger: {trigger: select("#about")[0], start: "top 85%"}});
       return cleanUpWork;
     });
     return () => media.revert();
@@ -103,7 +114,7 @@ export function Portfolio({ children }: { children: ReactNode }) {
 
   useSectionTransition({from: ".hero-location", to: "#manifesto", variant: "T1"});
   useSectionTransition({from: ".work-sheet", to: "#craft", variant: "T6"});
-  useSectionTransition({from: ".tool-window", to: "#contact", variant: "T3"});
+  useSectionTransition({from: ".tool-window", to: "#about", variant: "T3"});
 
   return <div ref={root} className="portfolio">
     <section id="manifesto" tabIndex={-1}>

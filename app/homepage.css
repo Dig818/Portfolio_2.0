@@ -10,7 +10,7 @@
 @keyframes roll { to { transform: translateX(-50%); } }
 
 /* Offset anchor destinations without scrolling sticky controls into view on focus. */
-main section[id] { scroll-margin-top: 5rem; }
+main section[id], #contact { scroll-margin-top: 5rem; }
 .tools-strip { isolation: isolate; width: 100%; background: var(--palette-surface); }
 .tool-window { min-width: 0; flex: 1; }
 .tool-track ul { min-width: 100vw; justify-content: space-around; }
@@ -289,13 +289,29 @@ html:has(.file-dialog[open]) { overflow: hidden; }
 .discipline small { color: var(--palette-accent); }
 .bio { margin-top: 0; }
 .bio summary { padding-block: 1rem; text-decoration: underline; text-underline-offset: .25em; font-size: .9em; }
-.portfolio footer h3 { font-size: 16vw; line-height: 1.05; }
-.foot-line,.email { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; margin-top: 3rem; }
-.email a { overflow-wrap: anywhere; }
-.email button { border: 1px solid var(--palette-accent); padding: .6rem 1.25rem; border-radius: 2rem; }
+/* Leave room for the sticky header and contact actions at the end of the page. */
+.portfolio footer h3 { font-size: min(16vw, max(4rem, calc((100svh - 32rem) / 2.1))); line-height: 1.05; }
+.foot-line, .email { margin-top: 3rem; }
+.foot-line, .contact-actions, .contact-address {
+  display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center;
+}
+.email p { max-width: 54ch; }
+.contact-actions { margin-block: 1.5rem .75rem; }
+.contact-actions a, .contact-address button, .foot-line a {
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.contact-actions a { font-weight: 550; color: var(--palette-ink); }
+.contact-actions .contact-primary {
+  background: var(--palette-accent); color: var(--palette-on-accent);
+  border-radius: var(--control-radius); padding: .7rem 1.35rem;
+}
+.portfolio .contact-primary:hover { background: var(--palette-ink); color: var(--palette-surface); }
+.contact-address { font-size: 1rem; overflow-wrap: anywhere; }
+.contact-address span { user-select: all; }
+.contact-address button { text-decoration: underline; text-underline-offset: .25em; }
 .foot-line { border-top: 1px solid var(--palette-line); padding-top: 2rem; }
 .foot-line span { margin-right: auto; }
-#contact { padding-bottom: 3rem; }
+#about { padding-bottom: 3rem; }
 @media (max-width: 760px) {
   .statement h2 { font-size: min(10vw,6.4svh); }
   .hero-grid { min-height: calc(100svh - 4.6875rem); padding-bottom: 2rem; }
@@ -318,6 +334,11 @@ html:has(.file-dialog[open]) { overflow: hidden; }
 }
 @media (max-height: 640px) {
   .work-heading h2 { font-size: 1.65rem; }
+}
+@media (max-height: 45rem) {
+  .foot-line, .email { margin-top: 1.25rem; }
+  .foot-line { padding-top: .75rem; }
+  #about { padding-bottom: 1.5rem; }
 }
 @media (prefers-reduced-motion:reduce), (max-height:559px) {
   .frames { display: none; }
@@ -348,7 +369,7 @@ html:has(.file-dialog[open]) { overflow: hidden; }
 }
 .scene-field { height: 100%; transform-style: preserve-3d; }
 .reel { position: relative; }
-#manifesto, #craft, #contact { position: relative; }
+#manifesto, #craft, #about { position: relative; }
 .transition-stage { height: 100svh; }
 [data-variant="T1"] { top: -6svh; height: 6svh; }
 [data-variant="T1"] .scene-field { display: flex; gap: 1px; }

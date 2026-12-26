@@ -278,3 +278,6 @@ The sun opens a vertical palette rail on desktop and a horizontal row inside the
 Keep the header offset on section anchors so focusing the theme picker leaves scroll progress alone. Finish the theme ripple early after 16px of travel to avoid displaying a stale viewport. Palette changes never refresh pins. Measure Manifesto before Work when layout changes.
 
 Hero → Manifesto uses individually staggered barcode pulses. Keep the heading transform exclusive to the pinned type zoom so reverse scrolling retraces the same path.
+
+### Contact flow
+Hire Me and Get in Touch use #contact to focus the actions below the footer headline. Offer a project inquiry by email, the owner’s LinkedIn profile and a selectable address with copy feedback. The biography remains part of the same chapter. Add the form with private inbox storage and spam protection in the CMS stage.
