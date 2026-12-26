@@ -150,7 +150,7 @@ body { isolation: isolate; color: var(--palette-muted); }
   --palette-surface: var(--work-type);
   --palette-accent: var(--palette-accent-original);
 }
-#work .file-dialog { color: var(--work-type); }
+
 .gallery {
   position: relative;
   overflow: clip;
@@ -244,21 +244,12 @@ body { isolation: isolate; color: var(--palette-muted); }
 .file-rail { position: absolute; bottom: var(--rail-bottom); left: var(--file-inset); width: 12vw; height: 2px; background: var(--palette-line); display: none; }
 .reel[data-pinned] + .file-rail { display: block; }
 .file-progress { height: 100%; background: var(--palette-accent); transform-origin: left; transform: scaleX(.333333); }
-.file-dialog {
-  margin: auto;
-  width: min(92vw, 85rem);
-  background: var(--palette-surface);
-  color: var(--palette-muted);
-  border: 1px solid var(--palette-line);
-  border-radius: .75rem;
-  padding: 1rem;
+#work .all-files { display: inline-flex; align-items: center; min-height: 44px; color: var(--palette-ink); }
+#work .all-files:hover { text-decoration: underline; text-underline-offset: .3em; }
+@media (max-width: 32rem) {
+  .work-heading { flex-wrap: wrap; gap: 0 10px; }
+  .work-heading .all-files { font-size: .68rem; }
 }
-.file-dialog::backdrop { background: color-mix(in srgb,var(--palette-surface) 86%,transparent); }
-.file-dialog .file-caption { padding: 0 0 1rem; }
-.file-dialog button { min-height: 44px; padding-inline: .5rem; }
-.file-dialog .file-art { height: 68svh; }
-.file-dialog img { object-fit: contain; }
-html:has(.file-dialog[open]) { overflow: hidden; }
 .file-card:focus-visible .file-art { border-color: var(--palette-accent); }
 @media (hover:hover) {
   .file-card:hover .file-art { border-color: var(--palette-accent); }
@@ -331,6 +322,9 @@ html:has(.file-dialog[open]) { overflow: hidden; }
   .frames { grid-row: 1; top: 5rem; height: 29svh; z-index: 1; }
   .discipline { min-height: 52svh; }
   .portfolio footer h3 { font-size: 15.4vw; }
+}
+@media (max-width: 24rem) {
+  #work .work-heading h2 { font-size: min(8.9vw, 7svh); }
 }
 @media (max-height: 640px) {
   .work-heading h2 { font-size: 1.65rem; }

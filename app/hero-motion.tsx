@@ -79,7 +79,9 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
   // Refresh starts at the hero. Direct links and history visits keep their destination.
   const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
   const reload = navigation?.type === "reload";
-  if (words.length !== 2 || (!reload && (location.hash || scrollY))) {
+  const returning = history.state?.projectReturn?.originTime === performance.timeOrigin;
+  if (returning || navigation?.type === "back_forward" ||
+      words.length !== 2 || (!reload && (location.hash || scrollY))) {
     removeCover();
     return;
   }

@@ -5,10 +5,47 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "./motion-tokens";
 import Lenis from "lenis";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export function ScrollMotion() {
+  const pathname = usePathname();
+  const returning = useRef<{ path: string; top: number; href: string } | null>(null);
+  useEffect(() => {
+    function remember(event: MouseEvent) {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("a");
+      if (!link || !link.pathname.startsWith("/projects") || link.origin !== location.origin) return;
+      const projectReturn = { path: location.pathname, top: scrollY, href: link.href, originTime: performance.timeOrigin };
+      history.replaceState({ ...history.state, projectReturn }, "");
+    }
+    function restore(event: PopStateEvent) {
+      returning.current = event.state?.projectReturn ?? null;
+    }
+    document.addEventListener("click", remember, true);
+    window.addEventListener("popstate", restore);
+    return () => {
+      document.removeEventListener("click", remember, true);
+      window.removeEventListener("popstate", restore);
+    };
+  }, []);
+
+  useEffect(() => {
+    const saved = returning.current;
+    if (!saved || saved.path !== pathname) return;
+    // Wait for Next's focus handling and the gallery's pin spacers.
+    const frame = requestAnimationFrame(() => {
+      returning.current = null;
+      const link = Array.from(document.links).find(item => item.href === saved.href);
+      link?.focus({ preventScroll: true });
+      window.scrollTo({ top: saved.top, behavior: "instant" });
+      ScrollTrigger.update();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
+
   useGSAP(() => {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: reduce)", () => {
