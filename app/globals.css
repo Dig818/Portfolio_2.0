@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --color-surface: var(--palette-surface);
+  --color-ink: var(--palette-ink);
+  --color-muted: var(--palette-muted);
+  --color-accent: var(--palette-accent);
+  --color-panel: var(--palette-panel);
+  --color-line: var(--palette-line);
+  --color-media-slot: var(--palette-media-slot);
+  --color-on-accent: var(--palette-on-accent);
+  --color-control-border: var(--palette-control-border);
+  --font-sans: "Geist Variable", Arial, sans-serif;
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+body {
+  background: var(--palette-surface);
+  color: var(--palette-ink);
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--palette-accent);
+  outline-offset: var(--focus-offset);
+}
+
+.foundation-content {
+  width: min(100% - 2 * var(--page-gutter), var(--content-width));
+  margin-inline: auto;
+}
+
+.foundation-control {
+  min-height: var(--control-height);
+  border: var(--border-width) solid var(--palette-control-border);
+  border-radius: var(--control-radius);
+  padding-inline: var(--space-group);
+  font-size: var(--type-label);
+}
+
+/* Keep the outgoing page opaque beneath the incoming root snapshot. */
+html[data-theme-reveal]::view-transition { pointer-events: none; }
+html[data-theme-reveal]::view-transition-old(root),
+html[data-theme-reveal]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme-reveal]::view-transition-new(root) {
+    animation: reveal-theme 540ms cubic-bezier(.22,.68,.28,1) both;
+  }
+}
+@keyframes reveal-theme {
+  from { clip-path: circle(0px at var(--reveal-origin)); }
+  to { clip-path: circle(var(--reveal-radius) at var(--reveal-origin)); }
+}
