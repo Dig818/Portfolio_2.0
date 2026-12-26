@@ -56,7 +56,7 @@ function ThemePicker({ theme, onChange, id, desktop = false }: {
       onKeyDown={desktop ? (event) => {
         if (event.key === "Escape") {
           event.currentTarget.open = false;
-          event.currentTarget.querySelector("summary")?.focus();
+          event.currentTarget.querySelector("summary")?.focus({ preventScroll: true });
         }
       } : undefined}>
       <summary>
@@ -107,7 +107,7 @@ export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
   useGSAP(() => {
     const sections = destinations.map(([id]) => document.getElementById(id)!);
     function update() {
-      setCompact(scrollY > 64);
+      setCompact(scrollY > 6);
       const current = sections.filter(el => el.getBoundingClientRect().top <= innerHeight * .35).pop();
       setActive(innerHeight + scrollY >= document.documentElement.scrollHeight - 2 ? "contact" : current?.id ?? "");
 
@@ -157,11 +157,18 @@ export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
       flushSync(() => changeTheme(next));
     }
 
+    // The old root snapshot is static while Lenis and pinned timelines keep moving.
+    // Finish the ripple early if the viewport moves away from the captured frame.
+    const capturedY = window.scrollY;
+    function onScroll() {
+      if (Math.abs(window.scrollY - capturedY) > 16) cancel();
+    }
     let transition: ViewTransition;
     function finish() {
       if (cancelReveal.current !== cancel) return;
       cancelReveal.current = null;
       window.removeEventListener("resize", cancel);
+      window.removeEventListener("scroll", onScroll);
       root.removeAttribute("data-theme-reveal");
       root.style.removeProperty("--reveal-origin");
       root.style.removeProperty("--reveal-radius");
@@ -178,6 +185,7 @@ export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
     try {
       transition = document.startViewTransition(apply);
       window.addEventListener("resize", cancel);
+      window.addEventListener("scroll", onScroll, { passive: true });
       transition.ready.catch(() => {});
       transition.finished.then(finish, finish);
     } catch {

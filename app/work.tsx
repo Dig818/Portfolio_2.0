@@ -96,7 +96,7 @@ export function animateWork(root: HTMLElement) {
   const timeline = gsap.timeline({
     defaults: { ease: work.ease },
     scrollTrigger: {
-      trigger: stage, start: "top top", pin: true, scrub: work.scrub,
+      trigger: stage, start: "top top", pin: true, refreshPriority: 1, scrub: work.scrub,
       end: () => "+=" + (cards.length - 1) * innerHeight * work.stepHeight,
       invalidateOnRefresh: true,
     },

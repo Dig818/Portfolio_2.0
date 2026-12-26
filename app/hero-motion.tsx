@@ -111,7 +111,8 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
     body.inert = inert;
     root.style.overflow = overflow;
     root.style.scrollbarGutter = gutter;
-    ScrollTrigger.refresh();
+    // Coalesce the cover's layout change with any pending viewport refresh.
+    ScrollTrigger.refresh(true);
   }
 
   function settle() {

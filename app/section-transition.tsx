@@ -62,9 +62,25 @@ function typography(scene: Scene) {
     stem?.setAttribute("data-stem", "");
   }
   measure();
-  ScrollTrigger.addEventListener("refreshInit", measure);
+  // Direct links skip the intro's font wait. Only remeasure if the actual
+  // line wrapping or zoom target moved since the last ScrollTrigger refresh.
+  const geometry = () => [page.offsetHeight, outgoing.offsetWidth, outgoing.offsetHeight,
+    stem?.offsetLeft, stem?.offsetTop].join(":");
+  let measured = geometry();
+  let disposed = false;
+  const onRefresh = () => {
+    measure();
+    measured = geometry();
+  };
+  if (document.fonts.status === "loading") {
+    document.fonts.ready.then(() => {
+      if (!disposed && measured !== geometry()) ScrollTrigger.refresh(true);
+    });
+  }
+  ScrollTrigger.addEventListener("refreshInit", onRefresh);
   gsap.context(() => () => {
-    ScrollTrigger.removeEventListener("refreshInit", measure);
+    disposed = true;
+    ScrollTrigger.removeEventListener("refreshInit", onRefresh);
     stem?.removeAttribute("data-stem");
   });
 
@@ -86,7 +102,8 @@ function typography(scene: Scene) {
     }, zoomAt + duration * .78);
   ScrollTrigger.create({
     trigger: page, start: "top top", end: () => "+=" + innerHeight * (zoomAt + duration),
-    pin: true, scrub: m.scrub, animation: reading, invalidateOnRefresh: true,
+    // A breakpoint can recreate Manifesto after Work. Measure the upstream pin first.
+    pin: true, refreshPriority: 2, scrub: m.scrub, animation: reading, invalidateOnRefresh: true,
   });
 
   return chapterArrival(scene);

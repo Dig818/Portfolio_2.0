@@ -95,7 +95,6 @@
   --pill-reduced-alpha: 92%;
   --pill-rim: rgb(255 255 255 / 8%);
   --pill-frost: blur(16px) saturate(140%);
-  --pill-morph: 460ms;
-  --pill-delay: calc(var(--pill-morph) + 80ms);
-  --pill-fade: 240ms;
+  --pill-morph: 200ms;
+  --pill-fade: 180ms;
 }

@@ -22,7 +22,7 @@ export function ScrollMotion() {
       const lenis = new Lenis({
         autoRaf: false, lerp: motion.lerp,
         virtualScroll: () => !document.body.inert,
-        prevent: node => node.matches("dialog, textarea, .theme-options"),
+        prevent: node => node.matches("dialog, textarea"),
       });
       // Give same-page links a single scroll owner while retaining history and focus.
       function follow(event: MouseEvent) {
@@ -36,8 +36,8 @@ export function ScrollMotion() {
         if (location.hash !== link.hash) history.pushState(null, "", link.hash);
         target.focus({ preventScroll: true });
         // Focus and sticky-header clicks can move native scroll between ticker frames.
-        const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-        const destination = window.scrollY + target.getBoundingClientRect().top - padding;
+        const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        const destination = window.scrollY + target.getBoundingClientRect().top - margin;
         const heading = target.querySelector<HTMLElement>("h1,h2");
         lenis.scrollTo(destination, { duration: .85, onComplete: () => {
           if (heading && document.activeElement === target) {

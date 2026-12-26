@@ -9,7 +9,8 @@
 .tools-strip:is(:hover, :focus-within) .tool-track { animation-play-state: paused; }
 @keyframes roll { to { transform: translateX(-50%); } }
 
-html { scroll-padding-top: 5rem; }
+/* Offset anchor destinations without scrolling sticky controls into view on focus. */
+main section[id] { scroll-margin-top: 5rem; }
 .tools-strip { isolation: isolate; width: 100%; background: var(--palette-surface); }
 .tool-window { min-width: 0; flex: 1; }
 .tool-track ul { min-width: 100vw; justify-content: space-around; }
@@ -35,14 +36,11 @@ html { scroll-padding-top: 5rem; }
 .mobile-header[data-compact="true"] .monogram { transform: translateX(.75rem); }
 @media (prefers-reduced-motion: no-preference) {
   .top-bar, .mobile-header { transition: background-color var(--pill-fade) ease-out; }
-  :is(.mobile-header,.top-bar)[data-compact="true"] { transition-delay: var(--pill-morph); }
   .mobile-header::before, .nav-pill::before {
     transition: opacity var(--pill-fade) ease-out,
-      background-color var(--pill-fade) ease-out var(--glass-delay, 0s),
-      backdrop-filter var(--pill-fade) ease-out var(--glass-delay, 0s);
+      background-color var(--pill-fade) ease-out,
+      backdrop-filter var(--pill-fade) ease-out;
   }
-  .mobile-header[data-compact="true"]::before,
-  [data-compact="true"] .nav-pill::before { --glass-delay: var(--pill-delay); }
   .mobile-header :is(.monogram,.menu-toggle), .nav-pill :is(.monogram,.theme-picker) {
     transition: transform var(--pill-morph) cubic-bezier(.2,.7,.2,1);
   }
