@@ -268,7 +268,7 @@ The preloader prepares both glyph faces while hidden and waits for a short run o
 The Manifesto pin now owns the reveal, reading pause and type zoom on one timeline. After the 245vh reveal, keep the full sentence still for 42vh, then zoom for 112vh. Selected Work uses the outgoing ink as its paper and the original surface as its text in every theme. The individual files retain their dark or light theme artwork.
 
 ### Work and Craft refinement
-The navbar starts frosting past 6px of scroll with a 180ms fade and a concurrent 200ms morph. Work keeps the Manifesto ink as paper. Work entry uses .8 scrub. Work → Craft uses the earlier scroll-linked sheet recession from 1e9b738. Keep the sections in document flow without a full-screen blur or crossfade. See MOTION.md for measurements.
+The navbar starts frosting past 6px of scroll with a 180ms fade and a concurrent 200ms morph. Only the open mobile menu retains a header divider. The preloader keeps the contours fully clipped until the title rolls. Work keeps the Manifesto ink as paper. Work entry and exit use .8 scrub. Ease the sheet back gradually over its full travel into Craft without a full-screen blur or crossfade. See MOTION.md for measurements.
 
 ### Theme continuity
 Repaint the fixed contours on theme and size changes even when the Hero is offscreen. Keep the Selected Work background solid, retaining the contour texture inside project proofs and in the surrounding sections. Project colors follow the theme and stay unchanged as the sheet recedes into Craft.

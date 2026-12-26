@@ -91,7 +91,7 @@ Production Next.js on local headless Edge. DevTools Protocol performance metrics
 
 ## Current Work exit
 
-Restored the original T6 recession from 1e9b738. The sheet scales to .88 and moves back 160px as Craft scrolls into view. The new T4 entrance, contours and frosted navigation remain.
+The Work sheet scales to .94 and moves back 72px over the full counter-travel with sine easing in both directions and .8 scrub. The last card stays on the sheet throughout.
 
 ## Historical Work and Craft refinement (25b7f44)
 

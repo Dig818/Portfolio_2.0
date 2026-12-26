@@ -149,9 +149,11 @@ function edge({ field, outgoing, direction }: Scene) {
 
 function recess({ outgoing, incoming, direction }: Scene) {
   return score()
+    // Tweening perspective from zero alongside z creates an immediate size jump.
+    .set(outgoing, { transformPerspective: m.perspective }, 0)
     .to(outgoing, { yPercent: m.recess.y * direction, duration: 1, ease: "none" }, 0)
-    .to(outgoing, { scale: m.recess.scale, transformPerspective: m.perspective,
-      z: m.recess.z, duration: start, ease: exit }, 0)
+    .to(outgoing, { scale: m.recess.scale,
+      z: m.recess.z, duration: 1, ease: m.recess.ease }, 0)
     .fromTo(incoming, { y: m.recess.y * direction }, { y: 0, duration: settle-start }, start);
 }
 
@@ -234,7 +236,7 @@ export function useSectionTransition({from, to, variant, direction = 1, reduced 
       }
       ScrollTrigger.create({
         trigger: section, start: "top bottom", end: "top 10%",
-        scrub: variant === "T4" ? m.chapter.workScrub : m.scrub, animation: tl,
+        scrub: variant === "T4" || variant === "T6" ? m.chapter.workScrub : m.scrub, animation: tl,
         onToggle: self => promote(self.isActive),
         onScrubComplete: self => {
           promote(false);

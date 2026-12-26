@@ -71,6 +71,8 @@
   justify-content: space-between;
   min-height: 4.6875rem;
   margin-inline: var(--page-gutter);
+}
+.mobile-menu-header {
   border-bottom: var(--border-width) solid var(--palette-line);
 }
 .menu-toggle {
@@ -539,7 +541,7 @@ input.pass-copy { font-size: 4.7cqw; padding-inline: 2cqw; user-select: text; cu
   html:has(.terrain[aria-busy]) {
     overflow-y: scroll;
   }
-  .terrain[aria-busy] { clip-path: inset(42% 38%); }
+  .terrain[aria-busy] { clip-path: inset(50%); }
   body:has(.terrain[aria-busy]) {
     /* SplitText inserts the glyphs only after the display font is ready. */
     &:not(:has(.terrain[data-rolling])) .hero-title { visibility: hidden; }

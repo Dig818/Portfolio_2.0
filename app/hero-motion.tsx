@@ -170,8 +170,7 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
     gsap.set(faces, { z: -depth, rotationX: 0 });
     animation = gsap.timeline({ paused: true, onComplete: settle })
       .to(faces, { rotationX: 90, duration: intro.turn, stagger: intro.stagger, ease: intro.turnEase })
-      .fromTo(terrain, { clipPath: "inset(42% 38%)" },
-        { clipPath: "inset(0% 0%)", duration: intro.expand, ease: intro.expandEase });
+      .to(terrain, { clipPath: "inset(0%)", duration: intro.expand, ease: intro.expandEase });
     // Hydration and the first contour paint can occupy several hundred ms.
     // Warm up behind the cover, then start on a fresh tick, even on slow devices.
     let last = performance.now();

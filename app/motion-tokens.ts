@@ -13,7 +13,7 @@ export const motion = {
     workScrub: .8, midMs: 80, foregroundMs: 160, titleMs: 200,
     settleWindowMs: 200, fade: .7,
   },
-  recess: { scale: .88, z: -160, y: 48 },
+  recess: { scale: .94, z: -72, y: 48, ease: "sine.inOut" },
   blend: { y: 14 },
 } as const;
 
