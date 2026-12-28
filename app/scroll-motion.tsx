@@ -10,6 +10,9 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
+// Client document lifetime only. A full refresh starts a new visit.
+export let visitedProjects = false;
+
 export function ScrollMotion() {
   const pathname = usePathname();
   const smooth = useRef<Lenis | null>(null);
@@ -37,6 +40,7 @@ export function ScrollMotion() {
   }, []);
 
   useLayoutEffect(() => {
+    if (pathname.startsWith("/projects")) visitedProjects = true;
     const saved = returning.current;
     function position(top: number) {
       if (smooth.current) {
@@ -48,7 +52,8 @@ export function ScrollMotion() {
     }
     if (!saved || saved.path !== pathname) {
       returning.current = null;
-      if (!pathname.startsWith("/projects") || location.hash) return;
+      const homeFromProjects = pathname === "/" && visitedProjects;
+      if (location.hash || (!homeFromProjects && !pathname.startsWith("/projects"))) return;
       // Stop momentum from the previous page, then account for pin teardown.
       position(0);
       const frame = requestAnimationFrame(() => position(0));

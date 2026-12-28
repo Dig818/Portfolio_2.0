@@ -5,6 +5,7 @@ import { SplitText } from "gsap/SplitText";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { visitedProjects } from "./scroll-motion";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
@@ -80,7 +81,15 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
   const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
   const reload = navigation?.type === "reload";
   const returning = history.state?.projectReturn?.originTime === performance.timeOrigin;
-  if (returning || navigation?.type === "back_forward" ||
+  if (visitedProjects && !returning && !location.hash) {
+    removeCover();
+    const elements = [hero, ...document.querySelectorAll(".top-bar, .mobile-header")];
+    const fades = elements.map(element =>
+      element.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: "ease-out" })
+    );
+    return () => fades.forEach(fade => fade.cancel());
+  }
+  if (returning || visitedProjects || navigation?.type === "back_forward" ||
       words.length !== 2 || (!reload && (location.hash || scrollY))) {
     removeCover();
     return;
