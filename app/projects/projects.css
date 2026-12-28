@@ -91,7 +91,7 @@
 .directory-row p { margin-top: 10px; color: var(--secondary); font-size: clamp(15px,1.3vw,19px); }
 .short-teaser { display: none; }
 .open-file { font-size: clamp(24px,3vw,46px); line-height: 1; }
-.directory-row:is(:hover,:focus-visible) .open-file { color: var(--palette-accent); transform: translate(3px,-3px); }
+.directory-row:is(:hover,:focus-visible) .open-file { color: var(--palette-accent); }
 .file-cover {
   position: relative;
   container-type: inline-size;
@@ -127,12 +127,10 @@
     height: 100%;
     opacity: 0;
     pointer-events: none;
-    transform: translateY(8px);
   }
   .directory li[data-preview="true"] .file-cover {
     opacity: 1;
     pointer-events: auto;
-    transform: none;
     z-index: 1;
   }
   .directory li[data-preview="true"] .open-file { color: var(--palette-accent); }
@@ -204,8 +202,10 @@
   .related-files { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .file-header .monogram::before, .file-return svg { transition: transform 200ms ease-out; }
+  .file-header a:is(:hover,:focus-visible) .monogram::before,
+  .file-header a.monogram:is(:hover,:focus-visible)::before { transform: rotate(-7deg); }
+  .file-return:is(:hover,:focus-visible) svg { transform: rotate(90deg); }
   .files { animation: files-enter 180ms ease-out; }
-  .directory .file-cover { transition: opacity 220ms ease, transform 300ms cubic-bezier(.16,1,.3,1); }
-  .open-file { transition: transform 160ms ease-out; }
 }
 @keyframes files-enter { from { opacity: 0; } }
