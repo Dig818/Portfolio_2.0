@@ -6,13 +6,14 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "./motion-tokens";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export function ScrollMotion() {
   const pathname = usePathname();
-  const returning = useRef<{ path: string; top: number; href: string; occurrence: number; menu: boolean } | null>(null);
+  const smooth = useRef<Lenis | null>(null);
+  const returning = useRef<{ path: string; top: number; href: string; occurrence: number } | null>(null);
   useEffect(() => {
     function remember(event: MouseEvent) {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -21,7 +22,6 @@ export function ScrollMotion() {
       const projectReturn = {
         path: location.pathname, top: scrollY, href: link.href, originTime: performance.timeOrigin,
         occurrence: Array.from(document.links).filter(item => item.href === link.href).indexOf(link),
-        menu: !!link.closest("#mobile-menu"),
       };
       history.replaceState({ ...history.state, projectReturn }, "");
     }
@@ -36,18 +36,31 @@ export function ScrollMotion() {
     };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const saved = returning.current;
-    if (!saved || saved.path !== pathname) return;
+    function position(top: number) {
+      if (smooth.current) {
+        smooth.current.resize();
+        smooth.current.scrollTo(top, { immediate: true, force: true });
+      } else {
+        window.scrollTo({ top, behavior: "instant" });
+      }
+    }
+    if (!saved || saved.path !== pathname) {
+      returning.current = null;
+      if (!pathname.startsWith("/projects") || location.hash) return;
+      // Stop momentum from the previous page, then account for pin teardown.
+      position(0);
+      const frame = requestAnimationFrame(() => position(0));
+      return () => cancelAnimationFrame(frame);
+    }
     // Wait for Next's focus handling and the gallery's pin spacers.
     const frame = requestAnimationFrame(() => {
       returning.current = null;
       const matches = Array.from(document.links).filter(item => item.href === saved.href);
-      const link = saved.menu
-        ? document.querySelector<HTMLButtonElement>('[aria-controls="mobile-menu"]')
-        : matches[saved.occurrence] ?? matches[0];
+      const link = matches[saved.occurrence] ?? matches[0];
       link?.focus({ preventScroll: true });
-      window.scrollTo({ top: saved.top, behavior: "instant" });
+      position(saved.top);
       ScrollTrigger.update();
     });
     return () => cancelAnimationFrame(frame);
@@ -68,6 +81,7 @@ export function ScrollMotion() {
         virtualScroll: () => !document.body.inert,
         prevent: node => node.matches("dialog, textarea"),
       });
+      smooth.current = lenis;
       // Give same-page links a single scroll owner while retaining history and focus.
       function follow(event: MouseEvent) {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
@@ -98,6 +112,7 @@ export function ScrollMotion() {
       return () => {
         document.removeEventListener("click", follow);
         gsap.ticker.remove(tick);
+        smooth.current = null;
         lenis.destroy();
         gsap.ticker.lagSmoothing(500, 33);
       };

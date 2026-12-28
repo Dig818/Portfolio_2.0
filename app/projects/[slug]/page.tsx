@@ -30,7 +30,6 @@ async function getProject({ params }: Props) {
   return {
     index,
     project: projects[index],
-    next: projects[(index + 1) % projects.length],
     details: placeholderDetails,
     sections: placeholderSections,
   };
@@ -42,7 +41,7 @@ export async function generateMetadata(props: Props) {
 }
 
 export default async function CaseStudy(props: Props) {
-  const { project, index, next, details, sections } = await getProject(props);
+  const { project, index, details, sections } = await getProject(props);
   return (
     <main className="files study">
       <FileHeader index={index} />
@@ -76,9 +75,19 @@ export default async function CaseStudy(props: Props) {
             </div>}
           </section>
         ))}
-        <nav aria-label="Project navigation">
-          <Link className="file-action" href="/projects">All project files</Link>
-          <Link className="file-action" href={`/projects/${next.slug}`}><small>Next project</small>{next.title} →</Link>
+        <nav aria-labelledby="other-projects">
+          <div className="related-heading">
+            <h2 id="other-projects">More work</h2>
+            <Link href="/projects">All project files ↗</Link>
+          </div>
+          <div className="related-files">
+            {projects.map((other, i) => i === index ? null : (
+              <Link key={other.slug} href={`/projects/${other.slug}`}>
+                <Cover project={other} index={i} />
+                <span>{other.title} <span aria-hidden="true">↗</span></span>
+              </Link>
+            ))}
+          </div>
         </nav>
       </article>
     </main>
