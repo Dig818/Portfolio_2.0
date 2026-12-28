@@ -285,6 +285,8 @@ Hero → Manifesto uses individually staggered barcode pulses. Keep the heading 
 Hire Me and Get in Touch use #contact to focus the actions below the footer headline. Offer a project inquiry by email, the owner’s LinkedIn profile and a selectable address with copy feedback. The biography remains part of the same chapter. Add the form with private inbox storage and spam protection in the CMS stage.
 
 ### Project Files implementation
+On hover or keyboard focus, reveal the ticket barcode beside the stationary link arrow. The desktop cover wipes from the list toward the left over 380ms. Reduced motion switches instantly.
+
 Keep Project Files in Selected Work and off the homepage navbar. New project visits start at the top. Browser Back restores the departure position. Desktop rows update a shared preview on pointer entry or focus. Phones show each ticket inline. Carry each numbered line drawing into its case study until approved covers replace the placeholders. Use one Home ticket in the directory. On case studies the sticky ticket splits into DK for Home and a grid link for Project Files. Keep project switching in More Work.
 
 Selected Work links to /projects and /projects/[slug]. The directory and gallery share ordered placeholders in app/projects/data.ts. Each detail uses the Stage 2.5 narrative, example palette, empty media slots and a More Work grid of the other project tickets. Keep the current site theme across routes. The sticky case header uses document scrolling. Browser Back restores scroll and link focus after the gallery pins mount. Replace the shared case placeholders with published, ordered CMS blocks when project content is available.

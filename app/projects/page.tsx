@@ -20,7 +20,9 @@ export default function ProjectFiles() {
               <p className="long-teaser">{project.teaser}</p>
               <p className="short-teaser">{project.shortTeaser}</p>
             </div>
-            <span className="open-file" aria-hidden="true">↗</span>
+            <span className="open-file" aria-hidden="true">
+              <span className="pass-barcode" />↗
+            </span>
           </Link>
         ))}
       </DirectoryList>
