@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { flushSync } from "react-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -18,6 +19,7 @@ function SectionLinks({ active, close }: { active: string; close?: () => void })
           <li key={id}><a href={`#${id}`} aria-current={id === active ? "location" : undefined}
             onClick={close}>{label}</a></li>
         ))}
+        <li><Link href="/projects" onClick={close}>Project Files ↗</Link></li>
       </ul>
     </nav>
   );

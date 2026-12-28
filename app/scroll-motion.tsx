@@ -12,13 +12,17 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export function ScrollMotion() {
   const pathname = usePathname();
-  const returning = useRef<{ path: string; top: number; href: string } | null>(null);
+  const returning = useRef<{ path: string; top: number; href: string; occurrence: number; menu: boolean } | null>(null);
   useEffect(() => {
     function remember(event: MouseEvent) {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("a");
       if (!link || !link.pathname.startsWith("/projects") || link.origin !== location.origin) return;
-      const projectReturn = { path: location.pathname, top: scrollY, href: link.href, originTime: performance.timeOrigin };
+      const projectReturn = {
+        path: location.pathname, top: scrollY, href: link.href, originTime: performance.timeOrigin,
+        occurrence: Array.from(document.links).filter(item => item.href === link.href).indexOf(link),
+        menu: !!link.closest("#mobile-menu"),
+      };
       history.replaceState({ ...history.state, projectReturn }, "");
     }
     function restore(event: PopStateEvent) {
@@ -38,7 +42,10 @@ export function ScrollMotion() {
     // Wait for Next's focus handling and the gallery's pin spacers.
     const frame = requestAnimationFrame(() => {
       returning.current = null;
-      const link = Array.from(document.links).find(item => item.href === saved.href);
+      const matches = Array.from(document.links).filter(item => item.href === saved.href);
+      const link = saved.menu
+        ? document.querySelector<HTMLButtonElement>('[aria-controls="mobile-menu"]')
+        : matches[saved.occurrence] ?? matches[0];
       link?.focus({ preventScroll: true });
       window.scrollTo({ top: saved.top, behavior: "instant" });
       ScrollTrigger.update();

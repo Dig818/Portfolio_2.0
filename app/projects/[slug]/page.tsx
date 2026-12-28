@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "../data";
+import { Cover, FileHeader } from "../artwork";
 import "../projects.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -27,6 +28,7 @@ async function getProject({ params }: Props) {
   const index = projects.findIndex(project => project.slug === slug);
   if (index < 0) notFound();
   return {
+    index,
     project: projects[index],
     next: projects[(index + 1) % projects.length],
     details: placeholderDetails,
@@ -40,20 +42,19 @@ export async function generateMetadata(props: Props) {
 }
 
 export default async function CaseStudy(props: Props) {
-  const { project, next, details, sections } = await getProject(props);
+  const { project, index, next, details, sections } = await getProject(props);
   return (
     <main className="files study">
-      <header>
-        <span className="case-mark">DK</span>
-        <Link className="file-action" href="/projects">← Project Files</Link>
-      </header>
+      <FileHeader index={index} />
       <article>
-        <div className="case-intro">
-          <p className="case-label">[Discipline]   /   [Year]</p>
-          <h1>{project.title}</h1>
-          <p>[What did you build, who was it for, and what changed for them?]</p>
+        <div className="case-lead">
+          <div className="case-intro">
+            <p className="case-label">[Discipline]   /   [Year]</p>
+            <h1>{project.title}</h1>
+            <p>[What did you build, who was it for, and what changed for them?]</p>
+          </div>
+          <Cover project={project} index={index} />
         </div>
-        <div className="case-media cover">Cover image</div>
         <dl>
           {details.map(([name, value]) => (
             <div key={name}><dt className="case-label">{name}</dt><dd>{value}</dd></div>
@@ -63,7 +64,7 @@ export default async function CaseStudy(props: Props) {
           <section key={section.title}>
             <div className="case-copy"><h2>{section.title}</h2><p>{section.text}</p></div>
             {section.palette && <ul className="case-palette">
-              {section.palette.map(color => <li key={color}><span style={{ backgroundColor: color }} />[HEX]</li>)}
+              {section.palette.map(color => <li key={color}><span style={{ backgroundColor: color }} />{color.toUpperCase()}</li>)}
             </ul>}
             {section.media && <div className="case-images">
               {section.media.map(item => (
@@ -77,7 +78,7 @@ export default async function CaseStudy(props: Props) {
         ))}
         <nav aria-label="Project navigation">
           <Link className="file-action" href="/projects">All project files</Link>
-          <Link className="file-action" href={`/projects/${next.slug}`}>Next project →</Link>
+          <Link className="file-action" href={`/projects/${next.slug}`}><small>Next project</small>{next.title} →</Link>
         </nav>
       </article>
     </main>
