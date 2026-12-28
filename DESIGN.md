@@ -250,6 +250,8 @@ Monochrome uses obsidian #121211, warm chalk #f1efe9 and 14% chalk rules. Keep #
 Both radio groups use the existing changeTheme setter inside a root View Transition. The circle starts at the pointer or keyboard option center. Resize or a new selection skips the active animation. Reduced motion and unsupported browsers switch immediately. The portfolio-theme cookie remains the server-rendered theme source.
 
 ### Hero preloader
+Keep the contours fully hidden through the glyph roll. Then expand the original centered window (24% wide, 16% tall) to the viewport over 680ms before the words settle.
+
 Reuse the existing Anton heading and contour canvas. GSAP SplitText rolls matching glyph faces, then the canvas opens from the center and the measured words settle into their original two lines. Refresh restarts at the hero and clears any section hash. Direct links and restored history visits retain their destination. Supporting elements slide in with a 55ms stagger. Reduced motion skips the sequence. A resize ends the sequence and releases the input lock.
 
 ### Refresh stability
