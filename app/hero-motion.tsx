@@ -61,7 +61,7 @@ function contours(ctx: CanvasRenderingContext2D, width: number, height: number, 
 }
 
 const intro = {
-  turn: .56, stagger: .042, expand: .68, settle: .65, breakLead: .2,
+  turn: .56, stagger: .042, expand: .56, settle: .65, breakLead: .2,
   slide: .62, slideStagger: .055, slideEase: "power3.out",
   turnEase: "sine.inOut", expandEase: "power2.inOut", settleEase: "power2.inOut",
 };
@@ -181,11 +181,8 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
     gsap.set(faces, { z: -depth, rotationX: 0 });
     animation = gsap.timeline({ paused: true, onComplete: settle })
       .to(faces, { rotationX: 90, duration: intro.turn, stagger: intro.stagger, ease: intro.turnEase })
-      // Defer the original rectangular opening until the last glyph finishes.
-      .fromTo(terrain, { clipPath: "inset(42% 38%)" }, {
-        clipPath: "inset(0% 0%)", duration: intro.expand, ease: intro.expandEase,
-        immediateRender: false,
-      });
+      .fromTo(terrain, { clipPath: "inset(42% 38%)" },
+        { clipPath: "inset(0% 0%)", duration: intro.expand, ease: intro.expandEase });
     // Hydration and the first contour paint can occupy several hundred ms.
     // Warm up behind the cover, then start on a fresh tick, even on slow devices.
     let last = performance.now();
