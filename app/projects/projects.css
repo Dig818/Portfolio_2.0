@@ -10,37 +10,62 @@
   font: 400 var(--display-size)/1.05 var(--font-display);
   text-transform: uppercase;
 }
-.file-header, .file-step, .related-heading {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
+.related-heading { align-items: center; gap: 1rem; }
 .file-header {
-  min-height: 82px;
+  padding-top: max(clamp(16px, 3vh, 32px), env(safe-area-inset-top));
+  font-size: .9375rem;
+}
+.study .file-header {
   position: sticky;
   top: 0;
   z-index: 5;
-  border-bottom: var(--rule);
   background: var(--palette-surface);
+  box-shadow: 0 12px var(--palette-surface);
 }
-.file-header .monogram::before { width: 32px; translate: none; }
+.file-ticket {
+  --stub: 54px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: fit-content;
+  color: var(--palette-surface);
+}
+/* Cut only the ticket stock so keyboard outlines stay intact. */
+.file-ticket::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 6px;
+  background: var(--palette-ink);
+  mask: radial-gradient(circle at var(--stub) 0, transparent 4px, black 4.75px) top / 100% 51% no-repeat,
+        radial-gradient(circle at var(--stub) 100%, transparent 4px, black 4.75px) bottom / 100% 51% no-repeat;
+}
+.file-ticket::after {
+  content: "";
+  position: absolute;
+  inset: 7px auto 7px var(--stub);
+  border-left: 1px dashed currentColor;
+  opacity: .55;
+  pointer-events: none;
+}
+.file-header .monogram {
+  width: var(--stub);
+  justify-content: center;
+  color: inherit;
+}
+.file-header .monogram::before { width: 26px; translate: none; }
 .file-header a, .study nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   font-weight: 550;
 }
-.file-header a:hover, .study nav a:hover { color: var(--palette-accent); }
-.directory .file-return, .file-step { margin-left: auto; }
-.file-step { gap: .5rem; font: 14px var(--font-mono); }
-.file-step a {
-  justify-content: center;
-  width: 44px;
-  border-radius: 50%;
-  border: var(--rule);
-  font: 22px var(--font-sans);
-}
-.file-step a:hover { border-color: currentColor; }
+.file-header a { position: relative; min-height: 46px; border-radius: 6px; }
+.file-return { gap: 1rem; padding-right: 1.125rem; }
+.study .file-return { padding-left: 1rem; gap: .625rem; }
+.file-return:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
+.study nav a:hover { color: var(--palette-accent); }
 .directory h1 {
   --display-size: clamp(4rem, 9vw, 9rem);
   margin: clamp(36px, 6vh, 72px) 0;
@@ -146,17 +171,14 @@
 .study nav { display: grid; }
 .related-heading, .related-files a > span { display: flex; justify-content: space-between; }
 .related-files { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(14px, 3vw, 44px); }
-.related-files a { flex-direction: column; gap: 14px; scroll-margin-top: 90px; }
+.study nav a { scroll-margin-top: 100px; }
+.related-files a { flex-direction: column; gap: 14px; }
 .related-files a > * { width: 100%; }
 .related-files a > span { font-size: clamp(16px, 2.2vw, 36px); letter-spacing: -.035em; }
 .related-files a:is(:hover,:focus-visible) .file-cover { outline: 2px solid var(--palette-accent); outline-offset: 4px; }
 @media (max-width: 760px) {
   .files { width: calc(100% - 40px); }
-  .file-header { min-height: 70px; gap: 8px; font-size: 14px; }
-  .file-header .monogram::before { width: 28px; }
-  .file-step { font-size: 12px; gap: 4px; }
-  .file-step a { border: 0; }
-  .directory h1 { --display-size: min(13.3vw, 80px); margin: 48px 0 28px; }
+  .directory h1 { --display-size: min(13.3vw, 80px); margin: 36px 0 28px; }
   .directory ul { padding-left: 0; }
   .directory-row { grid-template-columns: 28% 1fr auto; gap: 14px; padding-block: 24px; }
   .directory-row h2 { font-size: clamp(20px, 5.7vw, 30px); }
@@ -180,9 +202,12 @@
 }
 @media (max-width: 355px) {
   .related-files { grid-template-columns: 1fr; gap: 28px; }
-  .file-step span { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .file-header .monogram::before, .file-return svg { transition: transform 200ms ease-out; }
+  .file-header a:is(:hover,:focus-visible) .monogram::before,
+  .file-header a.monogram:is(:hover,:focus-visible)::before { transform: rotate(-7deg); }
+  .file-return:is(:hover,:focus-visible) svg { transform: rotate(90deg); }
   .files { animation: files-enter 180ms ease-out; }
   .directory .file-cover { transition: opacity 220ms ease, transform 300ms cubic-bezier(.16,1,.3,1); }
   .open-file { transition: transform 160ms ease-out; }

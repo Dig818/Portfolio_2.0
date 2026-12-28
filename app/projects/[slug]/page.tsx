@@ -44,7 +44,7 @@ export default async function CaseStudy(props: Props) {
   const { project, index, details, sections } = await getProject(props);
   return (
     <main className="files study">
-      <FileHeader index={index} />
+      <FileHeader study />
       <article>
         <div className="case-lead">
           <div className="case-intro">

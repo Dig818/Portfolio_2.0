@@ -1,27 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
-import { projects, type Project } from "./data";
+import type { Project } from "./data";
 
 export function fileNumber(index: number) {
   return String(index + 1).padStart(2, "0");
 }
 
-export function FileHeader({ index }: { index?: number }) {
-  const count = projects.length;
+export function FileHeader({ study = false }: { study?: boolean }) {
   return (
     <header className="file-header">
-      <Link href="/" className="monogram" aria-label="DK home" />
-      {index === undefined ? (
-        <Link href="/" className="file-return">← Home</Link>
+      {study ? (
+        <div className="file-ticket">
+          <Link href="/" className="monogram" aria-label="DK home" />
+          <Link href="/projects" className="file-return">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+              <path d="M0 0h6v6H0zM8 0h6v6H8zM0 8h6v6H0zM8 8h6v6H8z" />
+            </svg>
+            Project Files
+          </Link>
+        </div>
       ) : (
-        <>
-          <Link href="/projects" className="file-return">← Project Files</Link>
-          <div className="file-step">
-            <Link href={`/projects/${projects[(index + count - 1) % count].slug}`} aria-label="Previous project">←</Link>
-            <span>{fileNumber(index)} / {fileNumber(count - 1)}</span>
-            <Link href={`/projects/${projects[(index + 1) % count].slug}`} aria-label="Next project">→</Link>
-          </div>
-        </>
+        <Link href="/" className="file-ticket file-return">
+          <span className="monogram" aria-hidden="true" />
+          Home
+        </Link>
       )}
     </header>
   );
