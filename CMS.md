@@ -2,7 +2,7 @@
 
 ## Stage 6.1 — Approved scope
 
-One owner manages the public portfolio without a redeploy. This is the implementation brief for Stage 6. It supersedes the broader Stage 3 prototypes. The public pages still use local content. No admin routes, authentication, database or uploads are implemented at this checkpoint.
+One owner manages the public portfolio without a redeploy. This is the implementation brief for Stage 6. It supersedes the broader Stage 3 prototypes. The public pages still use local content. Stages 6.2–6.3 introduce owner authentication only. Dashboard modules, content tables and uploads are pending.
 
 ## Six navigation items
 
@@ -67,7 +67,16 @@ Enforce database Row Level Security and storage policies independently. Keep pri
 - Omit Featured Project, Journey, Appearance, animation controls, homepage section reordering, multiple roles and the 22-type block picker. Keep five visitor themes and motion behavior in code.
 - Defer analytics, Buy Me Momo, contact forms and a message inbox. Revisit storage, moderation and spam protection only if a form is approved.
 
-Follow [the Stage 6 checkpoints](CODEX-PROMPTS.md#6-connect-the-owner-dashboard) one at a time. Stage 6.2 is the next checkpoint.
+## Stages 6.2–6.3 — Owner sign-in
+
+1. Use a development Supabase project with email/password enabled, public registration and anonymous access off. Provision one confirmed owner privately. Enable TOTP enrollment and verification in Authentication. Keep Supabase rate limits enabled.
+2. Fill in the three names in [.env.example](.env.example) in a private `.env.local`. Use the project URL, publishable key and the owner's Auth user UUID. Never expose `ADMIN_USER_ID` to the client or supply a service key. Restart Next.js after changes.
+3. Under Authentication → Emails → Reset Password, include the code in the body, for example `<p>Your portfolio recovery code is {{ .Token }}</p>`. Replace the default link. The recovery flow takes the email and numeric code at `/admin/login` and requires authenticator verification before a password change. Verify delivery to the owner address and configure custom SMTP before release.
+4. Run `npm run dev` and visit `http://localhost:3000/admin`. Sign in and pair an authenticator using the QR or private setup key. Keep a secure backup. Never send the QR, setup key, password or codes in chat. Test sign-out, re-entry, a rejected code and recovery with the actual owner. Confirm the signed-in checkpoint before starting 6.4.
+
+The proxy refreshes HTTP-only cookies and screens admin routes. Call `requireOwner()` inside each protected page and data read and `requireOwner(true)` inside each privileged server action. Keep verification independent of the UI. The local retry limiter is process-wide (eight sign-in or code attempts per group and three recovery requests per minute). It resets on restart. Before scaling, use shared abuse controls and test real session expiry and revocation. Add and verify RLS and storage policies with the first content tables and buckets.
+
+Follow [the Stage 6 checkpoints](CODEX-PROMPTS.md#6-connect-the-owner-dashboard) one at a time.
 
 ## Stage 3 Figma archive
 

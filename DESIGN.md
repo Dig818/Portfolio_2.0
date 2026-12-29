@@ -295,3 +295,6 @@ Returning Home from projects fades in the hero at the top. Reserve the preloader
 
 ### Stage 6.1 — Approved CMS scope
 The owner approved Dashboard, Profile, Homepage, Project Files, Credentials and Settings. Use [CMS.md](CMS.md) for the six block types, inline media, publishing rules and access checks. The Stage 3 Figma walkthroughs remain visual references. This checkpoint changed documentation only. Begin owner access work separately in Stage 6.2.
+
+### Stages 6.2–6.3 — Owner access
+Use the DK mark, existing theme, ticket perforation and barcode for the responsive sign-in, authenticator and recovery screens. Keep the public navigation unchanged. The verified owner reaches a minimal sign-out screen until Stage 6.4. See [CMS.md](CMS.md) for setup and live checks.

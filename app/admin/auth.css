@@ -1,0 +1,16 @@
+.owner { min-height: 100svh; padding: clamp(20px, 5vw, 80px); color: var(--palette-ink); }
+.owner-panel { width: min(100%, 420px); margin: 7svh auto; }
+.owner-stub { display: flex; align-items: center; justify-content: space-between; font: 500 14px var(--font-mono); text-transform: uppercase; border-bottom: 1px dashed var(--palette-control-border); padding-bottom: 16px; }
+.owner-stub .pass-barcode { width: 90px; height: 23px; color: var(--palette-accent); }
+.owner h1 { font: 400 clamp(42px, 11vw, 76px)/1.08 var(--font-display); text-transform: uppercase; margin: 26px 0; }
+.owner form, .owner label { display: grid; gap: 18px; }
+.owner label { gap: 7px; font-weight: 500; }
+.owner input, .owner button { padding: 13px 16px; border-radius: 6px; min-width: 0; width: 100%; font-size: 16px; }
+.owner input { border: 1px solid var(--palette-control-border); }
+.owner button { background: var(--palette-accent); color: var(--palette-on-accent); font-weight: 600; cursor: pointer; }
+.owner button:disabled { cursor: wait; opacity: .75; }
+.owner .owner-link, .owner summary { display: inline-flex; align-items: center; width: fit-content; min-height: 44px; background: none; color: inherit; padding: 0; margin-top: 10px; text-decoration: underline; cursor: pointer; }
+.owner p, .owner details { margin: 16px 0; color: var(--palette-muted); }
+.owner [role="alert"] { border-left: 3px solid var(--palette-accent); padding-left: 12px; margin: 0; }
+.owner img { padding: 8px; background: white; }
+.owner code { display: block; overflow-wrap: anywhere; }
