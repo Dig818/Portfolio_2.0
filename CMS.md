@@ -76,6 +76,14 @@ Enforce database Row Level Security and storage policies independently. Keep pri
 
 The proxy refreshes HTTP-only cookies and screens admin routes. Call `requireOwner()` inside each protected page and data read and `requireOwner(true)` inside each privileged server action. Keep verification independent of the UI. The local retry limiter is process-wide (eight sign-in or code attempts per group and three recovery requests per minute). It resets on restart. Before scaling, use shared abuse controls and test real session expiry and revocation. Add and verify RLS and storage policies with the first content tables and buckets.
 
+### Recovery email delivery
+
+Supabase Auth sends recovery codes. The authenticator app generates sign-in codes locally. Editing the Reset Password template controls the message body. Configure [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) for a branded sender and delivery outside the Supabase team. A portfolio Auth user is not automatically an organization member.
+
+1. Verify a sending domain with your email provider. For [Resend](https://resend.com/docs/send-with-supabase-smtp), add its DNS records, wait for verification and create a sending-only key restricted to that domain.
+2. In Supabase Authentication → Emails → SMTP Settings, enable custom SMTP. Enter a sender on that domain and a display name. For Resend use `smtp.resend.com`, port `465`, username `resend` and the key as the SMTP password. Store the credential only in Supabase, outside the app and repository.
+3. Save and request one code from Forgot password with the owner email. The generic Check email screen does not confirm delivery. Check Supabase Auth logs, provider delivery events and the inbox. Verify that the received code proceeds to authenticator verification. Complete a controlled reset and test signing back in before marking recovery verified.
+
 Follow [the Stage 6 checkpoints](CODEX-PROMPTS.md#6-connect-the-owner-dashboard) one at a time.
 
 ## Stage 3 Figma archive
