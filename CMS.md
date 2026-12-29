@@ -2,13 +2,34 @@
 
 ## Stage 6.1 — Approved scope
 
-One owner manages the public portfolio without a redeploy. This is the implementation brief for Stage 6. It supersedes the broader Stage 3 prototypes. The public pages still use local content. Stages 6.2–6.3 added owner authentication. Stage 6.4 adds a read-only dashboard. Editors, content tables and uploads are pending.
+One owner manages the public portfolio without a redeploy. This is the implementation brief for Stage 6. It supersedes the broader Stage 3 prototypes. Stages 6.2–6.3 added owner authentication. Stage 6.4 added the dashboard. Stage 6.5 connects projects to Supabase. Profile, Homepage, Credentials and Settings still show read-only values.
 
 ## Stage 6.4 — Dashboard and navigation
 
 After two-factor verification, open `/admin` for Dashboard. The other five destinations are `/admin/profile`, `/admin/homepage`, `/admin/project-files`, `/admin/credentials` and `/admin/settings`. Each page checks owner access on the server. On phones, use Open menu, then choose a destination or sign out. Escape closes the menu.
 
-Read public details from `app/content.ts` and placeholder projects from `app/projects/data.ts`. View live site and case-study links open public routes in a new tab. A dash means the count is unavailable. In Stage 6.5 replace the placeholder count with published and draft counts from authorized records, show zero for a confirmed empty result and add create and resume actions when their editors exist.
+Read the public identity from `app/content.ts`. View live site opens the public site in a new tab. A dash means a count is unavailable. A published project with unpublished changes counts in both totals.
+
+## Stage 6.5 — Project Files
+
+### One-time development setup
+1. In the Supabase project matching `NEXT_PUBLIC_SUPABASE_URL`, open SQL Editor and run [the migration](supabase/migrations/202612290001_project_files.sql) once. It creates the project table, a private owner mapping, the private project-files bucket and access policies. No content is seeded. Use a separate reviewed rollout for production.
+2. In a new query, replace the placeholder below with the existing owner's UUID from `ADMIN_USER_ID` in `.env.local`. Keep the completed query out of Git. Only one owner can be registered.
+
+```sql
+insert into portfolio_private.owner (user_id)
+values ('REPLACE_WITH_OWNER_UUID'::uuid);
+```
+
+3. Sign in with the same owner and complete two-factor authentication. Visit `/admin/project-files`. A new installation shows an empty list. If storage is unavailable, check the migration and UUID. Do not add a service key to the app.
+4. Save a draft with a title and slug. Preview it at desktop and phone widths. Confirm signed-out visitors cannot open the preview or fetch its media. Publish only approved content. Verify a follow-up draft does not change the public page. On a test project, unpublish, verify the public URL and unshared media disappear, then delete.
+
+### Behavior and limits
+- The private row holds the latest draft and a separate live snapshot. Array order sets block positions. A version check rejects stale edits. Hidden blocks are removed before publication. Saving a private change never changes the live slug. Moving a project changes public order immediately.
+- The dashboard links to the latest unfinished draft. The first three published projects supply Selected Work. With no publications, navigation skips Work, the hero links to Craft and direct unknown project URLs return 404.
+- Upload JPEG, PNG or WebP images and H.264 MP4 files up to 8 MiB each. Images become WebP up to 2400 px. Use English WebVTT captions up to 256,000 bytes. The editor supports up to 80 blocks, 24 items per collection and 60 distinct files per project. Check hosting request limits before deployment.
+- Storage uses unique, immutable filenames. Removing a block or deleting a project revokes public access to media without another live reference. Files remain private in storage. Before any manual cleanup, check both draft and live references, including shared files. No automatic purge runs.
+- Run `npm run test:projects` for document validation and isolated PostgreSQL tests. The tests stub Supabase identities and storage tables. They do not replace testing with the hosted account, real media and a signed-out browser.
 
 ## Six navigation items
 
@@ -27,7 +48,7 @@ Sign-in, recovery, previews and editors sit outside the primary menu. Show avail
 
 - Use a stable project ID and a unique slug for `/projects/[slug]`. Reordering changes the displayed number without changing the link. Keep title, teaser, optional short teaser, discipline, year, summary, cover, alt text, role, timeline, team and tools in project details.
 - Use the first three published projects in display order for Selected Work. List all published projects at `/projects`. More Work uses the same order and excludes the current project. Never fill empty slots with drafts. Hide empty lists and their entry points.
-- Render the existing numbered ticket if a published project lacks a cover. The local fixtures in `app/projects/data.ts` and `app/projects/[slug]/page.tsx` are examples only. Never publish placeholder copy or invented results.
+- Render the existing numbered ticket if a published project lacks a cover. Never publish placeholder copy or invented results.
 - Keep the current five narrative headings as a suggested starting structure. The owner can combine the six block types below in any order. Each block has a stable ID, project revision, type, position, visibility and typed content. Allow add, edit, hide, reorder and remove.
 
 | Block | Editable content |

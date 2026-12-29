@@ -84,7 +84,8 @@ main section[id], #contact { scroll-margin-top: 5rem; }
   .nav-pill .section-links {
     display: grid;
     position: relative;
-    grid-template-columns: repeat(3, 5.75rem);
+    grid-auto-flow: column;
+    grid-auto-columns: 5.75rem;
     font-weight: 550;
     font-size: .9375rem;
   }
@@ -404,3 +405,6 @@ body { isolation: isolate; color: var(--palette-muted); }
   background: currentColor;
   transform: scaleX(var(--stem-width, 0)) scaleY(clamp(1, calc(var(--stem-width, 0) * .3), 4));
 }
+.reel .file-card:only-child { width: min(100%, 62rem); margin-inline: auto; }
+.file-caption > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.file-caption > span:last-child { flex-shrink: 0; }

@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { disciplines, profile, statement } from "./content";
 import { TransitionStage, useSectionTransition } from "./section-transition";
+import type { Project } from "./projects/data";
 import { Work, animateWork } from "./work";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -73,7 +74,7 @@ function Contact() {
   </section>;
 }
 
-export function Portfolio({ children }: { children: ReactNode }) {
+export function Portfolio({ children, projects }: { children: ReactNode; projects: Project[] }) {
   const root = useRef<HTMLDivElement>(null);
   // Register the upstream pin before measuring Work and Craft.
   useSectionTransition({from: ".statement h2", to: "#work", variant: "T4"});
@@ -111,7 +112,7 @@ export function Portfolio({ children }: { children: ReactNode }) {
         </h2>
       </div>
     </section>
-    <Work />
+    {projects.length > 0 && <Work projects={projects} />}
     <section id="craft" tabIndex={-1} className="chapter">
       <TransitionStage variant="T6" />
       <h2 tabIndex={-1} data-arrival="">Craft & Stack</h2>

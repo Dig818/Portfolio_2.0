@@ -186,10 +186,25 @@ export function useSectionTransition({from, to, variant, direction = 1, reduced 
     }, ctx => {
       const { enabled, reduce, opaque } = ctx.conditions!;
       if (!enabled && !reduce && !reduced) return;
-      const section = document.querySelector<HTMLElement>(to)!;
+      const section = document.querySelector<HTMLElement>(to);
+      const outgoing = document.querySelector<HTMLElement>(from);
+      if (!outgoing) return;
+      if (!section) {
+        // With no published work, keep the reading animation and omit the zoom into paper.
+        if (variant === "T4" && !reduce && !reduced) {
+          const letters = outgoing.querySelectorAll("span");
+          const { reveal, feather } = m.zoom;
+          const step = reveal / (letters.length - 1 + feather);
+          gsap.fromTo(letters, {opacity:.15}, {
+            opacity:1, stagger:step, duration:feather * step, ease:"sine.inOut",
+            scrollTrigger:{trigger:outgoing.parentElement, start:"top top", pin:true,
+              refreshPriority:2, end:()=>"+=" + innerHeight * reveal, scrub:m.scrub},
+          });
+        }
+        return;
+      }
       const stage = section.querySelector<HTMLElement>(".transition-stage")!;
       const field = stage.querySelector<HTMLElement>(".scene-field")!;
-      const outgoing = document.querySelector<HTMLElement>(from)!;
       const incoming = section.querySelector<HTMLElement>("[data-arrival]")!;
       const heading = section.querySelector<HTMLElement>("h2")!;
       if (reduce || reduced) {

@@ -25,7 +25,8 @@ export async function proxy(request: NextRequest) {
   response.headers.set("Cache-Control", "private, no-store, max-age=0");
   response.headers.set("X-Robots-Tag", "noindex, nofollow");
   response.headers.set("Referrer-Policy", "no-referrer");
-  response.headers.set("X-Frame-Options", "DENY");
+  const preview = /^\/admin\/project-files\/[a-f0-9-]+\/preview$/.test(request.nextUrl.pathname);
+  response.headers.set("X-Frame-Options", preview ? "SAMEORIGIN" : "DENY");
   return response;
 }
 

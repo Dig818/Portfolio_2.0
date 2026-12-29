@@ -1,0 +1,71 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { PGlite } from "@electric-sql/pglite";
+
+test("project publishing, ordering and storage policies on PostgreSQL", async t => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  const owner = "01234567-89ab-4cde-8123-456789abcdef";
+  const other = "11111111-1111-4111-8111-111111111111";
+  // Stub only Supabase's managed schemas and request claims. Use the actual application SQL.
+  await db.exec(`
+    create role anon; create role authenticated;
+    create schema auth; create schema storage;
+    create table auth.users(id uuid primary key);
+    create table auth.mfa_factors(user_id uuid,status text);
+    create function auth.uid() returns uuid language sql as $$select current_setting('test.uid')::uuid$$;
+    create function auth.jwt() returns jsonb language sql as $$select jsonb_build_object('aal',current_setting('test.aal'))$$;
+    create table storage.buckets(id text,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
+    create table storage.objects(name text,bucket_id text);
+    alter table storage.objects enable row level security;
+    grant usage on schema storage to anon, authenticated;
+    grant all on storage.objects to anon, authenticated;
+    insert into auth.users values ('${owner}');
+    insert into auth.mfa_factors values ('${owner}','verified'), ('${other}','verified');
+  `);
+  await db.exec(await readFile(new URL("../supabase/migrations/202612290001_project_files.sql",import.meta.url),"utf8"));
+  await db.exec(`insert into portfolio_private.owner(user_id) values ('${owner}')`);
+  const as = (id,level="aal2") => db.exec(`reset role;set test.uid='${id}';set test.aal='${level}';set role authenticated`);
+  const anon = () => db.exec("reset role; set role anon");
+  const live = async () => (await db.query("select public.published_projects() as doc")).rows.map(r=>r.doc);
+  const rows = async () => (await db.query("select * from project_files order by position")).rows;
+  const media = async () => (await db.query("select name from storage.objects")).rows.map(r=>r.name);
+  await as(owner);
+  await db.exec(`insert into project_files(draft) values ('{"slug":"one","secret":"draft"}'),('{"slug":"two"}');
+    insert into storage.objects values ('approved','project-files'),('private','project-files')`);
+  const [one,two] = await rows();
+  await assert.rejects(db.exec(`insert into project_files(draft) values ('{"slug":"one"}')`),/unique/i);
+  await anon();
+  await assert.rejects(rows());
+  assert.deepEqual(await live(),[]);
+  assert.deepEqual(await media(),[]);
+  for(const [id,level] of [[owner,"aal1"],[other,"aal2"]]) {
+    await as(id,level);
+    assert.deepEqual(await rows(),[]);
+    assert.deepEqual(await media(),[]);
+    await assert.rejects(db.exec(`select move_project('${one.id}',1)`));
+    await assert.rejects(db.exec("insert into storage.objects values ('x','project-files')"));
+    await assert.rejects(db.exec("insert into project_files(draft) values ('{}')"));
+  }
+  await as(owner);
+  await db.exec(`update project_files set live=jsonb_build_object('slug',draft->>'slug','assets','["approved"]'::jsonb);
+    update project_files set draft='{"slug":"new","secret":"changed"}',version=2 where id='${one.id}';
+    select move_project('${two.id}',-1);`);
+  const stale = await db.query("update project_files set live=null where id=$1 and version=1 returning id",[one.id]);
+  assert.equal(stale.rows.length,0);
+  await anon();
+  assert.deepEqual(await live(),[{slug:"two",assets:["approved"]},{slug:"one",assets:["approved"]}]);
+  assert.deepEqual(await media(),["approved"]);
+  await as(owner);
+  await db.exec(`update project_files set live=null where id='${one.id}'`);
+  await anon();
+  assert.deepEqual(await media(),["approved"]);
+  assert.equal((await live()).length,1);
+  await as(owner);
+  await db.exec(`delete from project_files where id='${two.id}'`);
+  assert.equal((await rows()).length,1);
+  await anon();
+  assert.deepEqual(await live(),[]);
+  assert.deepEqual(await media(),[]);
+});

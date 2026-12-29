@@ -2,7 +2,7 @@ import Link from "next/link";
 import { TransitionStage } from "./section-transition";
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { projects, type Project } from "./projects/data";
+import type { Project } from "./projects/data";
 import gsap from "gsap";
 
 const work = {
@@ -80,8 +80,10 @@ function makeBend(card: HTMLElement) {
 
 // Called in Portfolio's useGSAP media context, after the manifesto pin.
 export function animateWork(root: HTMLElement) {
-  const stage = root.querySelector<HTMLElement>(".gallery")!;
+  const stage = root.querySelector<HTMLElement>(".gallery");
+  if (!stage) return;
   const cards = Array.from(stage.querySelectorAll<HTMLAnchorElement>(".file-card"));
+  if (cards.length < 2) return;
   const reel = stage.querySelector<HTMLElement>(".reel")!;
   reel.dataset.pinned = "true";
 
@@ -150,7 +152,7 @@ export function animateWork(root: HTMLElement) {
 
 function Artwork({ project, index }: { project: Project; index: number }) {
   if (project.image) {
-    return <Image fill src={project.image} alt={project.alt ?? project.title} sizes="(max-width: 760px) 81vw, 49vw" />;
+    return <Image unoptimized fill src={project.image} alt={project.alt ?? project.title} sizes="(max-width: 760px) 81vw, 49vw" />;
   }
   return <span className="proof" aria-hidden="true">
     <span className="file-id"><span /> Production file</span>
@@ -174,7 +176,7 @@ function ProjectFile({ project, index }: { project: Project; index: number }) {
   );
 }
 
-export function Work() {
+export function Work({ projects }: { projects: Project[] }) {
   return <section id="work" tabIndex={-1} aria-labelledby="work-heading">
     <div className="gallery chapter" style={layout}>
       <div className="work-sheet">

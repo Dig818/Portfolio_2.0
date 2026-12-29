@@ -19,7 +19,7 @@ function Menu({ current, close }: { current: Area; close?: () => void }) {
         <div key={group}>
           <p>{group}</p>
           {items.map(label => (
-            <Link key={label} href={label === "Dashboard" ? "/admin" : "/admin/" + label.toLowerCase().replace(" ", "-")}
+            <Link key={label} href={label === "Dashboard" ? "/admin" : "/admin/" + label.toLowerCase().replace(" ", "-")} prefetch={false}
               aria-current={current === label ? "page" : undefined} onClick={close}>
               {label}
             </Link>

@@ -32,7 +32,7 @@ export function FileHeader({ study = false }: { study?: boolean }) {
 // Each placeholder uses the same ticket stock, with a different line drawing.
 export function Cover({ project, index }: { project: Project; index: number }) {
   if (project.image) {
-    return <div className="file-cover"><Image fill src={project.image} alt={project.alt ?? ""}
+    return <div className="file-cover"><Image unoptimized fill src={project.image} alt={project.alt ?? ""}
       sizes="(max-width: 760px) 100vw, 50vw" /></div>;
   }
   return (

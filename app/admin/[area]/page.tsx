@@ -1,7 +1,6 @@
-import { projects } from "../../projects/data";
 import { notFound } from "next/navigation";
 import { requireOwner } from "../owner";
-import { FileList, Workspace } from "../workspace";
+import { Workspace } from "../workspace";
 import { disciplines, labels, passContent, profile, role, siteMetadata, statement } from "../../content";
 
 function Details({ entries }: { entries: [string, string][] }) {
@@ -31,14 +30,6 @@ export default async function Section({ params }: Props) {
           ["Pass tools", passContent.tools.join(", ")], ["Technology strip", labels.join(", ")],
           ["Manifesto", statement], ...disciplines.map(([name, description]): [string, string] => [name, description]),
         ]} />
-      </Workspace>;
-    case "project-files":
-      return <Workspace current="Project Files" description="Open a placeholder to review its public case study."
-        action={projects.length > 0 && <a className="desk-link" href="/projects" target="_blank" rel="noopener noreferrer">
-          View directory <span aria-hidden="true">↗</span><span className="sr-only"> in new tab</span>
-        </a>}>
-        <div className="desk-panel"><h2>Directory</h2><FileList /></div>
-        <div className="desk-panel"><h2>Drafts</h2><p>Drafts and publishing are not connected yet.</p></div>
       </Workspace>;
     case "credentials":
       return <Workspace current="Credentials" description="Education and certificates · Read only">
