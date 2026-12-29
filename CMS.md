@@ -78,6 +78,8 @@ The proxy refreshes HTTP-only cookies and screens admin routes. Call `requireOwn
 
 ### Recovery email delivery
 
+The development project's Reset Password subject is **Your DK Portfolio password reset code**. Use [the Backstage HTML template](supabase/templates/recovery.html) as the entire source in Supabase. Dashboard templates are managed separately from Git. Keep the single `{{ .Token }}` in the body and out of the subject.
+
 Supabase Auth sends recovery codes. The authenticator app generates sign-in codes locally. Editing the Reset Password template controls the message body. Configure [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) for a branded sender and delivery outside the Supabase team. A portfolio Auth user is not automatically an organization member.
 
 1. Verify a sending domain with your email provider. For [Resend](https://resend.com/docs/send-with-supabase-smtp), add its DNS records, wait for verification and create a sending-only key restricted to that domain.
