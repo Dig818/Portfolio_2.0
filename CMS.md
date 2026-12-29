@@ -1,8 +1,81 @@
 # Portfolio CMS
 
+## Stage 6.1 — Approved scope
+
+One owner manages the public portfolio without a redeploy. This is the implementation brief for Stage 6. It supersedes the broader Stage 3 prototypes. The public pages still use local content. No admin routes, authentication, database or uploads are implemented at this checkpoint.
+
+## Six navigation items
+
+| Area | What the owner can do | Public effect |
+| --- | --- | --- |
+| Dashboard | See published project and draft counts, current availability and shortcuts to create a project, resume a draft or edit availability. | Read from existing records. No separate dashboard content. |
+| Profile | Update name, role, location, biography, portrait, availability, CV, public email and social links. | Reuse the same details in the hero, both pass faces, Behind the Screen and contact actions. Keep the public email separate from the sign-in identity. |
+| Homepage | Edit hero copy and calls to action, pass copy and selected tools, marquee items and their order, manifesto, Craft descriptions and tags, and contact copy. | Keep the five sections in their current order. Selected Work comes from Project Files. Reuse Profile values and the same list of tools across the strip and pass. |
+| Project Files | Create, edit, reorder, save, preview, publish, unpublish and delete projects. Edit case studies and upload media in context. | One published record supplies Selected Work, the directory, its detail page and More Work. |
+| Credentials | Manage education and certificates together. Order entries and edit qualifications, institutions, issuers, dates, approved documents and verification links. | Show published entries in the existing Education & certificates disclosure. Omit empty groups and hide an empty disclosure. |
+| Settings | Edit site title, description and social sharing image. Manage password and two-factor authentication. | Publish SEO changes separately from private account actions. |
+
+Sign-in, recovery, previews and editors sit outside the primary menu. Show availability on the dashboard and edit it in Profile. Keep email, copy email and LinkedIn as the contact options. Hide missing links and any CV download without an approved PDF.
+
+## Project Files and case studies
+
+- Use a stable project ID and a unique slug for `/projects/[slug]`. Reordering changes the displayed number without changing the link. Keep title, teaser, optional short teaser, discipline, year, summary, cover, alt text, role, timeline, team and tools in project details.
+- Use the first three published projects in display order for Selected Work. List all published projects at `/projects`. More Work uses the same order and excludes the current project. Never fill empty slots with drafts. Hide empty lists and their entry points.
+- Render the existing numbered ticket if a published project lacks a cover. The local fixtures in `app/projects/data.ts` and `app/projects/[slug]/page.tsx` are examples only. Never publish placeholder copy or invented results.
+- Keep the current five narrative headings as a suggested starting structure. The owner can combine the six block types below in any order. Each block has a stable ID, project revision, type, position, visibility and typed content. Allow add, edit, hide, reorder and remove.
+
+| Block | Editable content |
+| --- | --- |
+| Heading and text | Section title and body for the brief, research, decisions, implementation or outcome |
+| Single image | Image, alt text and optional caption |
+| Image gallery | Ordered images with individual alt text and captions |
+| Color palette | Ordered swatches with validated values and optional names |
+| Video | Approved video, accessible description and captions where needed |
+| External links | Labels and validated destinations for demos, source, design files or related work |
+
+## Editing and publishing
+
+1. Save changes to a private draft. Show unsaved, saving, saved and failed states. Keep input available on failure. Never replace the live revision on save.
+2. Preview the draft privately at desktop and phone widths using the public renderer. Omit hidden blocks, empty optional fields and unavailable assets.
+3. Confirm publication. Validate required content, unique slugs, dates, links, block types and media on the server. Publish each revision and its ordered children together. Refresh affected public routes after success without a Git push or deployment.
+4. Unpublish to remove a record from public pages, direct links and related lists. Confirm deletion separately. Check references before replacing or deleting files so published content and shared assets remain intact.
+
+## Admin implementation acceptance criteria
+
+- Label **View live site**, **Preview draft**, **Save draft** and **Publish** distinctly. The live site shows the published revision, draft preview stays private, saving preserves draft edits, and publishing updates the public revision.
+- Keep editor actions reachable on mobile. Provide keyboard-accessible **Move up** and **Move down** controls for case-study blocks, retain focus after moving a block, and announce its new position.
+- Give keyboard focus a visible ring and identify validation errors with explicit messages. Verify contrast and touch targets at actual screen sizes.
+- Use a desktop sidebar and a dismissible mobile drawer with the same six destinations. Keep touch targets at least 44 px and support keyboard operation, clear labels, save announcements and focus return after dialogs.
+- Use inline uploads with file type, content and size checks, image optimization and clear failure states. Keep the public routes free of admin editor dependencies. Reuse existing tokens, fonts and controls.
+
+## Owner access requirements for later stages
+
+Use Next.js App Router with Supabase Auth, PostgreSQL and Storage. Provision one owner privately. Disable public sign-up. Verify the authenticated owner by stable user ID on the server for every protected read, action, upload and preview. A valid session alone does not grant owner access.
+
+| Surface | Expected access |
+| --- | --- |
+| `/`, `/projects`, `/projects/[slug]` | Public. Return published content and approved media only. Unknown, draft-only and unpublished slugs return 404. |
+| `/admin/login` and required recovery endpoints | Public entry to sign-in and recovery only. Rate-limit attempts, use generic errors and allow only approved redirect targets. |
+| `/admin` and all other admin pages | Owner only. Send signed-out or expired sessions to sign-in. Deny signed-in non-owners. Keep admin routes out of public navigation, sitemaps and search indexing. |
+| Protected data, mutations, storage and draft previews | Deny unauthenticated and non-owner requests even when accessed directly. Never expose drafts through public caches, media URLs or client payloads. |
+
+Enforce database Row Level Security and storage policies independently. Keep privileged secrets server-side. Require two-factor verification for owner access and support secure sessions, password recovery and logout. Verify access with anonymous, non-owner, expired, partially authenticated and verified owner sessions, including direct requests and access after logout. Record any tests blocked by missing services.
+
+## Scope cuts
+
+- Fold Hero, ID Card and Technologies into Homepage. Combine Education and Certifications under Credentials. Upload inside editors instead of building a Media Library screen.
+- Omit Featured Project, Journey, Appearance, animation controls, homepage section reordering, multiple roles and the 22-type block picker. Keep five visitor themes and motion behavior in code.
+- Defer analytics, Buy Me Momo, contact forms and a message inbox. Revisit storage, moderation and spam protection only if a form is approved.
+
+Follow [the Stage 6 checkpoints](CODEX-PROMPTS.md#6-connect-the-owner-dashboard) one at a time. Stage 6.2 is the next checkpoint.
+
+## Stage 3 Figma archive
+
+These links preserve the original design walkthroughs. Use them for layout and interaction references only. Earlier controls for omitted or deferred features do not expand the approved scope.
+
 Stage 3A defines a private workspace for one portfolio owner. The current designs live on [Stage 3 — Admin Dashboard](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=81-2549). The Figma controls demonstrate the workflow using editable sample data.
 
-## Stage 3A modules
+### Original Stage 3A modules
 
 | Module | Owner controls and public effect |
 | --- | --- |
@@ -28,34 +101,7 @@ The 1440 px desktop prototype keeps the sidebar and top bar visible while the wo
 - [Desktop draft preview](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=88-1052)
 - [Mobile draft preview](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=88-1144)
 
-## Drafts, publication and moderation
-
-1. Create or duplicate into a private draft. Use stable record and block IDs. The editor autosaves drafts and preserves input if a save fails. Show the unsaved state until the server confirms the latest save. Keep a manual Save draft action.
-2. Preview the draft at desktop and phone widths. Render the same ordered content with empty optional blocks, missing media and missing fields omitted. Only the signed-in owner can open draft previews.
-3. Confirm publication. Validate the slug, URL schemes, media, permitted block types and required fields. Publish the project and its blocks as one consistent revision. Refresh affected public routes after success without a Git push or redeploy. Keep the last published revision live while it is being edited.
-4. Unpublish or archive to remove the record from public project lists and next-project ordering. If it is the featured project, suppress the homepage feature and route Work to Project Files. Delete requires explicit confirmation and leaves shared media intact. Skip draft or archived projects in next-project links.
-
-Use keyboard-visible focus, labeled controls, status text as well as color, status announcements, and confirmation dialogs that return focus to the initiating control. Keep published and draft ordering separate where editorial changes need review.
-
-## Admin implementation acceptance criteria
-
-- Label **View live site**, **Preview draft**, **Save draft** and **Publish** distinctly. The live site shows the published revision, draft preview stays private, saving preserves draft edits, and publishing updates the public revision.
-- Keep editor actions reachable on mobile. Provide keyboard-accessible **Move up** and **Move down** controls for case-study blocks, retain focus after moving a block, and announce its new position.
-- Give keyboard focus a visible ring and identify validation errors with explicit messages. Verify contrast and touch targets at actual screen sizes.
-
-## Buy Me Momo
-
-In the later homepage and footer stage, place this section immediately above the footer. Provide admin fields for visibility, heading, short message, button label and destination URL. Default visibility off. Render the section only when enabled with a valid external HTTPS destination. Show the optional link when a button label is present. Keep the content editable without a redeploy.
-
-## Data and authorization
-
-Use Next.js App Router and TypeScript with Supabase PostgreSQL, Auth and Storage in development. Candidate records are profiles and links, hero and pass settings, projects and published revisions, ordered project blocks, ordered media attachments, featured settings, technologies, journey entries, education, certifications, website settings and messages.
-
-Use one project ID across the homepage, index and case study. A unique validated slug provides the public URL. Store each block with an ID, project ID, type, position, visibility and typed content. Keep galleries and technology selections independently orderable. Store optional media references, alt text and usage relationships. Store the feature as a reference to an eligible project with optional overrides.
-
-Server handlers must verify the signed-in owner and validate all writes. Enforce Row Level Security and storage policies independently of the interface. Expose only published records and approved assets. Protect drafts, preview files, contact messages and unpublished certificates. Validate file type, size and content. Add contact form spam protection and keep the inbox private. Keep credentials server-side in environment variables and document expected variable names without secrets.
-
-## Stage 3B · Complete dashboard design
+### Original Stage 3B modules
 
 Stage 3B extends the existing [admin page](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=81-2549). It reuses the Backstage sidebar, top navigation, buttons, fields, upload controls, status labels and content blocks.
 
@@ -78,38 +124,7 @@ Use a persistent desktop sidebar and top bar with a scrollable workspace. At pho
 
 360 px checks cover [Owner login](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2873), [Project Files](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2894), [Message detail](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2949).
 
-## Public content coverage
-
-Every row has an admin design. Implementation is pending.
-
-| Public section | Admin module | Editable content | Required media | Publishing behavior | Visibility controls | Empty state | Implementation status |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Introduction | Hero / Appearance | Copy, motion | None | Publish hero settings | Intro toggle, reduced motion | Start at Hero | Design |
-| Hero | Hero / Profile | Headline, role, intro, location, CTAs | None | Publish validated labels and targets | Homepage visibility | Omit empty support copy | Design |
-| Interactive ID | Hero and ID Card | Both faces, availability, tools, CTA, motion | Optional portrait | Publish profile references and overrides | Motion and section settings | Static faces or blank portrait | Design |
-| Marquee | Technologies | Name, category, order, speed, direction, spacing | Optional icon | Publish eligible tools and settings | Per item and whole strip | Hide empty strip | Design |
-| Featured Project | Featured Project | Selection, copy, highlights, links, order | Optional cover override | Resolve published project | Section and links | Hide ineligible selection | Design |
-| Project Files | Project Files | Teaser, category, thumbnail, sort order | Optional thumbnail | Published entries only | Project status and section toggle | Hide links to empty index | Design |
-| Case studies | Case-study editor | Metadata and ordered modular blocks | Optional cover and block media | Publish a coherent project revision | Project status and block flags | Omit empty blocks | Design |
-| Behind the Screen | Profile | Heading, bio, interests and portrait | Optional portrait | Publish profile | Section toggle | Reflow around missing media | Design |
-| Journey | Journey | Milestones, order, dates and relationships | None | Publish eligible entries | Per milestone and section | Hide empty timeline | Design |
-| Education | Education | Study dates, qualifications, coursework, highlights | Optional logo | Publish records | Per record and section | Hide empty section | Design |
-| Certifications | Certifications | Credentials, dates, links, homepage selection | Credential image or PDF | Publish valid files and records | Status, homepage selection and section | Omit empty gallery and links | Design |
-| Hire Me and contact | Settings / Messages | Heading, description, email, availability, form | None | Publish public settings. Inbox stays private. | Section and form toggles | Show available contact channels | Design |
-| Social links | Profile / Settings | Labels and URLs | None | Publish normalized links | Per-link presence | Omit absent channels | Design |
-| CV | Profile / Settings | Shared CV record | PDF if download is enabled | Publish approved PDF URL | Presence of approved file | Hide download | Design |
-| Footer | Settings / Appearance | Copyright, social links, section visibility | None | Publish site settings | Section toggle | Omit empty links and optional text | Design |
-| Themes | Appearance / Settings | Default, enabled themes and motion | Optional sharing image and favicon separate | Save and publish validated theme settings | Enabled themes and accessibility preference | Keep at least one theme enabled | Design |
-
-## Proposed data model
-
-Use existing owner identity and centralized media assets. Store editable settings once and reference them from renderers. Record who owns every record. Owner profile and website settings are one-to-one with the portfolio. Website settings reference public SEO assets, profile links, shared availability and the public CV. Homepage sections belong to the website and carry stable keys, position and visibility. The featured entry references one eligible project with optional overrides.
-
-Projects have one-to-many revisions, ordered content blocks and media references. Project technologies is a many-to-many join with order. Technologies live once and can be referenced by marquee settings, pass selection, milestones and certifications. Journey milestones, education records and certifications belong to the portfolio and have independent ordering. A milestone may reference one related project. Certification-to-technology associations are many-to-many. Media assets have many usages and may be reused across owner records. Contact messages belong to the portfolio and have private read and archive state.
-
-Require meaningful titles and valid unique project slugs. Credentials require issuer and an approved file before publishing. Dates and results are optional when unconfirmed. Validate date ordering, links, allowed block content, media MIME and size, and publication eligibility on the server. Keep draft and published revisions distinct. Publish records and ordered children atomically and invalidate public caches after success. Check usage before replacing or deleting assets, including references from published revisions. Public storage or signed URLs may expose only approved media. Use owner-only RLS and storage policies, with server authorization on every owner request. Apply contact submission validation, rate limits and spam prevention. Render submitted content as escaped text. Password updates and recovery use Supabase Auth and approved redirect targets.
-
-## Prototype walkthroughs
+### Prototype walkthroughs
 
 Start from the [desktop dashboard](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=84-354) or the [390 px sign-in](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2525).
 
@@ -124,9 +139,3 @@ Start from the [desktop dashboard](https://www.figma.com/design/X9kf9sYKnpBh0ciz
 Shared patterns on the [interaction component board](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=97-2472) cover focus, status feedback, error recovery, filter/search, selection, pagination, reorder, uploads and confirmations. The [Media picker](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=97-2417) is shared across editor examples.
 
 Figma uses prepared example states. Runtime editing and validation, live dragging and keyboard reordering, upload progress, authentication, persistence, publishing, copy and mail actions, focus management and screen-reader behavior require development. Confirm final media limits and owner content before release.
-
-### Current homepage mapping
-Keep the five public anchors intro, manifesto, work, craft and contact. Edit the manifesto as one sentence. Order three published studies for the horizontal gallery with title, role, summary, preview and interaction note. Order three craft disciplines with description, visual and tool tags. Place the bio, public email, LinkedIn link, education and published credentials in Contact. Preserve separate case-study records for future detail pages. The homepage currently uses local content.
-
-### Work preview update
-The public Work section now uses three ordered placeholder files. Map title, published image and descriptive alt text from each project when the CMS is connected. Keep the number derived from display order. With no published image, render the numbered production file. Role and summary are reserved for project details.
