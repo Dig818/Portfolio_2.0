@@ -2,7 +2,13 @@
 
 ## Stage 6.1 — Approved scope
 
-One owner manages the public portfolio without a redeploy. This is the implementation brief for Stage 6. It supersedes the broader Stage 3 prototypes. The public pages still use local content. Stages 6.2–6.3 introduce owner authentication only. Dashboard modules, content tables and uploads are pending.
+One owner manages the public portfolio without a redeploy. This is the implementation brief for Stage 6. It supersedes the broader Stage 3 prototypes. The public pages still use local content. Stages 6.2–6.3 added owner authentication. Stage 6.4 adds a read-only dashboard. Editors, content tables and uploads are pending.
+
+## Stage 6.4 — Dashboard and navigation
+
+After two-factor verification, open `/admin` for Dashboard. The other five destinations are `/admin/profile`, `/admin/homepage`, `/admin/project-files`, `/admin/credentials` and `/admin/settings`. Each page checks owner access on the server. On phones, use Open menu, then choose a destination or sign out. Escape closes the menu.
+
+Read public details from `app/content.ts` and placeholder projects from `app/projects/data.ts`. View live site and case-study links open public routes in a new tab. A dash means the count is unavailable. In Stage 6.5 replace the placeholder count with published and draft counts from authorized records, show zero for a confirmed empty result and add create and resume actions when their editors exist.
 
 ## Six navigation items
 

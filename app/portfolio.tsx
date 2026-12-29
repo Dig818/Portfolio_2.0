@@ -4,20 +4,11 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { contactEmail } from "./contact";
+import { disciplines, profile, statement } from "./content";
 import { TransitionStage, useSectionTransition } from "./section-transition";
 import { Work, animateWork } from "./work";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-const profile = {
-  intro: "I’m Digdarshan, a UI/UX designer and web developer based in Kathmandu, Nepal.",
-  story: "I like working on the part of a design you can’t see in a still frame. Take the pass above. I drew the notch in the K, then worked out how the ticket should turn when you pull it by one corner.",
-  qualification: "Bachelor of Information Technology",
-  college: "Texas College of Management & IT",
-  email: contactEmail,
-  linkedIn: "https://www.linkedin.com/in/digdarshan-khadka/",
-};
 
 export function ToolStrip({ tools }: { tools: { name: string; path: string }[] }) {
   return <div className="tools-strip" role="region" aria-label="Tools and technologies" tabIndex={0}>
@@ -31,13 +22,6 @@ export function ToolStrip({ tools }: { tools: { name: string; path: string }[] }
     </div></div>
   </div>;
 }
-
-const statement = "I design interfaces that look sharp in a still frame. Then I build the motion that makes them feel alive, from the first scroll to the way a button responds to a tap.";
-const disciplines = [
-  ["UI/UX Design", "I start with the reading order, then build the type scale and components around it.", "Aa", "Figma · Layout · Typography"],
-  ["Motion & GSAP", "I tune the weight of a drag, the pause before a reveal and the way a card settles.", "↝", "GSAP · ScrollTrigger · Lenis"],
-  ["Frontend Development", "I turn those components into responsive pages that work with touch, a keyboard and reduced motion.", "</>", "React · Next.js · TypeScript"],
-];
 
 function Contact() {
   const [time, setTime] = useState("");

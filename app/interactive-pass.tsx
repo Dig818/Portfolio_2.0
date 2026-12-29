@@ -1,20 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { passContent } from "./content";
 import { contactEmail } from "./contact";
 import { suspendPass } from "./pass-motion";
-
-// Serializable content boundary for the future published CMS record.
-export const passContent = {
-  name: "Digdarshan Khadka",
-  role: "UI/UX & Frontend Developer",
-  focus: "Design Systems • Motion • Frontend",
-  tools: ["Figma", "Next.js", "GSAP", "Tailwind"],
-  year: 2026,
-  location: "KTM • NP",
-  availability: "Open for work",
-  serial: "002",
-};
 
 export function InteractivePass() {
   const assembly = useRef<HTMLDivElement>(null);

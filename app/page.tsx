@@ -1,3 +1,4 @@
+import { labels, role } from "./content";
 import { HeroMotion } from "./hero-motion";
 import { siHtml5, siCss, siJavascript, siReact, siNextdotjs, siTailwindcss, siFigma, siPython, siDjango } from "simple-icons";
 import { Portfolio, ToolStrip } from "./portfolio";
@@ -5,9 +6,6 @@ import { Portfolio, ToolStrip } from "./portfolio";
 import { InteractivePass } from "./interactive-pass";
 import { getRequestTheme } from "./request-theme";
 import { SiteNavigation } from "./site-navigation";
-
-const role = "UI/UX Designer & Web Developer";
-const labels = ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS", "Figma", "Python", "Django"];
 
 const tools = [siHtml5, siCss, siJavascript, siReact, siNextdotjs, siTailwindcss, siFigma, siPython, siDjango]
   .map(({ path }, index) => ({ name: labels[index], path }));

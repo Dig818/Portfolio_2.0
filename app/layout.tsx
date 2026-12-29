@@ -1,3 +1,4 @@
+import { siteMetadata } from "./content";
 import { ScrollMotion } from "./scroll-motion";
 import "lenis/dist/lenis.css";
 import type { Metadata } from "next";
@@ -11,10 +12,7 @@ import "./hero.css";
 import "./homepage.css";
 import { getRequestTheme } from "./request-theme";
 
-export const metadata: Metadata = {
-  title: "Digdarshan Khadka | UI/UX Designer & Web Developer",
-  description: "Digdarshan Khadka, a UI/UX designer and web developer in Kathmandu, Nepal.",
-};
+export const metadata: Metadata = siteMetadata;
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   return (
