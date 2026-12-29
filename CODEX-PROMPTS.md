@@ -27,8 +27,32 @@ Read the approved frame links and inspect the repository. Implement the responsi
 
 ## 6. Connect the owner dashboard
 
-Implement the CMS specified in DESIGN.md with migrations, owner-only authentication, database and media policies, drafts, preview, publication and safe deletion. Support reordering case-study blocks and editing all three sections from the final reference. Refresh affected routes on publish. Validate and rate-limit contact submissions and store messages privately. Document required configuration without credentials. Verify anonymous visitors, non-owner accounts and the owner have the intended permissions. Report any checks blocked by missing services.
+Read AGENTS.md, DESIGN.md and the approved scope in [CMS.md](CMS.md). Run only the requested checkpoint. Preserve local work, test the changed behavior and report any unverified checks. Stop for review before continuing. Keep public routes independent of admin dependencies.
+
+### 6.1 — Approved scope
+Documentation only. Record the six modules, six case-study blocks, feature cuts, private drafts, publication workflow and owner access requirements. Keep the Stage 3 Figma references available. Do not implement routes, change services or install packages.
+
+### 6.2 — Secure admin routing and Supabase foundation
+Inspect the existing Next.js setup and local version guides. Configure Supabase for development and document required environment variable names without credentials. Establish one privately provisioned owner, session verification and server-side authorization for admin pages and direct requests. Deny access by default. Add database and storage policies as resources are introduced. Verify the access matrix in CMS.md to the extent possible before the sign-in UI exists. Do not build dashboard modules yet.
+
+### 6.3 — Owner sign-in
+Build sign-in, two-factor verification, logout, recovery, rate limiting and expired-session handling. Keep public registration disabled. Test redirects, rejected access, session expiry, recovery and logout, including direct requests.
+
+### 6.4 — Dashboard and navigation
+Build the responsive shell with exactly the six approved destinations. Show project counts, drafts, availability and useful shortcuts when data is available. Show honest empty states and avoid dead links. Verify keyboard and mobile operation.
+
+### 6.5 — Project Files
+Implement project management, ordered case-study blocks, inline uploads, private preview and publishing. Connect the same published records to Selected Work, the directory, detail routes and More Work. Test keyboard reordering, failed saves, media access, publication, unpublishing and deletion.
+
+### 6.6 — Profile and Homepage
+Connect shared identity, portrait, CV, availability, biography and contact channels. Edit hero and pass content, manifesto, tools, Craft and contact copy. Preserve the current five-section order, themes, visitor preferences and motion.
+
+### 6.7 — Credentials and Settings
+Connect education and certificate management to the existing disclosure. Add SEO fields and owner account controls. Verify file visibility, missing fields and private account changes.
+
+### 6.8 — End-to-end review
+Verify the access matrix across routes, previews, direct writes, database reads and media. Check draft isolation, publishing without redeployment, cache refresh, safe deletion, responsive editing, accessibility and public page performance. Report release blockers. Stop before deployment.
 
 ## 7. Verify the release
 
-Run build, lint and relevant tests. Check 375, 768, 1440 and 1920 pixel views, all themes, keyboard, reduced motion, navigation and form errors. In a test environment, publish a draft, feature it, update a certificate and Hire Me, then unpublish the project. Verify public changes without redeployment and confirm drafts and inbox data remain private. Fix regressions. Report preview readiness, missing owner content and any outstanding checks.
+Run build, lint and relevant tests. Check 375, 768, 1440 and 1920 pixel views, all themes, keyboard, reduced motion, editor errors and empty states. In a test environment, edit a live project privately, preview and publish it, reorder projects, update a certificate and Hire Me, then unpublish the project. Verify changes without redeployment across public pages and confirm drafts and private files remain inaccessible. Fix regressions. Report preview readiness, missing owner content and outstanding checks.

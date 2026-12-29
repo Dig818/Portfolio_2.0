@@ -2,7 +2,7 @@
 
 Visitors should quickly understand that Digdarshan designs interfaces and builds websites, see how he makes decisions, then find a direct way to contact him. Use his full name and the working role “UI/UX designer & web developer”. Leave all unconfirmed personal details editable.
 
-## Reference decisions
+## Original design references
 
 - [Milan](https://milanmoktan99.com.np/#intro) inspires a short name reveal, confident type, generous space, left navigation with current-section emphasis, a palette picker, clean work index and detailed case studies. Use an original composition. Keep the first page usable during the reveal. Preserve the visitor’s palette across pages.
 - [Lightswind](https://lwportfolio01.lightswind.com/#hero) inspires a suspended draggable ID card with a blank portrait, gentle release and a keyboard alternative. Put a slow, pausable strip of tool names and icon slots at the hero base. Group education by institution and dates. A scroll-linked line travels through dated Journey milestones, highlighting each node. Alternate sides on desktop and use one left rail on mobile. Leave native scrolling intact. Reduced motion shows all milestones and stationary tools.
@@ -10,20 +10,21 @@ Visitors should quickly understand that Digdarshan designs interfaces and builds
 
 ## Public experience and owner controls
 
-| Surface | Content the owner controls |
+[Stage 6.1 in CMS.md](CMS.md#stage-61--approved-scope) governs the owner dashboard. The original references and earlier design rounds below preserve design history. Follow the current five-section homepage and Project Files implementation for public behavior.
+
+| Public surface | Source in the approved CMS |
 | --- | --- |
-| Home | Intro, profile, role, ID details, links, default theme, section visibility and order |
-| Featured Project | Choose a published project, edit highlights and media, hide the feature. Reuse project data. Hide automatically after unpublishing. |
-| Project Files and /work/[slug] | Create, edit, reorder, publish, unpublish, archive and delete projects. Manage teasers, thumbnails, categories, covers, metadata, optional demo and source links and ordered case-study sections. |
-| Journey, education and tools | Dates, descriptions, institutions, skills, icons and order |
-| Certificates | Add, edit, reorder, hide or delete entries with title, category, issuer, date, preview, file and optional verification URL. Support View all and keyboard-accessible preview. |
-| Hire Me | Edit headline, copy, availability, contacts, social links, form visibility and section visibility. Keep submitted name, email, subject and message in a private inbox. |
+| Intro, hero and interactive pass | Profile supplies shared identity, portrait, availability and contacts. Homepage supplies display copy, calls to action and tools. |
+| Manifesto, technology strip and Craft | Homepage manages copy, ordered tools and discipline content. Section order, visitor themes and animation stay in code. |
+| Selected Work, `/projects` and `/projects/[slug]` | Project Files supplies ordered published records and case studies. |
+| About and Hire Me | Profile supplies biography, CV and contact channels. Homepage supplies contact copy. Credentials supplies education and certificates. |
+| Search and sharing metadata | Settings supplies public metadata. Account security stays private. |
 
 ### Project Files and case-study editor
 
-Use one project record for the homepage, full directory, featured slot and responsive detail view. Keep the existing `/work/[slug]` route convention. Use a stable ID for references and a unique slug for the public URL. Reordering projects must preserve their links. Keep the short teaser editable separately from discipline, year and summary. Allow a shorter mobile teaser with a fallback to the primary text.
+Use one project record for Selected Work, the directory, More Work and the responsive detail at `/projects/[slug]`. Use a stable ID for references and a unique slug for the public URL. Reordering projects must preserve their links. Keep the short teaser editable separately from discipline, year and summary. Allow a shorter mobile teaser with a fallback to the primary text.
 
-The owner can add, edit, duplicate, hide, reorder or remove sections per project. Give each section a stable ID, parent project ID, type, position, visibility and editable content. Support drag and keyboard reordering, preview at phone and desktop widths, draft saves and publishing without a redeploy. Keep draft changes private until published. Allow media replacement, alt text, captions and independently ordered galleries.
+The owner can add, edit, hide, reorder or remove sections per project using the [six approved block types](CMS.md#project-files-and-case-studies). Give each section a stable ID, parent project ID, type, position, visibility and editable content. Support drag and keyboard reordering, preview at phone and desktop widths, draft saves and publishing without a redeploy. Keep draft changes private until published. Allow media replacement, alt text, captions and independently ordered galleries.
 
 | Figma starting structure | Editable content |
 | --- | --- |
@@ -36,7 +37,7 @@ The owner can add, edit, duplicate, hide, reorder or remove sections per project
 
 Treat this sequence as an editable starting point. Allow short builds and long studies, repeatable text and media blocks, optional links and related published projects. Both breakpoints render the same ordered content. Let titles, metadata and captions wrap and push later blocks down. Hide empty fields and sections with their dividers.
 
-Derive counts, directory rows and the next-project loop from published project order. Skip drafts, hidden records and the current project when selecting the next destination. Hide Next project when fewer than two projects qualify. Hide an empty directory, its links and any unavailable feature. Keep preview ordering separate from section order within a project. Prefer distinct preview rows when enough projects exist.
+Derive counts, directory rows and More Work cards from published project order. Exclude drafts, hidden records and the current project from More Work. Hide that section when no other projects qualify. Hide an empty directory, its links and any unavailable feature. Keep preview ordering separate from section order within a project. Prefer distinct preview rows when enough projects exist.
 
 Design realistic empty states in the dashboard. Suppress empty public sections and their navigation links. Keep the home page useful before the first project is published. Use plain neutral media frames and editable text slots exclusively in design rounds.
 
@@ -176,7 +177,7 @@ Ship the Stage 1.7 hero with the resting orange pass and existing theme roles. A
 
 Only Intro links to a mounted section. Keep the remaining items and hero CTAs unavailable until their destinations exist. The resting pass reserves its own layout space. Dragging, swinging and the 180° flip belong to the interactive pass stage.
 
-Add **Buy Me Momo** just above the footer in the later homepage and footer stage. Show a short message and an optional external support link. Hide the section until the owner enables it and supplies a valid external URL.
+**Buy Me Momo** is deferred in Stage 6.1. If approved later, place it just above the footer. Show a short message and an optional external support link. Hide the section until the owner enables it and supplies a valid external URL.
 
 ## Interactive Backstage Pass
 
@@ -241,7 +242,7 @@ Use Lenis with GSAP, power4.out reveals and one-second scrubbing. Pin the word r
 
 ### Work motion and navigation
 The navigation now contains Work, Craft and Hire Me. The DK mark returns to Intro and the manifesto stays in the page flow. The Work pin moves each file independently. The next file starts raised, smaller and tilted on the right, then turns face-on as the previous file tips away to the left. Scrolling back reverses this sequence. For reduced motion or heights below 560px, present a vertical list.
-Edit the projects array in app/work.tsx to replace the numbered proofs. Set title, image (a path relative to public beginning with /) and alt. The preview dialog contains the full image.
+Edit the projects array in app/projects/data.ts to replace the numbered proofs. Set title, image (a path relative to public beginning with /) and alt. Each proof links to its case study.
 
 ### Monochrome and laminated pass
 Monochrome uses obsidian #121211, warm chalk #f1efe9 and 14% chalk rules. Keep #c8ff00 for controls, active states and availability. The pass uses graphite paper, a grain placeholder and pointer lighting. Copy Email shares the footer address and is independent of flip and drag.
@@ -250,6 +251,8 @@ Monochrome uses obsidian #121211, warm chalk #f1efe9 and 14% chalk rules. Keep #
 Both radio groups use the existing changeTheme setter inside a root View Transition. The circle starts at the pointer or keyboard option center. Resize or a new selection skips the active animation. Reduced motion and unsupported browsers switch immediately. The portfolio-theme cookie remains the server-rendered theme source.
 
 ### Hero preloader
+Hide the canvas only until the first visible glyph frame. Keep the original centered window (24% wide, 16% tall) behind the rolling letters, then expand it to the viewport over 560ms as in the December 22 recording.
+
 Reuse the existing Anton heading and contour canvas. GSAP SplitText rolls matching glyph faces, then the canvas opens from the center and the measured words settle into their original two lines. Refresh restarts at the hero and clears any section hash. Direct links and restored history visits retain their destination. Supporting elements slide in with a 55ms stagger. Reduced motion skips the sequence. A resize ends the sequence and releases the input lock.
 
 ### Refresh stability
@@ -280,4 +283,15 @@ Keep the header offset on section anchors so focusing the theme picker leaves sc
 Hero → Manifesto uses individually staggered barcode pulses. Keep the heading transform exclusive to the pinned type zoom so reverse scrolling retraces the same path.
 
 ### Contact flow
-Hire Me and Get in Touch use #contact to focus the actions below the footer headline. Offer a project inquiry by email, the owner’s LinkedIn profile and a selectable address with copy feedback. The biography remains part of the same chapter. Add the form with private inbox storage and spam protection in the CMS stage.
+Hire Me and Get in Touch use #contact to focus the actions below the footer headline. Offer a project inquiry by email, the owner’s LinkedIn profile and a selectable address with copy feedback. The biography remains part of the same chapter. Stage 6.1 defers the form and private inbox.
+
+### Project Files implementation
+On hover or keyboard focus, reveal the ticket barcode beside the stationary link arrow. The desktop cover wipes from the list toward the left over 380ms. Reduced motion switches instantly.
+
+Keep Project Files in Selected Work and off the homepage navbar. New project visits start at the top. Browser Back restores the departure position. Desktop rows update a shared preview on pointer entry or focus. Phones show each ticket inline. Carry each numbered line drawing into its case study until approved covers replace the placeholders. Use one Home ticket in the directory. On case studies the sticky ticket splits into DK for Home and a grid link for Project Files. Keep project switching in More Work.
+
+Selected Work links to /projects and /projects/[slug]. The directory and gallery share ordered placeholders in app/projects/data.ts. Each detail uses the Stage 2.5 narrative, example palette, empty media slots and a More Work grid of the other project tickets. Keep the current site theme across routes. The sticky case header uses document scrolling. Browser Back restores scroll and link focus after the gallery pins mount. Replace the shared case placeholders with published, ordered CMS blocks when project content is available.
+Returning Home from projects fades in the hero at the top. Reserve the preloader for fresh homepage visits and refreshes. Reduced motion skips both animations.
+
+### Stage 6.1 — Approved CMS scope
+The owner approved Dashboard, Profile, Homepage, Project Files, Credentials and Settings. Use [CMS.md](CMS.md) for the six block types, inline media, publishing rules and access checks. The Stage 3 Figma walkthroughs remain visual references. This checkpoint changed documentation only. Begin owner access work separately in Stage 6.2.

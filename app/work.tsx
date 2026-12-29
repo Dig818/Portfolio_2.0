@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { TransitionStage } from "./section-transition";
 import Image from "next/image";
-import { useRef, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
+import { projects, type Project } from "./projects/data";
 import gsap from "gsap";
 
 const work = {
@@ -36,15 +38,6 @@ const layout = {
   "--file-hover": work.hover.duration + " " + work.hover.ease,
   "--file-zoom": work.hover.scale,
 } as CSSProperties;
-
-type Project = { title: string; image?: string; alt?: string };
-
-// TODO: Replace each numbered proof with approved client media. Set image to a local public path, e.g. /work/01.webp, and supply alt text.
-const projects: Project[] = [
-  { title: "Project 01" },
-  { title: "Project 02" },
-  { title: "Project 03" },
-];
 
 const twoDigits = (value: number) => String(value).padStart(2, "0");
 
@@ -88,7 +81,7 @@ function makeBend(card: HTMLElement) {
 // Called in Portfolio's useGSAP media context, after the manifesto pin.
 export function animateWork(root: HTMLElement) {
   const stage = root.querySelector<HTMLElement>(".gallery")!;
-  const cards = Array.from(stage.querySelectorAll<HTMLButtonElement>(".file-card"));
+  const cards = Array.from(stage.querySelectorAll<HTMLAnchorElement>(".file-card"));
   const reel = stage.querySelector<HTMLElement>(".reel")!;
   reel.dataset.pinned = "true";
 
@@ -168,25 +161,17 @@ function Artwork({ project, index }: { project: Project; index: number }) {
 }
 
 function ProjectFile({ project, index }: { project: Project; index: number }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  return <>
-    <button className="file-card" aria-haspopup="dialog" aria-label={`Preview ${project.title}`}
-      onClick={() => dialog.current?.showModal()}>
+  return (
+    <Link className="file-card" href={`/projects/${project.slug}`} aria-label={`Open ${project.title}`}>
       <span className="file-frame">
         <span className="file-art"><Artwork project={project} index={index} /></span>
       </span>
       <span className="file-caption">
         <span>{project.title}</span>
-        <span aria-hidden="true">Preview ↗</span>
+        <span aria-hidden="true">Open file ↗</span>
       </span>
-    </button>
-    <dialog ref={dialog} className="file-dialog" aria-label={project.title}>
-      <div className="file-caption"><span>{project.title}</span>
-        <button onClick={() => dialog.current?.close()}>Close ×</button>
-      </div>
-      <div className="file-art"><Artwork project={project} index={index} /></div>
-    </dialog>
-  </>;
+    </Link>
+  );
 }
 
 export function Work() {
@@ -196,10 +181,10 @@ export function Work() {
         <TransitionStage variant="T4" />
         <div className="work-heading">
           <h2 id="work-heading">Selected Work</h2>
-          <span className="eyebrow" data-hover="">({twoDigits(projects.length)})</span>
+          <Link className="eyebrow all-files" data-hover="" href="/projects">View all files ↗</Link>
         </div>
         <div className="reel" data-arrival="">
-          {projects.map((project, index) => <ProjectFile key={project.title} project={project} index={index} />)}
+          {projects.map((project, index) => <ProjectFile key={project.slug} project={project} index={index} />)}
         </div>
         <div className="file-rail" aria-hidden="true"><div className="file-progress" /></div>
       </div>

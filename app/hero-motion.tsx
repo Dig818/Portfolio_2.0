@@ -5,6 +5,7 @@ import { SplitText } from "gsap/SplitText";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { visitedProjects } from "./scroll-motion";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
@@ -60,7 +61,7 @@ function contours(ctx: CanvasRenderingContext2D, width: number, height: number, 
 }
 
 const intro = {
-  turn: .56, stagger: .042, expand: .68, settle: .65, breakLead: .2,
+  turn: .56, stagger: .042, expand: .56, settle: .65, breakLead: .2,
   slide: .62, slideStagger: .055, slideEase: "power3.out",
   turnEase: "sine.inOut", expandEase: "power2.inOut", settleEase: "power2.inOut",
 };
@@ -79,7 +80,17 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
   // Refresh starts at the hero. Direct links and history visits keep their destination.
   const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
   const reload = navigation?.type === "reload";
-  if (words.length !== 2 || (!reload && (location.hash || scrollY))) {
+  const returning = history.state?.projectReturn?.originTime === performance.timeOrigin;
+  if (visitedProjects && !returning && !location.hash) {
+    removeCover();
+    const elements = [hero, ...document.querySelectorAll(".top-bar, .mobile-header")];
+    const fades = elements.map(element =>
+      element.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: "ease-out" })
+    );
+    return () => fades.forEach(fade => fade.cancel());
+  }
+  if (returning || visitedProjects || navigation?.type === "back_forward" ||
+      words.length !== 2 || (!reload && (location.hash || scrollY))) {
     removeCover();
     return;
   }
@@ -170,7 +181,8 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
     gsap.set(faces, { z: -depth, rotationX: 0 });
     animation = gsap.timeline({ paused: true, onComplete: settle })
       .to(faces, { rotationX: 90, duration: intro.turn, stagger: intro.stagger, ease: intro.turnEase })
-      .to(terrain, { clipPath: "inset(0%)", duration: intro.expand, ease: intro.expandEase });
+      .fromTo(terrain, { clipPath: "inset(42% 38%)" },
+        { clipPath: "inset(0% 0%)", duration: intro.expand, ease: intro.expandEase });
     // Hydration and the first contour paint can occupy several hundred ms.
     // Warm up behind the cover, then start on a fresh tick, even on slow devices.
     let last = performance.now();

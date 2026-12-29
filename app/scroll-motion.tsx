@@ -5,10 +5,72 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "./motion-tokens";
 import Lenis from "lenis";
+import { usePathname } from "next/navigation";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
+// Client document lifetime only. A full refresh starts a new visit.
+export let visitedProjects = false;
+
 export function ScrollMotion() {
+  const pathname = usePathname();
+  const smooth = useRef<Lenis | null>(null);
+  const returning = useRef<{ path: string; top: number; href: string; occurrence: number } | null>(null);
+  useEffect(() => {
+    function remember(event: MouseEvent) {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("a");
+      if (!link || !link.pathname.startsWith("/projects") || link.origin !== location.origin) return;
+      const projectReturn = {
+        path: location.pathname, top: scrollY, href: link.href, originTime: performance.timeOrigin,
+        occurrence: Array.from(document.links).filter(item => item.href === link.href).indexOf(link),
+      };
+      history.replaceState({ ...history.state, projectReturn }, "");
+    }
+    function restore(event: PopStateEvent) {
+      returning.current = event.state?.projectReturn ?? null;
+    }
+    document.addEventListener("click", remember, true);
+    window.addEventListener("popstate", restore);
+    return () => {
+      document.removeEventListener("click", remember, true);
+      window.removeEventListener("popstate", restore);
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    if (pathname.startsWith("/projects")) visitedProjects = true;
+    const saved = returning.current;
+    function position(top: number) {
+      if (smooth.current) {
+        smooth.current.resize();
+        smooth.current.scrollTo(top, { immediate: true, force: true });
+      } else {
+        window.scrollTo({ top, behavior: "instant" });
+      }
+    }
+    if (!saved || saved.path !== pathname) {
+      returning.current = null;
+      const homeFromProjects = pathname === "/" && visitedProjects;
+      if (location.hash || (!homeFromProjects && !pathname.startsWith("/projects"))) return;
+      // Stop momentum from the previous page, then account for pin teardown.
+      position(0);
+      const frame = requestAnimationFrame(() => position(0));
+      return () => cancelAnimationFrame(frame);
+    }
+    // Wait for Next's focus handling and the gallery's pin spacers.
+    const frame = requestAnimationFrame(() => {
+      returning.current = null;
+      const matches = Array.from(document.links).filter(item => item.href === saved.href);
+      const link = matches[saved.occurrence] ?? matches[0];
+      link?.focus({ preventScroll: true });
+      position(saved.top);
+      ScrollTrigger.update();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
+
   useGSAP(() => {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: reduce)", () => {
@@ -24,6 +86,7 @@ export function ScrollMotion() {
         virtualScroll: () => !document.body.inert,
         prevent: node => node.matches("dialog, textarea"),
       });
+      smooth.current = lenis;
       // Give same-page links a single scroll owner while retaining history and focus.
       function follow(event: MouseEvent) {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
@@ -54,6 +117,7 @@ export function ScrollMotion() {
       return () => {
         document.removeEventListener("click", follow);
         gsap.ticker.remove(tick);
+        smooth.current = null;
         lenis.destroy();
         gsap.ticker.lagSmoothing(500, 33);
       };
