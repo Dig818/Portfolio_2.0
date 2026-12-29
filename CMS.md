@@ -13,7 +13,9 @@ Read the public identity from `app/content.ts`. View live site opens the public 
 ## Stage 6.5 — Project Files
 
 ### One-time development setup
-1. In the Supabase project matching `NEXT_PUBLIC_SUPABASE_URL`, open SQL Editor and run [the migration](supabase/migrations/202612290001_project_files.sql) once. It creates the project table, a private owner mapping, the private project-files bucket and access policies. No content is seeded. Use a separate reviewed rollout for production.
+The existing development project already has migration `20261229174200` and its owner mapping. Skip steps 1 and 2 there. The public feed and database authorization checks passed without creating public projects. The signed-in upload and publication workflow still needs a live owner session.
+
+1. For a fresh Supabase environment matching `NEXT_PUBLIC_SUPABASE_URL`, apply [the migration](supabase/migrations/20261229174200_project_files.sql) once. It creates the project table, a private owner mapping, the private project-files bucket and access policies. No content is seeded. Use a separate reviewed rollout for production.
 2. In a new query, replace the placeholder below with the existing owner's UUID from `ADMIN_USER_ID` in `.env.local`. Keep the completed query out of Git. Only one owner can be registered.
 
 ```sql
@@ -25,6 +27,7 @@ values ('REPLACE_WITH_OWNER_UUID'::uuid);
 4. Save a draft with a title and slug. Preview it at desktop and phone widths. Confirm signed-out visitors cannot open the preview or fetch its media. Publish only approved content. Verify a follow-up draft does not change the public page. On a test project, unpublish, verify the public URL and unshared media disappear, then delete.
 
 ### Behavior and limits
+- Keep `portfolio_private` outside the Data API's exposed schemas. The public functions run with the caller's privileges. Private functions isolate the owner and MFA checks, ordered moves and published-only reads. The owner mapping has row-level security and no browser-readable policy.
 - The private row holds the latest draft and a separate live snapshot. Array order sets block positions. A version check rejects stale edits. Hidden blocks are removed before publication. Saving a private change never changes the live slug. Moving a project changes public order immediately.
 - The dashboard links to the latest unfinished draft. The first three published projects supply Selected Work. With no publications, navigation skips Work, the hero links to Craft and direct unknown project URLs return 404.
 - Upload JPEG, PNG or WebP images and H.264 MP4 files up to 8 MiB each. Images become WebP up to 2400 px. Use English WebVTT captions up to 256,000 bytes. The editor supports up to 80 blocks, 24 items per collection and 60 distinct files per project. Check hosting request limits before deployment.

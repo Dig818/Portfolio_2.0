@@ -3,20 +3,22 @@ begin;
 -- Provision the single owner separately, using the same UUID as ADMIN_USER_ID.
 create schema if not exists portfolio_private;
 revoke all on schema portfolio_private from public, anon, authenticated;
+grant usage on schema portfolio_private to anon, authenticated;
 create table portfolio_private.owner (
   singleton boolean primary key default true check (singleton),
   user_id uuid not null references auth.users(id) on delete cascade
 );
+alter table portfolio_private.owner enable row level security;
 revoke all on portfolio_private.owner from public, anon, authenticated;
 
-create function public.portfolio_owner() returns boolean
+create function portfolio_private.portfolio_owner() returns boolean
 language sql stable security definer set search_path = '' as $$
   select coalesce(auth.jwt()->>'aal' = 'aal2', false)
     and exists (select 1 from portfolio_private.owner where user_id = auth.uid())
     and exists (select 1 from auth.mfa_factors where user_id = auth.uid() and status = 'verified')
 $$;
-revoke all on function public.portfolio_owner() from public, anon;
-grant execute on function public.portfolio_owner() to authenticated;
+revoke all on function portfolio_private.portfolio_owner() from public, anon;
+grant execute on function portfolio_private.portfolio_owner() to authenticated;
 
 -- One JSON document per revision keeps block order and media references atomic.
 create table public.project_files (
@@ -38,23 +40,23 @@ revoke all on public.project_files from public, anon, authenticated;
 grant select, delete on public.project_files to authenticated;
 grant insert(id, draft), update(draft, live, has_draft, version, updated_at) on public.project_files to authenticated;
 create policy "Verified owner manages files" on public.project_files for all to authenticated
-  using ((select public.portfolio_owner())) with check ((select public.portfolio_owner()));
+  using ((select portfolio_private.portfolio_owner())) with check ((select portfolio_private.portfolio_owner()));
 
 -- Public projection deliberately excludes IDs, private versions, timestamps and draft data.
-create function public.published_projects() returns setof jsonb
+create function portfolio_private.published_projects() returns setof jsonb
 language sql stable security definer set search_path = '' as $$
   select live from public.project_files where live is not null order by position
 $$;
-revoke all on function public.published_projects() from public;
-grant execute on function public.published_projects() to anon, authenticated;
+revoke all on function portfolio_private.published_projects() from public;
+grant execute on function portfolio_private.published_projects() to anon, authenticated;
 
-create function public.move_project(file_id uuid, direction integer) returns void
+create function portfolio_private.move_project(file_id uuid, direction integer) returns void
 language plpgsql security definer set search_path = '' as $$
 declare
   source_pos bigint;
   target_pos bigint;
 begin
-  if not public.portfolio_owner() or direction is null or direction not in (-1,1) then
+  if not portfolio_private.portfolio_owner() or direction is null or direction not in (-1,1) then
     raise exception 'Invalid move';
   end if;
   lock table public.project_files in share row exclusive mode;
@@ -66,24 +68,42 @@ begin
     set position = case position when source_pos then target_pos else source_pos end
     where position in (source_pos, target_pos);
 end $$;
-revoke all on function public.move_project(uuid, integer) from public, anon;
-grant execute on function public.move_project(uuid, integer) to authenticated;
+revoke all on function portfolio_private.move_project(uuid, integer) from public, anon;
+grant execute on function portfolio_private.move_project(uuid, integer) to authenticated;
+
+-- Only invoker entry points are exposed to PostgREST.
+create function public.portfolio_owner() returns boolean
+language sql stable security invoker set search_path = '' as $$
+  select portfolio_private.portfolio_owner()
+$$;
+create function public.published_projects() returns setof jsonb
+language sql stable security invoker set search_path = '' as $$
+  select * from portfolio_private.published_projects()
+$$;
+create function public.move_project(file_id uuid, direction integer) returns void
+language sql security invoker set search_path = '' as $$
+  select portfolio_private.move_project(file_id, direction)
+$$;
+revoke all on function public.portfolio_owner(), public.move_project(uuid, integer) from public, anon;
+grant execute on function public.portfolio_owner(), public.move_project(uuid, integer) to authenticated;
+revoke all on function public.published_projects() from public;
+grant execute on function public.published_projects() to anon, authenticated;
 
 insert into storage.buckets(id, name, public, file_size_limit, allowed_mime_types)
 values ('project-files', 'project-files', false, 8388608, array['image/webp','video/mp4','text/vtt']);
 
 -- Immutable object names. Replacing or removing a block never deletes shared media.
 create policy "Owner uploads project files" on storage.objects for insert to authenticated
-  with check (bucket_id = 'project-files' and (select public.portfolio_owner()));
+  with check (bucket_id = 'project-files' and (select portfolio_private.portfolio_owner()));
 create policy "Owner reads project files" on storage.objects for select to authenticated
-  using (bucket_id = 'project-files' and (select public.portfolio_owner()));
+  using (bucket_id = 'project-files' and (select portfolio_private.portfolio_owner()));
 
-create function public.published_asset(object_name text) returns boolean
+create function portfolio_private.published_asset(object_name text) returns boolean
 language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.project_files where live->'assets' ? object_name)
 $$;
-revoke all on function public.published_asset(text) from public;
-grant execute on function public.published_asset(text) to anon, authenticated;
+revoke all on function portfolio_private.published_asset(text) from public;
+grant execute on function portfolio_private.published_asset(text) to anon, authenticated;
 create policy "Read only current publication media" on storage.objects for select to anon, authenticated
-  using (bucket_id = 'project-files' and public.published_asset(name));
+  using (bucket_id = 'project-files' and portfolio_private.published_asset(name));
 commit;
