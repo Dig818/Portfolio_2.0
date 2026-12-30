@@ -312,3 +312,7 @@ The owner edits identity separately from homepage copy. Both share the public pa
 ### Stage 6.7 — Credentials and search appearance
 
 Keep education and certificates in the About disclosure. The owner can reorder each group, attach approved PDFs and preview the disclosure open. Settings separates private account actions from the public search and sharing preview. Keep the full name in the heading, title and Person structured data. Vercel testing precedes the custom-domain launch. Follow the indexing checklist in CMS.md.
+
+### Backstage portrait refinement
+
+The public pass and editor proof share one front layout. Use a 4:5 portrait beside the DK monogram, access label, location and availability stamp. Show the whole photo within the frame even for other aspect ratios. Keep the full-width name, role, perforated stub and existing hanging geometry.

@@ -1,16 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { PassFront } from "./pass-front";
 import type { Site } from "./site/model";
-import { profileURL } from "./site/paths";
 import { suspendPass } from "./pass-motion";
 
 export function InteractivePass({site:{profile,homepage},preview}:{site:Site;preview:boolean}) {
   const contactEmail = profile.email;
   const passContent = {
     ...homepage, name:profile.first+" "+profile.last, role:homepage.passRole || profile.role,
-    location:profile.locationCode, availability:profile.availability,
     tools:homepage.passTools.map(name=>name==="Tailwind CSS"?"Tailwind":name),
   };
   const assembly = useRef<HTMLDivElement>(null);
@@ -63,15 +61,7 @@ export function InteractivePass({site:{profile,homepage},preview}:{site:Site;pre
             aria-describedby="pass-description" />
           <span className="pass-foil">
             <span className="pass-rotor" data-back={back}>
-              <span className="pass-card pass-front" aria-hidden="true">
-                <span className="pass-slot" />
-                <span className="pass-identity"><span className="pass-brand" />{homepage.passTitle}</span>
-                <span className="pass-portrait">{profile.portrait && <Image alt="" unoptimized width={540} height={190} src={profileURL(profile.portrait,preview)} />}</span>
-                <span className="pass-name" style={{fontSize:Math.min(10.6,180/passContent.name.length)+"cqw"}}>{passContent.name}</span>
-                <span className="pass-role" style={{fontSize:Math.min(5.6,145/passContent.role.length)+"cqw"}}>{passContent.role}</span>
-                <span className="pass-meta">{passContent.location}{passContent.availability && <span className="booking">{passContent.availability}</span>}</span>
-                <span className="pass-stub"><span className="pass-barcode" />No. {passContent.serial}</span>
-              </span>
+              <PassFront profile={profile} homepage={homepage} preview={preview} />
               <span className="pass-card pass-back" inert={!back}>
                 <span className="pass-slot" />
                 <span className="pass-identity"><span className="pass-brand" />{passContent.year}</span>
@@ -95,7 +85,7 @@ export function InteractivePass({site:{profile,homepage},preview}:{site:Site;pre
         </div>
         <span className="sr-only" id="pass-description" aria-live="polite">
           {back ? [passContent.focus, passContent.tools.join(", "), passContent.year].join(". ")
-            : [passContent.name, passContent.role, profile.location, passContent.availability, homepage.passTitle].join(". ")}
+            : [passContent.name, passContent.role, profile.location, profile.availability, homepage.passTitle].join(". ")}
         </span>
       </div>
     </div>

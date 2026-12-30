@@ -3,7 +3,7 @@
 }
 
 /* Shared ink and paper keep both ticket faces and the inverted contact imprint in sync. */
-.pass-stage {
+:is(.pass-stage, .pass-proof) {
   --pass-paper: var(--palette-accent);
   --pass-ink: var(--palette-on-accent);
   --pass-portrait: var(--palette-media-slot);
@@ -16,12 +16,12 @@
   --woven-mark: var(--palette-muted);
 }
 
-[data-theme="monochrome"] .pass-stage {
+[data-theme="monochrome"] :is(.pass-stage, .pass-proof) {
   --pass-paper: #292825;
   --pass-ink: var(--palette-ink);
   --pass-glint: #55534d;
 }
-[data-theme="backstage"] .pass-stage {
+[data-theme="backstage"] :is(.pass-stage, .pass-proof) {
   --pass-ink: #251827;
   --pass-portrait: #dbd4cc;
   --pass-rule: #812d24;
@@ -383,10 +383,25 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   text-transform: uppercase;
 }
 .pass-brand::before { width: 17cqw; }
+.pass-register {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 44cqw;
+  gap:4cqw;
+  margin-bottom:5cqw;
+}
+.pass-register .pass-brand::before { width:24cqw; }
+.pass-register .pass-meta {
+  flex-direction:column;
+  align-items:flex-start;
+  font-size:4.25cqw;
+  line-height:1.12;
+  overflow-wrap:anywhere;
+}
+.pass-access { font-weight:700; letter-spacing:.03em; }
 .pass-portrait {
-  display: block;
-  height: 30cqw;
-  margin: 3cqw 0;
+  display:block;
+  width:44cqw;
+  height:55cqw;
   background-color: var(--pass-portrait);
   background-image: radial-gradient(color-mix(in srgb, var(--pass-ink) 20%, transparent) .6px, transparent .9px);
   background-size: 3px 3px;
@@ -394,15 +409,15 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
 }
 .pass-name { font: 10.6cqw/1.17 var(--font-display); text-transform: uppercase; }
 .pass-role { font-size: 5.6cqw; font-weight: 600; letter-spacing: -.025em; }
-.pass-meta { margin-top: 4cqw; font-size: 4.25cqw; }
-.pass-portrait img { width:100%; height:100%; object-fit:cover; border-radius:inherit; pointer-events:none; }
+.pass-portrait:has(img) { background-image:none; }
+.pass-portrait img { width:100%; height:100%; object-fit:contain; border-radius:inherit; pointer-events:none; }
 .pass-meta .booking {
-  display:inline-flex; align-items:center; gap:1.6cqw;
-  transform:rotate(-3deg); padding:1.3cqw 2cqw;
+  display:inline-flex; align-items:center; gap:1cqw; white-space:nowrap;
+  transform:rotate(-3deg); padding:1.3cqw 1.25cqw;
   border:1px solid; font-size:4cqw; font-weight:700;
 }
-.booking::before {
-  content:""; width:6cqw; height:4cqw;
+.pass-meta .booking::before {
+  content:""; width:5cqw; height:4cqw;
   background:repeating-linear-gradient(110deg,currentColor 0 1cqw,transparent 1cqw 2cqw);
 }
 .pass-stub {

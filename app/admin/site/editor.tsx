@@ -1,5 +1,6 @@
 "use client";
 
+import { PassFront } from "../../pass-front";
 import Image from "next/image";
 import { useState } from "react";
 import { targets, toolNames, type Area, type Site, type Credential } from "../../site/model";
@@ -129,12 +130,7 @@ export function SiteEditor({area,initial,version:revision,published}:{
         <h2>{settings.title}</h2><p>{settings.description}</p>
         {settings.image && <Image unoptimized src={profileURL(settings.image,true)} width={1200} height={630} alt="Sharing image"/>}
       </aside>:<aside className="pass-proof" aria-label="Pass proof">
-        <div><b className="pass-brand" />{h.passTitle}</div>
-        <div className="proof-image">{p.portrait && <Image unoptimized src={profileURL(p.portrait,true)} alt="" width={600} height={215}/>}</div>
-        <strong>{p.first} {p.last}</strong>
-        <p>{h.passRole || p.role}</p>
-        <div>{p.locationCode}{p.availability && <span>{p.availability}</span>}</div>
-        <div><i aria-hidden="true"/>No. {h.serial}</div>
+        <PassFront profile={p} homepage={h} preview />
       </aside>}
       <fieldset className="editor-body" disabled={busy}>
         {area==="credentials"?<>
@@ -183,7 +179,7 @@ export function SiteEditor({area,initial,version:revision,published}:{
           </section>
           <section className="story"><h2>Portrait & CV</h2>
             <p>Up to 4 MB each. Files stay private until you publish this profile.</p>
-            {file("portrait","Portrait · JPEG, PNG or WebP")}{file("cv","CV · PDF")}
+            {file("portrait","Portrait · 4:5 recommended · JPEG, PNG or WebP")}{file("cv","CV · PDF")}
           </section>
           <section className="story"><h2>Biography</h2>
             {field("intro","Introduction",true)}{field("story","Behind the screen",true)}
