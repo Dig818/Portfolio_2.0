@@ -2,11 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { requireOwner } from "../owner";
-import { homeSchema, profileSchema, type Area } from "../../site/model";
+import { areas, type Area } from "../../site/model";
 
 export async function saveContent(area:Area, version:number, action:"save"|"publish", input?:unknown) {
   const client = await requireOwner(true);
-  if ((area!=="profile" && area!=="homepage") || !Number.isSafeInteger(version) || version<0 ||
+  if ((typeof area!=="string" || !Object.hasOwn(areas,area)) || !Number.isSafeInteger(version) || version<0 ||
       (action!=="publish" && action!=="save")) return {error:"Invalid editor request."};
 
   const table = client.from("site_content");
@@ -16,17 +16,28 @@ export async function saveContent(area:Area, version:number, action:"save"|"publ
     if (error || !data) return stale;
     input = data.draft;
   }
-  const result = (area==="profile"?profileSchema:homeSchema).safeParse(input);
+  const result = areas[area].safeParse(input);
   if (!result.success) {
     const issue = result.error.issues[0];
+    const [group,index,key]=issue.path;
+    if (group==="entries" && typeof index==="number" && input && typeof input==="object" &&
+        "entries" in input && Array.isArray(input.entries)) {
+      const kind=input.entries[index]?.kind;
+      const position=input.entries.slice(0,index+1).filter(row=>row?.kind===kind).length;
+      const label=kind==="education"?"Education":"Certificate";
+      const field=key==="url"?"Enter a valid HTTPS verification link.":
+        key==="title"?"Check the title.":key==="issuer"?"Check the institution or issuer.":issue.message;
+      return {error:label+" "+position+" — "+field};
+    }
     return {error:[issue.path.join(" / "),issue.message].filter(Boolean).join(" — ")};
   }
   const content = result.data;
-  if ("portrait" in content) {
-    for (const name of [content.portrait,content.cv].filter(Boolean)) {
-      const {data,error} = await client.storage.from("profile-assets").info(name);
-      if (error || !data) return {error:"Could not verify your portrait or CV. Upload it again or remove it."};
-    }
+  const files = "portrait" in content ? [content.portrait,content.cv] :
+    "entries" in content ? content.entries.map(row=>row.document) :
+    "image" in content ? [content.image] : [];
+  for (const name of new Set(files.filter(Boolean))) {
+    const {data,error} = await client.storage.from("profile-assets").info(name);
+    if (error || !data) return {error:"Could not verify an attached file. Upload it again or remove it."};
   }
   const mutation = version === 0
     ? table.insert({area,draft:content})
@@ -37,7 +48,7 @@ export async function saveContent(area:Area, version:number, action:"save"|"publ
   if (error) return {error:"Unable to save. Check your connection and try again."};
   revalidatePath("/admin/"+area);
   if (action==="publish") {
-    revalidatePath("/");
+    revalidatePath("/", "layout");
     revalidatePath("/admin");
   }
   return {version:version+1, content};

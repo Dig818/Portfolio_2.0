@@ -25,7 +25,7 @@ export async function proxy(request: NextRequest) {
   response.headers.set("Cache-Control", "private, no-store, max-age=0");
   response.headers.set("X-Robots-Tag", "noindex, nofollow");
   response.headers.set("Referrer-Policy", "no-referrer");
-  const preview = /^\/admin\/(profile|homepage)\/preview$/.test(request.nextUrl.pathname) || /^\/admin\/project-files\/[a-f0-9-]+\/preview$/.test(request.nextUrl.pathname);
+  const preview = /^\/admin\/(profile|homepage|credentials|settings)\/preview$/.test(request.nextUrl.pathname) || /^\/admin\/project-files\/[a-f0-9-]+\/preview$/.test(request.nextUrl.pathname);
   response.headers.set("X-Frame-Options", preview ? "SAMEORIGIN" : "DENY");
   return response;
 }

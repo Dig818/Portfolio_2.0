@@ -5,7 +5,12 @@ import { Cover, FileHeader } from "./artwork";
 import { DirectoryList } from "./directory-list";
 import "./projects.css";
 
-export const metadata = { title: "Project Files | Digdarshan Khadka" };
+import { pageMetadata } from "../site/seo";
+
+export async function generateMetadata() {
+  const projects=await published();
+  return pageMetadata("/projects","Project Files",projects.slice(0,3).map(p=>p.title).join(" · "),!projects.length);
+}
 
 export default async function ProjectFiles() {
   const projects = (await published()).map((doc, i) => projectCard(doc, i));

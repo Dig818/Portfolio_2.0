@@ -2,7 +2,22 @@
 
 ## Stage 6.1 — Approved scope
 
-One owner manages the public portfolio without a redeploy. This is the implementation brief for Stage 6. It supersedes the broader Stage 3 prototypes. Stages 6.2–6.3 added owner authentication. Stage 6.4 added the dashboard. Stage 6.5 connects projects to Supabase. Stage 6.6 connects Profile and Homepage. Credentials and Settings remain read-only until Stage 6.7.
+One owner manages the public portfolio without a redeploy. This is the implementation brief for Stage 6. It supersedes the broader Stage 3 prototypes. Stages 6.2–6.3 added owner authentication. Stage 6.4 added the dashboard. Stage 6.5 connects projects to Supabase. Stage 6.6 connects Profile and Homepage. Stage 6.7 connects Credentials and Settings.
+
+## Stage 6.7 — Credentials and Settings
+
+Migration `20261230045912_credentials_settings.sql` is applied to the development project. It extends the existing owner-only editor documents and published-file policy. No content is seeded. The existing degree is the starting copy.
+
+- Under **Credentials**, edit education and certificates in display order. Each entry needs a title and institution or issuer. Dates, HTTPS verification links and PDF documents up to 4 MB are optional. Remove an entry and publish to withdraw it. Empty groups disappear. An empty publication hides the disclosure. Check PDFs for personal details before publishing.
+- Under **Settings**, save and preview the homepage title, description and optional sharing image. Upload JPEG, PNG or WebP up to 4 MB. The server crops to 1200 × 630. Project pages use their own titles and teasers. Public pages inherit the published sharing image.
+- **Private account** uses the existing owner-only password change flow and signs out after a password change. For a new authenticator, verify a fresh code from the old app, pair the new app and verify its code before retiring the previous device. Keep both until success. These actions never become site content.
+
+### Vercel test and domain launch
+
+1. Finish Stage 6.8 before deployment. Use a protected Vercel preview with development Supabase variables. Keep `ENABLE_INDEXING=false`. Noindex does not restrict access. Do not submit the Vercel URL to Google.
+2. Review mobile and desktop, sign-in and recovery, approved content, the sharing crop and published projects. Link to the final domain from LinkedIn and GitHub when live.
+3. At launch verify the production database and environment, connect `digdarshankhadka.com.np` with HTTPS, redirect the www alias to the apex, and set `ENABLE_INDEXING=true` only for production. Redeploy for the environment change. Only the exact domain can opt in. Subsequent content publication needs no deployment.
+4. Check the public HTML for canonical URLs and removal of noindex. Check /robots.txt and /sitemap.xml on the domain. The sitemap lists only the homepage and published project routes. Verify the domain via DNS in Google Search Console, submit the sitemap, inspect the homepage and request indexing. Track impressions and clicks for both name queries. No ranking is guaranteed.
 
 ## Stage 6.4 — Dashboard and navigation
 

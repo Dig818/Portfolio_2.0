@@ -19,7 +19,7 @@ export default async function Login({ searchParams }: { searchParams: Query }) {
   return <>
     {!owner && query.expired && <p role="status">Sign in to continue. Your session may have expired.</p>}
     {!owner && query.changed && <p role="status">Password changed. Sign in again.</p>}
-    <LoginForm key={mode} mode={mode} reset={reset} />
+    <LoginForm factors={owner?.factors.filter(f=>f.factor_type==="totp" && f.status==="verified").map(f=>({id:f.id,label:f.friendly_name || "Original app"})) ?? []} key={mode} mode={mode} reset={reset} />
     {owner ? <form action={logout}><button className="owner-link">Sign out</button></form>
       : mode === "login" ? <Link className="owner-link" href="/admin/login?step=send">Forgot password?</Link>
       : <Link className="owner-link" href="/admin/login">Back to sign in</Link>}

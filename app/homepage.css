@@ -409,3 +409,7 @@ body { isolation: isolate; color: var(--palette-muted); }
 .reel .file-card:only-child { width: min(100%, 62rem); margin-inline: auto; }
 .file-caption > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .file-caption > span:last-child { flex-shrink: 0; }
+.bio .credentials h3 { margin-block:1.2rem .5rem; font:500 .85rem var(--font-mono); text-transform:uppercase; }
+.credentials article { border-top:1px solid var(--palette-line); padding:1rem 0; }
+.credentials article h4 { font-weight:600; }
+.credentials article a { display:inline-flex; align-items:center; min-height:44px; margin-right:1rem; text-decoration:underline; }

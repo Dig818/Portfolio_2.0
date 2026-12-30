@@ -7,7 +7,7 @@ export function useDraftGuard(dirty:boolean) {
     if (!dirty) return;
     function warn(e:BeforeUnloadEvent){ e.preventDefault(); e.returnValue = true; }
     function leave(e:MouseEvent){
-      if ((e.target as HTMLElement).closest('a[href]:not([target])') && !confirm("Discard your unsaved changes?")) e.preventDefault();
+      if ((e.target as HTMLElement).closest('a[href]:not([target]):not([href^="#"])') && !confirm("Discard your unsaved changes?")) e.preventDefault();
     }
     window.addEventListener("beforeunload",warn);
     document.addEventListener("click",leave,true);

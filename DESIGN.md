@@ -308,3 +308,7 @@ Adapt the [file register](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?n
 ### Stage 6.6 — Profile and Homepage
 
 The owner edits identity separately from homepage copy. Both share the public page renderer for saved previews. Keep the backstage pass recognizable with an angled ink stamp and three diagonal cuts in place of the status dot. “Taking briefs” is editable in Profile. Empty availability removes the imprint. Dashboard counts explain why Work is hidden before the first project goes live.
+
+### Stage 6.7 — Credentials and search appearance
+
+Keep education and certificates in the About disclosure. The owner can reorder each group, attach approved PDFs and preview the disclosure open. Settings separates private account actions from the public search and sharing preview. Keep the full name in the heading, title and Person structured data. Vercel testing precedes the custom-domain launch. Follow the indexing checklist in CMS.md.

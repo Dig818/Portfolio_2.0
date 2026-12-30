@@ -26,6 +26,7 @@ test("project publishing, ordering and storage policies on PostgreSQL", async t 
   `);
   await db.exec(await readFile(new URL("../supabase/migrations/20261229174200_project_files.sql",import.meta.url),"utf8"));
   await db.exec(await readFile(new URL("../supabase/migrations/20261230041521_site_content.sql",import.meta.url),"utf8"));
+  await db.exec(await readFile(new URL("../supabase/migrations/20261230045912_credentials_settings.sql",import.meta.url),"utf8"));
   await db.exec(`insert into portfolio_private.owner(user_id) values ('${owner}')`);
   const as = (id,level="aal2") => db.exec(`reset role;set test.uid='${id}';set test.aal='${level}';set role authenticated`);
   const anon = () => db.exec("reset role; set role anon");
@@ -107,4 +108,21 @@ test("project publishing, ordering and storage policies on PostgreSQL", async t 
   await anon();
   assert.deepEqual(await files(),["draft"]);
   assert.equal((await site()).homepage.statement,"private");
+  await as(owner);
+  await db.exec(`insert into site_content(area,draft) values
+    ('credentials','{"entries":[{"document":"degree"}]}'),('settings','{"image":"social"}');
+    insert into storage.objects values ('degree','profile-assets'),('social','profile-assets')`);
+  await anon();
+  assert.deepEqual(await files(),["draft"]);
+  await as(owner);
+  await db.exec("update site_content set live=draft where area='credentials'");
+  await anon();
+  assert.deepEqual(await files(),["degree","draft"]);
+  assert.equal((await site()).settings,undefined);
+  await as(owner);
+  await db.exec(`update site_content set live=draft where area='settings';
+    update site_content set live='{"entries":[]}' where area='credentials'`);
+  await anon();
+  assert.deepEqual(await files(),["draft","social"]);
+  assert.deepEqual((await site()).credentials.entries,[]);
 });

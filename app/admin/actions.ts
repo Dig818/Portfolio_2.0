@@ -23,6 +23,35 @@ export async function logout() {
   redirect("/admin/login");
 }
 
+export async function rotateAuthenticator(form:FormData):Promise<Feedback & {message?:string}> {
+  const client=await requireOwner(true);
+  const owner=await ownerState(client);
+  const code=String(form.get("code")??"");
+  const id=String(form.get("factor")??"");
+  const failure={error:"Check the authenticator code and try again."};
+  if (!owner?.authorized || !/^\d{6}$/.test(code)) return failure;
+  if (limited("factor",8)) return {error:"Wait one minute before trying another code."};
+  const mfa=client.auth.mfa;
+  const factors=owner.factors.filter(f=>f.factor_type==="totp");
+  const old=factors.find(f=>f.status==="verified");
+  if (!old) return failure;
+  if (!id) {
+    if ((await mfa.challengeAndVerify({factorId:old.id,code})).error) return failure;
+    for (const factor of factors.filter(f=>f.status==="unverified")) {
+      await mfa.unenroll({factorId:factor.id});
+    }
+    const {data,error}=await mfa.enroll({factorType:"totp",issuer:"DK Portfolio",friendlyName:"Portfolio "+Date.now()});
+    if (error) return {error:"Could not pair a new app. Your existing authenticator still works."};
+    const svg=data.totp.qr_code.slice(data.totp.qr_code.indexOf(",")+1);
+    return {setup:{id:data.id,qr:"data:image/svg+xml,"+encodeURIComponent(svg),secret:data.totp.secret}};
+  }
+  if (!factors.some(f=>f.status==="unverified" && f.id===id) ||
+      (await mfa.challengeAndVerify({factorId:id,code})).error) return failure;
+  // Never retire an existing factor until the new device has proved possession.
+  const {error}=await mfa.unenroll({factorId:old.id});
+  return {message:error?"New app verified. The previous app is still paired. Keep both until you review your factors.":"Authenticator replaced. Use the new app next time you sign in."};
+}
+
 export async function authenticate(form: FormData): Promise<Feedback> {
   const field = (key: string) => String(form.get(key) ?? "");
   const action = field("action");
@@ -85,7 +114,7 @@ export async function authenticate(form: FormData): Promise<Feedback> {
 
   if (action === "verify") {
     const factor = owner.factors.find(f => f.factor_type === "totp" &&
-      (owner.enrolled ? f.status === "verified" : f.id === field("factor")));
+      (owner.enrolled ? f.status === "verified" && (!field("factor") || f.id===field("factor")) : f.id === field("factor")));
     if (!factor || !/^\d{6}$/.test(token)) return failure;
     const { error } = await auth.mfa.challengeAndVerify({ factorId: factor.id, code: token });
     if (error) return failure;

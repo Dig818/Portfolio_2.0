@@ -35,3 +35,14 @@
   .copy-desk .editor-body { grid-area:auto; }
   .pass-proof { width:min(75%,15rem); margin:0 auto; position:static; padding:1rem; }
 }
+.register-proof { position:sticky; top:6rem; border-top:2px solid var(--palette-accent); padding-block:1rem; overflow-wrap:anywhere; max-height:70svh; overflow:auto; }
+.register-proof small { font-family:var(--font-mono); text-transform:uppercase; }
+.register-proof h2 { margin-block:.75rem; font-size:1.45rem; line-height:1.15; }
+.register-proof img { margin-top:1rem; }
+.register-proof a { display:block; border-top:var(--desk-line); padding-block:.8rem; }
+.copy-desk .cut h3 { scroll-margin-top:6rem; }
+.owner-settings { max-width:62rem; margin:0 auto 2rem; }
+.owner-settings summary { padding:1rem 0; min-height:44px; cursor:pointer; }
+.owner-settings details { border-block:var(--desk-line); margin-top:1rem; }
+.owner-settings form { max-width:28rem; padding:1rem 0; }
+@media(max-width:960px){.register-proof { position:static; max-height:none; }}

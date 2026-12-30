@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { profile as education } from "./content";
 import type { Site } from "./site/model";
 import { profileURL } from "./site/paths";
 
@@ -28,7 +27,7 @@ export function ToolStrip({ tools }: { tools: { name: string; path: string }[] }
   </div>;
 }
 
-function Contact({site:{profile,homepage:h},preview}:PageProps) {
+function Contact({site:{profile,homepage:h,credentials},preview}:PageProps) {
   const [time, setTime] = useState("");
   const [status, setStatus] = useState("");
   useEffect(() => {
@@ -51,10 +50,20 @@ function Contact({site:{profile,homepage:h},preview}:PageProps) {
     <div className="bio" data-arrival="">
       <h2>{h.aboutTitle}</h2>
       <div><p data-follow="">{profile.intro}</p>{profile.story && <p data-follow="">{profile.story}</p>}
-        <details><summary>Education & certificates</summary>
-          <p>{education.qualification}<br />{education.college}</p>
-          <p>Certificates coming soon.</p>
-        </details>
+        {!!credentials.entries.length && <details open={preview}><summary>Education & certificates</summary>
+          {(["education","certificate"] as const).map(kind=>{
+            const rows=credentials.entries.filter(row=>row.kind===kind);
+            return rows.length>0 && <div className="credentials" key={kind}>
+              <h3>{kind==="education"?"Education":"Certificates"}</h3>
+              {rows.map(row=><article key={row.id}>
+                <h4>{row.title}</h4><span>{row.issuer}</span>
+                {row.date && <time dateTime={row.date}> · {row.date}</time>}
+                <div>{row.url && <a href={row.url}>Verify ↗</a>}
+                  {row.document && <a download href={profileURL(row.document,preview)}>Download PDF ↓</a>}</div>
+              </article>)}
+            </div>;
+          })}
+        </details>}
       </div>
     </div>
     <footer>

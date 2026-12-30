@@ -13,7 +13,7 @@ const screens = {
   password: ["New password", "Save password"],
 };
 
-export function LoginForm({ mode, reset }: { mode: keyof typeof screens; reset: boolean }) {
+export function LoginForm({ mode, reset, factors }: { factors:{id:string;label:string}[]; mode: keyof typeof screens; reset: boolean }) {
   const [setup, setSetup] = useState<Feedback["setup"]>();
   const [state, submit, pending] = useActionState<Feedback, FormData>(async (_, form) => {
     const result = await authenticate(form);
@@ -33,6 +33,9 @@ export function LoginForm({ mode, reset }: { mode: keyof typeof screens; reset: 
     <form action={submit}>
       <input type="hidden" name="action" value={action} />
       {reset && <input type="hidden" name="reset" value="1" />}
+      {mode==="verify" && factors.length>1 && <label>Authenticator<select name="factor">
+        {factors.map(f=><option key={f.id} value={f.id}>{f.label}</option>)}
+      </select></label>}
       {setup && <input type="hidden" name="factor" value={setup.id} />}
       {["login","send","recover"].includes(mode) &&
         <label>Email<input type="email" name="email" autoComplete="username" required maxLength={254} /></label>}

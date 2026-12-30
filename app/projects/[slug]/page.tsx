@@ -1,3 +1,4 @@
+import { pageMetadata } from "../../site/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { published } from "../published";
@@ -18,7 +19,7 @@ async function getProject({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const { project } = await getProject(props);
-  return { title: project.title + " | Digdarshan Khadka", description: project.teaser };
+  return pageMetadata("/projects/"+project.slug,project.title,project.teaser);
 }
 
 export default async function CaseStudy(props: Props) {

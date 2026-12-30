@@ -32,7 +32,7 @@ export async function Home({site, preview=false}: {site:Site; preview?:boolean})
           <div className="hero-copy">
             <h1 id="hero-title" className="hero-title" aria-label={profile.first+" "+profile.last}>
               {[profile.first,profile.last].map((name,index)=>
-                <span key={index} style={{fontSize:Math.min(1,10/longest)+"em"}}><i>{name}</i></span> )}
+                <span key={index} style={{fontSize:Math.min(1,10/longest)+"em"}}><i>{name}</i>{index===0?" ":null}</span> )}
             </h1>
             <p className="hero-role">{profile.role}</p>
             <p className="hero-location">{profile.location}</p>

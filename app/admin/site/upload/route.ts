@@ -17,20 +17,22 @@ export async function POST(request: Request) {
     const file = form.get("file");
     if (!(file instanceof File) || !file.size || file.size > limit) return fail("Choose a file up to 4 MB.");
     const input = Buffer.from(await file.arrayBuffer());
-    const pdf = form.get("field")==="cv";
+    const field=form.get("field");
+    if (field!=="portrait" && field!=="image" && field!=="cv" && field!=="document") return fail("Unknown upload field.");
+    const pdf = field==="cv" || field==="document";
     let body:Uint8Array;
     if (pdf) {
       if (file.type !== "application/pdf" || !input.subarray(0,5).equals(Buffer.from("%PDF-")))
         return fail("Select a PDF document.");
       const doc = await PDFDocument.load(input,{throwOnInvalidObject:true});
-      if (!doc.getPageCount()) return fail("The CV needs at least one page.");
+      if (!doc.getPageCount()) return fail("The document needs at least one page.");
       body = input;
     } else {
       const image = sharp(input,{limitInputPixels:40000000});
       const {format} = await image.metadata();
       if (!["jpeg","png","webp"].includes(format) || "image/"+format !== file.type)
-        return fail("Use a JPEG, PNG or WebP portrait.");
-      body = await image.rotate().resize(1200,1200,{fit:"inside",withoutEnlargement:true}).webp({quality:88}).toBuffer();
+        return fail("Use a JPEG, PNG or WebP image.");
+      body = await image.rotate().resize(1200,field==="image"?630:1200,field==="image"?{fit:"cover"}:{fit:"inside",withoutEnlargement:true}).webp({quality:88}).toBuffer();
     }
     const name = crypto.randomUUID() + (pdf?".pdf":".webp");
     const {error} = await client.storage.from("profile-assets").upload(name,body,{

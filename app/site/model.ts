@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { disciplines, labels, passContent, profile, role, statement } from "../content";
+import { disciplines, labels, passContent, profile, role, siteMetadata, statement } from "../content";
 
 const required = (max: number) => z.string().trim().min(1, "This field is required.").max(max);
 const asset = (ext:string) => z.string().refine(value => !value ||
@@ -34,10 +34,28 @@ export const homeSchema = z.object({
 });
 export type Profile = z.infer<typeof profileSchema>;
 export type Homepage = z.infer<typeof homeSchema>;
-export type Site = {profile:Profile; homepage:Homepage};
+const entrySchema = z.object({
+  id:z.uuid(), kind:z.enum(["education","certificate"]),
+  title:required(120), issuer:required(120),
+  date:z.union([z.literal(""),z.iso.date()]),
+  url:z.union([z.literal(""),z.url({protocol:/^https$/,hostname:z.regexes.domain}).max(500)]),
+  document:asset("pdf"),
+});
+export type Credential = z.infer<typeof entrySchema>;
+export const areas = {profile:profileSchema,homepage:homeSchema,
+  credentials:z.object({entries:z.array(entrySchema).max(50).refine(
+    rows=>new Set(rows.map(row=>row.id)).size===rows.length,"Duplicate entry.")}),
+  settings:z.object({title:required(100),description:required(300),image:asset("webp")}),
+};
+export type Site = {[K in keyof typeof areas]:z.infer<(typeof areas)[K]>};
 export type Area = keyof Site;
 
 export const defaults: Site = {
+  settings:{...siteMetadata,image:""},
+  credentials:{entries:[{
+    id:"1d6f219d-9609-48a8-8262-2b91d1f34541",kind:"education",
+    title:profile.qualification,issuer:profile.college,date:"",document:"",url:"",
+  }]},
   profile: {
     first: "Digdarshan", last: "Khadka", role, location: "Kathmandu, Nepal", locationCode: passContent.location,
     zone:"Asia/Kathmandu", availability:passContent.availability, intro:profile.intro, story:profile.story,
@@ -56,5 +74,5 @@ export const defaults: Site = {
 };
 
 export function parseSite(input:unknown) {
-  return z.object({profile:profileSchema.optional(),homepage:homeSchema.optional()}).parse(input);
+  return z.object(areas).partial().parse(input);
 }
