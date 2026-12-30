@@ -1,11 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { passContent } from "./content";
-import { contactEmail } from "./contact";
+import Image from "next/image";
+import type { Site } from "./site/model";
+import { profileURL } from "./site/paths";
 import { suspendPass } from "./pass-motion";
 
-export function InteractivePass() {
+export function InteractivePass({site:{profile,homepage},preview}:{site:Site;preview:boolean}) {
+  const contactEmail = profile.email;
+  const passContent = {
+    ...homepage, name:profile.first+" "+profile.last, role:homepage.passRole || profile.role,
+    location:profile.locationCode, availability:profile.availability,
+    tools:homepage.passTools.map(name=>name==="Tailwind CSS"?"Tailwind":name),
+  };
   const assembly = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const [back, setBack] = useState(false);
@@ -58,11 +65,11 @@ export function InteractivePass() {
             <span className="pass-rotor" data-back={back}>
               <span className="pass-card pass-front" aria-hidden="true">
                 <span className="pass-slot" />
-                <span className="pass-identity"><span className="pass-brand" />All Access</span>
-                <span className="pass-portrait" />
-                <span className="pass-name">{passContent.name}</span>
-                <span className="pass-role">{passContent.role}</span>
-                <span className="pass-meta">{passContent.location}<span>{passContent.availability}</span></span>
+                <span className="pass-identity"><span className="pass-brand" />{homepage.passTitle}</span>
+                <span className="pass-portrait">{profile.portrait && <Image alt="" unoptimized width={540} height={190} src={profileURL(profile.portrait,preview)} />}</span>
+                <span className="pass-name" style={{fontSize:Math.min(10.6,180/passContent.name.length)+"cqw"}}>{passContent.name}</span>
+                <span className="pass-role" style={{fontSize:Math.min(5.6,145/passContent.role.length)+"cqw"}}>{passContent.role}</span>
+                <span className="pass-meta">{passContent.location}{passContent.availability && <span className="booking">{passContent.availability}</span>}</span>
                 <span className="pass-stub"><span className="pass-barcode" />No. {passContent.serial}</span>
               </span>
               <span className="pass-card pass-back" inert={!back}>
@@ -71,14 +78,14 @@ export function InteractivePass() {
                 <strong>Focus</strong>{passContent.focus}
                 <strong>Core stack</strong>
                 <span className="pass-tags">{passContent.tools.map(tool => <span key={tool}>{tool}</span>)}</span>
-                {feedback === contactEmail ? (
+                {contactEmail && (feedback === contactEmail ? (
                   <input className="pass-copy" aria-label="Copy manually" readOnly value={contactEmail}
                     onFocus={event => event.target.select()}
                     onClick={event => { event.stopPropagation(); event.currentTarget.select(); }} />
                 ) : <button className="pass-copy" type="button" aria-live="polite"
                   onClick={event => { event.stopPropagation(); void copyEmail(); }}>
                   {feedback || "Copy Email"}
-                </button>}
+                </button>)}
                 <span className="pass-stub">No. {passContent.serial}<span>Flip ↻</span></span>
               </span>
               <span className="pass-edge pass-edge-left" />
@@ -88,7 +95,7 @@ export function InteractivePass() {
         </div>
         <span className="sr-only" id="pass-description" aria-live="polite">
           {back ? [passContent.focus, passContent.tools.join(", "), passContent.year].join(". ")
-            : [passContent.name, passContent.role, "Kathmandu, Nepal", passContent.availability, "All access"].join(". ")}
+            : [passContent.name, passContent.role, profile.location, passContent.availability, homepage.passTitle].join(". ")}
         </span>
       </div>
     </div>

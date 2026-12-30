@@ -8,8 +8,7 @@
 .ledger a { display: grid; align-content: space-between; gap: 1rem; padding: 1.25rem; color: var(--desk-muted); }
 .ledger a + a { border-inline-start: 1px dashed var(--palette-control-border); }
 .ledger strong { color: var(--palette-ink); font-size: 2.25rem; letter-spacing: -.04em; line-height: 1.15; }
-.ledger a:last-child strong { font-size: 1.45rem; }
-.ledger a:last-child strong::before { content:""; display:inline-block; width: .5em; aspect-ratio:1; background:var(--palette-accent); border-radius:100%; margin-right:.45em; }
+.ledger a:last-child strong { width:fit-content; border-block:1px solid; text-transform:uppercase; padding:.28em .25em; transform:rotate(-2deg); font:600 1.05rem var(--font-mono); letter-spacing:.02em; }
 .desk-files small { overflow-wrap:anywhere; }
 .desk-files .file-cover, .proof-window .file-cover { transition: transform .7s cubic-bezier(.16,1,.3,1); }
 .desk-files a:hover .file-cover, .proof-window:hover .file-cover { transform:scale(1.05); }

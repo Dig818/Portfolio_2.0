@@ -2,13 +2,23 @@
 
 ## Stage 6.1 — Approved scope
 
-One owner manages the public portfolio without a redeploy. This is the implementation brief for Stage 6. It supersedes the broader Stage 3 prototypes. Stages 6.2–6.3 added owner authentication. Stage 6.4 added the dashboard. Stage 6.5 connects projects to Supabase. Profile, Homepage, Credentials and Settings still show read-only values.
+One owner manages the public portfolio without a redeploy. This is the implementation brief for Stage 6. It supersedes the broader Stage 3 prototypes. Stages 6.2–6.3 added owner authentication. Stage 6.4 added the dashboard. Stage 6.5 connects projects to Supabase. Stage 6.6 connects Profile and Homepage. Credentials and Settings remain read-only until Stage 6.7.
 
 ## Stage 6.4 — Dashboard and navigation
 
 After two-factor verification, open `/admin` for Dashboard. The other five destinations are `/admin/profile`, `/admin/homepage`, `/admin/project-files`, `/admin/credentials` and `/admin/settings`. Each page checks owner access on the server. On phones, use Open menu, then choose a destination or sign out. Escape closes the menu.
 
-Read the public identity from `app/content.ts`. View live site opens the public site in a new tab. A dash means a count is unavailable. A published project with unpublished changes counts in both totals.
+The dashboard shows the published availability stamp from Profile. View live site opens the public site in a new tab. A dash means a count is unavailable. A published project with unpublished changes counts in both totals.
+
+## Stage 6.6 — Profile and Homepage
+
+The development project has migration `20261230041521_site_content.sql` after the Project Files migration. No public records are seeded. The existing copy is the starting point for each editor.
+
+- **Profile** controls the two name lines, role, location and clock, pass location and availability stamp, portrait, biography, public email, LinkedIn and optional CV. Leave availability blank to hide the stamp. Keep at least one contact channel. Public email changes leave sign-in alone.
+- **Homepage** controls hero actions, pass details and tools, manifesto, three Craft disciplines, tool order, About and contact labels. Set the short role to override the profile role on the pass.
+- **Save draft** records one area privately. **Preview draft** uses that saved area with the other published area and published projects. Check both preview widths. **Publish** confirms and releases only the saved revision for that area. Stale saves fail if another tab changed the revision.
+- **Selected Work** and its navigation link appear once a project is published in Project Files. The hero uses Craft when Work is empty. Publishing Homepage cannot publish a project.
+- The private `profile-assets` bucket accepts processed WebP portraits and PDF CVs up to 4 MB. Only the verified owner can upload. Public downloads require a reference from the current published Profile. Replaced and unused uploads remain private. A PDF structure check does not scan for malware. Use your own trusted CV.
 
 ## Stage 6.5 — Project Files
 

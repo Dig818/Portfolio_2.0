@@ -51,6 +51,9 @@ function typography(scene: Scene) {
   const page = outgoing.parentElement!;
   const letters = Array.from(outgoing.querySelectorAll("span"));
   const glyphs = letters.filter(glyph => glyph.textContent?.toLowerCase() === "i");
+  // Edited copy may have no i. Anchor the same zoom on another upright stroke.
+  if (!glyphs.length) glyphs.push(...letters.filter(glyph=>/[lthf]/i.test(glyph.textContent ?? "")));
+  if (!glyphs.length) glyphs.push(...letters);
   // Measure in local layout coordinates, unaffected by the current scrub transform.
   const center = () => ({ x: outgoing.offsetWidth / 2, y: outgoing.offsetHeight / 2 });
   let stem: HTMLElement | undefined;

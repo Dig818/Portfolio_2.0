@@ -4,7 +4,11 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { disciplines, profile, statement } from "./content";
+import { profile as education } from "./content";
+import type { Site } from "./site/model";
+import { profileURL } from "./site/paths";
+
+type PageProps = { site:Site; preview:boolean };
 import { TransitionStage, useSectionTransition } from "./section-transition";
 import type { Project } from "./projects/data";
 import { Work, animateWork } from "./work";
@@ -24,16 +28,16 @@ export function ToolStrip({ tools }: { tools: { name: string; path: string }[] }
   </div>;
 }
 
-function Contact() {
+function Contact({site:{profile,homepage:h},preview}:PageProps) {
   const [time, setTime] = useState("");
   const [status, setStatus] = useState("");
   useEffect(() => {
-    const format = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kathmandu", timeStyle: "medium" });
+    const format = new Intl.DateTimeFormat("en-GB", { timeZone: profile.zone, timeStyle: "medium" });
     const tick = () => setTime(format.format(new Date()));
     tick();
     const timer = setInterval(tick, 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [profile.zone]);
   async function copy() {
     try {
       await navigator.clipboard.writeText(profile.email);
@@ -45,21 +49,22 @@ function Contact() {
   return <section id="about" className="chapter">
     <TransitionStage variant="T3" />
     <div className="bio" data-arrival="">
-      <h2>Behind the screen</h2>
-      <div><p data-follow="">{profile.intro}</p><p data-follow="">{profile.story}</p>
+      <h2>{h.aboutTitle}</h2>
+      <div><p data-follow="">{profile.intro}</p>{profile.story && <p data-follow="">{profile.story}</p>}
         <details><summary>Education & certificates</summary>
-          <p>{profile.qualification}<br />{profile.college}</p>
+          <p>{education.qualification}<br />{education.college}</p>
           <p>Certificates coming soon.</p>
         </details>
       </div>
     </div>
     <footer>
-      <h3>Let’s build<br />something<span>.</span></h3>
-      <div id="contact" className="email" role="group" aria-label="Contact Digdarshan" tabIndex={-1}>
-        <p>Tell me what you’re building, what you need help with and when you’d like to launch.</p>
+      <h3>{h.contactFirst}<br />{h.contactLast}<span>.</span></h3>
+      <div id="contact" className="email" role="group" aria-label={"Contact "+profile.first} tabIndex={-1}>
+        <p>{h.message}</p>
         <div className="contact-actions">
-          {profile.email && <a className="contact-primary" href={`mailto:${profile.email}?subject=Project%20inquiry`}>Email me ↗</a>}
-          <a href={profile.linkedIn}>Connect on LinkedIn ↗</a>
+          {profile.email && <a className="contact-primary" href={`mailto:${profile.email}?subject=Project%20inquiry`}>{h.emailLabel} ↗</a>}
+          {profile.linkedIn && <a href={profile.linkedIn}>{h.linkedInLabel} ↗</a>}
+          {profile.cv && <a download href={profileURL(profile.cv,preview)}>{h.cvLabel} ↓</a>}
         </div>
         {profile.email && <div className="contact-address">
           <span>{profile.email}</span>
@@ -67,14 +72,15 @@ function Contact() {
           <output>{status}</output>
         </div>}
       </div>
-      <div className="foot-line"><span>Kathmandu, Nepal · <time>{time}</time></span>
+      <div className="foot-line"><span>{profile.location} · <time>{time}</time></span>
         <a href="#intro">Back to top ↑</a>
       </div>
     </footer>
   </section>;
 }
 
-export function Portfolio({ children, projects }: { children: ReactNode; projects: Project[] }) {
+export function Portfolio({ children, projects,site,preview }: PageProps & { children: ReactNode; projects: Project[] }) {
+  const {statement,disciplines,craftTitle}=site.homepage;
   const root = useRef<HTMLDivElement>(null);
   // Register the upstream pin before measuring Work and Craft.
   useSectionTransition({from: ".statement h2", to: "#work", variant: "T4"});
@@ -115,14 +121,14 @@ export function Portfolio({ children, projects }: { children: ReactNode; project
     {projects.length > 0 && <Work projects={projects} />}
     <section id="craft" tabIndex={-1} className="chapter">
       <TransitionStage variant="T6" />
-      <h2 tabIndex={-1} data-arrival="">Craft & Stack</h2>
-      <div className="craft-grid"><div>{disciplines.map(([name, description,, tags]) =>
-        <div className="discipline" data-follow="" key={name}><h3>{name}</h3><p>{description}</p><small>{tags}</small></div>)}</div>
-        <div className="frames" aria-hidden="true">{disciplines.map(([name,, glyph, tags]) =>
-          <div key={name} className="craft-frame"><span>{glyph}</span>{tags}</div>)}</div>
+      <h2 tabIndex={-1} data-arrival="">{craftTitle}</h2>
+      <div className="craft-grid"><div>{disciplines.map(({name, description, tags},i) =>
+        <div className="discipline" data-follow="" key={i}><h3>{name}</h3><p>{description}</p><small>{tags}</small></div>)}</div>
+        <div className="frames" aria-hidden="true">{disciplines.map(({glyph, tags},i) =>
+          <div key={i} className="craft-frame"><span>{glyph}</span>{tags}</div>)}</div>
       </div>
       {children}
     </section>
-    <Contact />
+    <Contact site={site} preview={preview} />
   </div>;
 }

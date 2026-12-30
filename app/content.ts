@@ -1,14 +1,13 @@
 import { contactEmail } from "./contact";
 
-// Serializable content boundary for the future published CMS record.
+// Starting copy for areas without a publication.
 export const passContent = {
-  name: "Digdarshan Khadka",
   role: "UI/UX & Frontend Developer",
   focus: "Design Systems • Motion • Frontend",
   tools: ["Figma", "Next.js", "GSAP", "Tailwind"],
   year: 2026,
   location: "KTM • NP",
-  availability: "Open for work",
+  availability: "Taking briefs",
   serial: "002",
 };
 

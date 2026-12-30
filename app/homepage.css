@@ -1,3 +1,4 @@
+.hero-role, .hero-location, .portfolio :is(.bio,footer,.discipline,.craft-frame), .statement h2 { overflow-wrap:anywhere; }
 .hero-actions a { cursor: pointer; }
 .hero-secondary { display: inline-flex; align-items: center; }
 .section-links a { color: var(--palette-muted); transition: color 140ms; }

@@ -1,7 +1,13 @@
 import { notFound } from "next/navigation";
 import { requireOwner } from "../owner";
 import { Workspace } from "../workspace";
-import { disciplines, labels, passContent, profile, role, siteMetadata, statement } from "../../content";
+import { profile, siteMetadata } from "../../content";
+import { SiteEditor } from "../site/editor";
+import { loadSiteEditor } from "../site/record";
+import { liveSite } from "../../site/read";
+import "@fontsource-variable/outfit";
+import "../project-files/studio.css";
+import "../site/studio.css";
 
 function Details({ entries }: { entries: [string, string][] }) {
   return <dl className="desk-details">
@@ -16,21 +22,14 @@ export default async function Section({ params }: Props) {
   const { area } = await params;
   switch (area) {
     case "profile":
-      return <Workspace current="Profile" description="Public identity and contact details · Read only">
-        <Details entries={[
-          ["Name", passContent.name], ["Role", role], ["Availability", passContent.availability],
-          ["Introduction", profile.intro], ["Behind the screen", profile.story],
-          ["Public email", profile.email], ["LinkedIn", profile.linkedIn],
-        ]} />
+    case "homepage": {
+      const [row,site]=await Promise.all([loadSiteEditor(area),liveSite()]);
+      return <Workspace current={area==="profile"?"Profile":"Homepage"}
+        description={area==="profile"?"Identity, availability and contact details":"Hero, backstage pass, manifesto, craft and contact"}>
+        {row ? <SiteEditor key={area} area={area} initial={{...site,[area]:row.value}} version={row.version} published={row.published} />
+          : <p role="alert">Unable to read this draft. Check your connection and owner access.</p>}
       </Workspace>;
-    case "homepage":
-      return <Workspace current="Homepage" description="Current homepage content · Read only">
-        <Details entries={[
-          ["Hero", role], ["Backstage pass", passContent.focus],
-          ["Pass tools", passContent.tools.join(", ")], ["Technology strip", labels.join(", ")],
-          ["Manifesto", statement], ...disciplines.map(([name, description]): [string, string] => [name, description]),
-        ]} />
-      </Workspace>;
+    }
     case "credentials":
       return <Workspace current="Credentials" description="Education and certificates · Read only">
         <Details entries={[["Qualification", profile.qualification], ["Institution", profile.college],

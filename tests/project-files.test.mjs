@@ -25,6 +25,7 @@ test("project publishing, ordering and storage policies on PostgreSQL", async t 
     insert into auth.mfa_factors values ('${owner}','verified'), ('${other}','verified');
   `);
   await db.exec(await readFile(new URL("../supabase/migrations/20261229174200_project_files.sql",import.meta.url),"utf8"));
+  await db.exec(await readFile(new URL("../supabase/migrations/20261230041521_site_content.sql",import.meta.url),"utf8"));
   await db.exec(`insert into portfolio_private.owner(user_id) values ('${owner}')`);
   const as = (id,level="aal2") => db.exec(`reset role;set test.uid='${id}';set test.aal='${level}';set role authenticated`);
   const anon = () => db.exec("reset role; set role anon");
@@ -79,4 +80,31 @@ test("project publishing, ordering and storage policies on PostgreSQL", async t 
   await anon();
   assert.deepEqual(await live(),[]);
   assert.deepEqual(await media(),[]);
+  await as(owner);
+  const site = async () => (await db.query("select site_publication() as content")).rows[0].content;
+  const files = async () => (await db.query("select name from storage.objects where bucket_id='profile-assets' order by name")).rows.map(r=>r.name);
+  await db.exec(`insert into site_content(area,draft) values ('profile','{"portrait":"one","cv":"two"}'),('homepage','{"statement":"private"}');
+    insert into storage.objects values ('one','profile-assets'),('two','profile-assets'),('draft','profile-assets')`);
+  assert.deepEqual(await files(),["draft","one","two"]);
+  await anon();
+  assert.deepEqual(await files(),[]);
+  assert.deepEqual(await site(),{});
+  await assert.rejects(db.query("select draft from site_content"));
+  for (const [id,level] of [[owner,"aal1"],[other,"aal2"]]) {
+    await as(id,level);
+    assert.equal((await db.query("select * from site_content")).rows.length,0);
+    assert.deepEqual(await files(),[]);
+    await assert.rejects(db.exec("insert into storage.objects values ('x','profile-assets')"));
+  }
+  await as(owner);
+  await db.exec(`update site_content set live=draft,version=2 where area='profile';
+    update site_content set draft='{"portrait":"draft","cv":""}',version=3 where area='profile'`);
+  await anon();
+  assert.deepEqual(await files(),["one","two"]);
+  assert.deepEqual(await site(),{profile:{portrait:"one",cv:"two"}});
+  await as(owner);
+  await db.exec("update site_content set live=draft,version=4");
+  await anon();
+  assert.deepEqual(await files(),["draft"]);
+  assert.equal((await site()).homepage.statement,"private");
 });

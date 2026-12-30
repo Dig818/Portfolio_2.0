@@ -304,3 +304,7 @@ Adapt the [desktop dashboard](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTK
 
 ### Stage 6.5 — Project publishing
 Adapt the [file register](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=86-599) and [block editor](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=86-736) to the six-area workspace. The register previews the focused file using the portfolio’s ticket stock, numbered artwork and a restrained reveal. Use self-hosted Outfit for Project Files headings and Geist for controls. Show the changing cover beside the metadata, keep save and publish reachable while scrolling and keep keyboard focus on reordered blocks. Private previews share the public renderer. Published records supersede the Stage 6.4 fixtures. See [CMS.md](CMS.md) for database setup and verification.
+
+### Stage 6.6 — Profile and Homepage
+
+The owner edits identity separately from homepage copy. Both share the public page renderer for saved previews. Keep the backstage pass recognizable with an angled ink stamp and three diagonal cuts in place of the status dot. “Taking briefs” is editable in Profile. Empty availability removes the imprint. Dashboard counts explain why Work is hidden before the first project goes live.

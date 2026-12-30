@@ -12,3 +12,4 @@ CODEX-PROMPTS.md
 .env*
 !.env.example
 /.playwright-cli/
+/supabase/.temp/

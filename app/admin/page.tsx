@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { passContent } from "../content";
+import { liveSite } from "../site/read";
 import "@fontsource-variable/outfit";
 import { Ticket } from "./project-files/ticket";
 import { records } from "./project-files/records";
@@ -10,7 +10,7 @@ import "../projects/projects.css";
 import "./project-files/studio.css";
 
 export default async function Admin() {
-  const files = await records();
+  const [files,site] = await Promise.all([records(),liveSite()]);
   const live = files?.filter(row => row.live);
   const drafts = files?.filter(row => row.has_draft).sort((a,b) => b.updated_at.localeCompare(a.updated_at));
   return (
@@ -19,7 +19,7 @@ export default async function Admin() {
       <div className="ledger">
         <Link href="/admin/project-files">Published projects <strong>{live?.length ?? "—"}</strong></Link>
         <Link href="/admin/project-files">Drafts <strong>{drafts?.length ?? "—"}</strong></Link>
-        <Link href="/admin/profile">Availability <strong>{passContent.availability || "Not set"}</strong></Link>
+        <Link href="/admin/profile">Availability <strong>{site.profile.availability || "Not set"}</strong></Link>
       </div>
       <div className="desk-columns">
         <section className="desk-panel spotlight">
@@ -31,7 +31,7 @@ export default async function Admin() {
                 <span>{live.title}<small>Published · /{live.slug}</small></span><span aria-hidden>→</span>
               </Link></li>)}</ul> : <div className="empty-work">
               <Ticket />
-              <p>{live ? "Publish a project to show it here and on your homepage." : "Project storage is unavailable. Check the Supabase migration and owner access."}</p>
+              <p>{live ? "Selected Work and its navigation link are hidden until you publish your first project." : "Project storage is unavailable. Check the Supabase migration and owner access."}</p>
             </div>}
           <Link className="desk-row" href="/admin/project-files">All project files <span aria-hidden>→</span></Link>
         </section>
@@ -44,7 +44,7 @@ export default async function Admin() {
           </section>
           <section className="desk-panel">
             <h2>Shortcuts</h2>
-            <Link className="desk-row" href="/admin/homepage">Review homepage <span aria-hidden="true">→</span></Link>
+            <Link className="desk-row" href="/admin/homepage">Edit homepage <span aria-hidden="true">→</span></Link>
             <Link className="desk-row" href="/admin/credentials">Education &amp; certificates <span aria-hidden="true">→</span></Link>
           </section>
         </div>

@@ -1,0 +1,60 @@
+import { z } from "zod";
+import { disciplines, labels, passContent, profile, role, statement } from "../content";
+
+const required = (max: number) => z.string().trim().min(1, "This field is required.").max(max);
+const asset = (ext:string) => z.string().refine(value => !value ||
+  (z.uuid().safeParse(value.slice(0,36)).success && value.slice(36) === "." + ext), "Choose an uploaded file.");
+const catalog = ["HTML","CSS","JavaScript","React","Next.js","Tailwind CSS","Figma","Python","Django",
+  "GSAP","TypeScript","Supabase","PostgreSQL","Git","Vercel","Framer"] as const;
+export const toolNames: readonly string[] = catalog;
+const sequence = (max:number) => z.array(z.string().refine(name=>toolNames.includes(name),"Choose a listed tool.")).min(1).max(max)
+  .refine(items => new Set(items).size === items.length, "Select each tool only once.");
+
+export const profileSchema = z.object({
+  first: required(16), last: required(16), role: required(65), location: required(45), locationCode: required(9),
+  zone: required(64).refine(zone => {
+    try { new Intl.DateTimeFormat("en",{timeZone:zone}); return true; } catch { return false; }
+  }, "Use a valid time zone such as Asia/Kathmandu."),
+  availability: z.string().trim().max(18), intro: required(450), story: z.string().trim().max(1800),
+  email: z.union([z.literal(""),z.email().max(180)]),
+  linkedIn: z.union([z.literal(""),z.url({protocol:/^https$/,hostname:/^(www\.)?linkedin\.com$/}).max(300)]),
+  portrait: asset("webp"), cv: asset("pdf"),
+}).refine(data => !!(data.email || data.linkedIn), "Keep an email address or LinkedIn profile for Hire Me.");
+
+export const targets = ["work","craft","about","contact"] as const;
+export const homeSchema = z.object({
+  primary: required(20), primaryTarget:z.enum(targets), secondary: required(20), secondaryTarget:z.enum(targets),
+  scrollLabel: required(18), passTitle: required(18), passRole: z.string().trim().max(32),
+  focus: required(42), year: z.string().regex(/^\d{4}$/, "Use four digits."), serial: required(6),
+  tools: sequence(catalog.length), passTools: sequence(4),
+  statement: required(220), craftTitle: required(35),
+  disciplines: z.array(z.object({name:required(36), description:required(300), glyph:required(4), tags:required(90)})).length(3),
+  aboutTitle:required(40), contactFirst: required(18), contactLast:required(18), message:required(360),
+  emailLabel:required(28), linkedInLabel:required(34), cvLabel:required(28),
+});
+export type Profile = z.infer<typeof profileSchema>;
+export type Homepage = z.infer<typeof homeSchema>;
+export type Site = {profile:Profile; homepage:Homepage};
+export type Area = keyof Site;
+
+export const defaults: Site = {
+  profile: {
+    first: "Digdarshan", last: "Khadka", role, location: "Kathmandu, Nepal", locationCode: passContent.location,
+    zone:"Asia/Kathmandu", availability:passContent.availability, intro:profile.intro, story:profile.story,
+    email:profile.email, linkedIn:profile.linkedIn, portrait:"", cv:"",
+  },
+  homepage: homeSchema.parse({
+    primary:"View Work", primaryTarget:"work", secondary:"Get in Touch", secondaryTarget:"contact", scrollLabel:"Scroll",
+    passTitle:"All access", passRole:passContent.role, focus:passContent.focus, year:String(passContent.year),
+    serial:passContent.serial, passTools:passContent.tools.map(name=>name==="Tailwind"?"Tailwind CSS":name),
+    tools:labels, statement, craftTitle:"Craft & Stack",
+    disciplines:disciplines.map(([name,description,glyph,tags])=>({name,description,glyph,tags})),
+    aboutTitle:"Behind the screen", contactFirst:"Let’s build", contactLast:"something",
+    message:"Tell me what you’re building, what you need help with and when you’d like to launch.",
+    emailLabel:"Email me", linkedInLabel:"Connect on LinkedIn", cvLabel:"Download CV",
+  }),
+};
+
+export function parseSite(input:unknown) {
+  return z.object({profile:profileSchema.optional(),homepage:homeSchema.optional()}).parse(input);
+}

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { DraftPreview, useDraftGuard } from "../draft";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Cover } from "../../projects/artwork";
 import { projectCard, blank, kinds, newBlock, type Document, type Kind, type RecordRow } from "../../projects/model";
@@ -24,20 +25,7 @@ export function Editor({initial, index}: {initial:RecordRow|null; index:number})
   const [pending,setPending] = useState(false);
   const [status,setStatus] = useState(initial ? initial.has_draft ? "Draft saved" : "Published" : "New draft");
   const [error,setError] = useState("");
-  const [phone,setPhone] = useState(false);
-  const [viewing,setViewing] = useState(false);
-  const preview = useRef<HTMLDialogElement>(null);
-
-  useEffect(()=>{
-    if (!dirty) return;
-    function warn(e:BeforeUnloadEvent){ e.preventDefault(); e.returnValue = true; }
-    function leave(e:MouseEvent){
-      if ((e.target as HTMLElement).closest('a[href]:not([target])') && !confirm("Discard your unsaved changes?")) e.preventDefault();
-    }
-    window.addEventListener("beforeunload",warn);
-    document.addEventListener("click",leave,true);
-    return ()=>{window.removeEventListener("beforeunload",warn);document.removeEventListener("click",leave,true);};
-  },[dirty]);
+  useDraftGuard(dirty);
 
   function change(next:Partial<Document>, message="Unsaved changes") {
     setDraft({...draft,...next});
@@ -161,18 +149,10 @@ export function Editor({initial, index}: {initial:RecordRow|null; index:number})
     <div className="action-dock">
       {error ? <p role="alert">{error}</p> : <p role="status">{status}{dirty && " · Save to preview"}</p>}
       <div className="controls">
-        <button className="desk-link" disabled={!id || dirty || pending} onClick={()=>{setPhone(window.innerWidth < 760); setViewing(true); preview.current?.showModal();}}>Preview draft</button>
+        <DraftPreview disabled={!id || dirty || pending} src={"/admin/project-files/"+id+"/preview?v="+version} />
         <button className="desk-link" disabled={pending || (!dirty && !!id)} onClick={()=>run("save")}>Save draft</button>
         <button className="desk-link desk-primary" disabled={!id || pending || dirty} onClick={()=>run("publish")}>Publish</button>
       </div>
     </div>
-    <dialog ref={preview} className="draft-screen" onClose={()=>setViewing(false)} aria-label="Private preview" data-lenis-prevent="">
-      <div className="controls">
-        <button className="desk-link" aria-pressed={!phone} onClick={()=>setPhone(false)}>Desktop</button>
-        <button className="desk-link" aria-pressed={phone} onClick={()=>setPhone(true)}>Phone</button>
-        <button className="desk-link" onClick={()=>preview.current?.close()}>Close</button>
-      </div>
-      <div className="proof-viewport">{viewing && id && <iframe title="Saved draft" key={version} data-phone={phone} src={"/admin/project-files/"+id+"/preview?v="+version} />}</div>
-    </dialog>
   </div>;
 }

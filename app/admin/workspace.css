@@ -130,8 +130,6 @@ html:has(#admin-menu[open]) { overflow: hidden; }
 .desk-files .file-cover { width: 100%; }
 .desk-files small { display: block; font-size: .8125rem; margin-top: .25rem; }
 .desk-files li + li, .desk-row + .desk-row, .desk-details div + div { border-top: var(--desk-line); }
-.desk-status { margin: 1rem 0; display: flex; align-items: center; gap: .625rem; }
-.desk-status::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--palette-accent); }
 .desk-row { min-height: var(--control-height); }
 .desk-details div { display: grid; grid-template-columns: minmax(10rem, 25%) 1fr; gap: 1rem; }
 .desk-details dd { max-width: 65ch; font-size: 1rem; }
