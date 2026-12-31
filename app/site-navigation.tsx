@@ -6,11 +6,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { themes, themeCookieName, type Theme } from "./themes";
 
-const destinations = [
+const allLinks = [
   ["work", "Work"], ["craft", "Craft"], ["contact", "Hire Me"],
 ];
 
-function SectionLinks({ active, close }: { active: string; close?: () => void }) {
+function SectionLinks({ active, close, destinations }: { destinations: string[][]; active: string; close?: () => void }) {
   return (
     <nav aria-label="Portfolio sections">
       <ul className="section-links" style={{ "--current": destinations.findIndex(([id]) => id === active) } as React.CSSProperties}>
@@ -100,7 +100,8 @@ function ThemePicker({ theme, onChange, id, desktop = false }: {
   );
 }
 
-export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
+export function SiteNavigation({ initialTheme, hasWork }: { initialTheme: Theme; hasWork: boolean }) {
+  const destinations = hasWork ? allLinks : allLinks.slice(1);
   const [theme, setTheme] = useState(initialTheme);
   const [active, setActive] = useState("");
   const [compact, setCompact] = useState(false);
@@ -114,7 +115,7 @@ export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
     }
     ScrollTrigger.create({ start: 0, end: "max", onUpdate: update, onRefresh: update });
     update();
-  }, []);
+  }, { dependencies: [hasWork], revertOnUpdate: true });
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -199,7 +200,7 @@ export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
       <header className="top-bar" data-compact={compact}>
         <div className="nav-pill">
         <a href="#intro" className="monogram" aria-label="DK, introduction"></a>
-        <SectionLinks active={active} />
+        <SectionLinks destinations={destinations} active={active} />
         <ThemePicker id="desktop-theme" theme={theme} onChange={revealTheme} desktop />
         </div>
       </header>
@@ -219,7 +220,7 @@ export function SiteNavigation({ initialTheme }: { initialTheme: Theme }) {
           </button>
         </div>
         <div className="mobile-menu-content" data-lenis-prevent="">
-          <SectionLinks active={active} close={() => dialog.current?.close()} />
+          <SectionLinks destinations={destinations} active={active} close={() => dialog.current?.close()} />
           <ThemePicker id="mobile-theme" theme={theme} onChange={revealTheme} />
         </div>
       </dialog>

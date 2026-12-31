@@ -1,0 +1,42 @@
+.copy-layout {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(13rem,31%);
+  gap:clamp(2rem,5vw,5rem); align-items:start;
+}
+.copy-desk .editor-body { grid-area:1 / 1; }
+.copy-desk .story { grid-template-columns:minmax(0,1fr); }
+.copy-desk .input-line select {
+  background:var(--desk-panel); color:var(--palette-ink); min-height:var(--control-height);
+  border:1px solid var(--palette-control-border); border-radius:var(--control-radius); padding:0 .8rem; width:100%;
+}
+.copy-desk input[type=file]::file-selector-button { margin-right:1em; text-decoration:underline; cursor:pointer; }
+.tool-sort { display:grid; grid-template-columns:1fr repeat(3,44px); align-items:center; border-top:var(--desk-line); }
+.tool-sort button { min-height:44px; font-size:1.25rem; }
+.tool-sort button:enabled:hover { background:var(--desk-hover); }
+.pass-proof {
+  container-type:inline-size;
+  position:sticky;
+  top:6rem;
+  margin-top:1.2rem;
+  width:100%; aspect-ratio:320/393;
+  transform:rotate(3deg);
+}
+.pass-proof .pass-front { display:block; inset:0; transform:none; font-family:var(--font-sans); }
+@media(max-width:960px) {
+  .copy-layout { grid-template-columns:minmax(0,1fr); }
+  .copy-desk .editor-body { grid-area:auto; }
+  .pass-proof { width:min(75%,15rem); margin:0 auto; position:relative; top:auto; }
+}
+.register-proof { border-top:2px solid var(--palette-accent); padding-block:1rem; overflow-wrap:anywhere; }
+/* A long credential index should scroll with the page, never capture the wheel. */
+@media (min-width:961px) and (min-height:740px) {
+  .register-proof:not(:has(a)) { position:sticky; top:6rem; }
+}
+.register-proof small { font-family:var(--font-mono); text-transform:uppercase; }
+.register-proof h2 { margin-block:.75rem; font-size:1.45rem; line-height:1.15; }
+.register-proof img { margin-top:1rem; }
+.register-proof a { display:block; border-top:var(--desk-line); padding-block:.8rem; }
+.copy-desk .cut h3 { scroll-margin-top:6rem; }
+.owner-settings { max-width:62rem; margin:0 auto 2rem; }
+.owner-settings summary { padding:1rem 0; min-height:44px; cursor:pointer; }
+.owner-settings details { border-block:var(--desk-line); margin-top:1rem; }
+.owner-settings form { max-width:28rem; padding:1rem 0; }

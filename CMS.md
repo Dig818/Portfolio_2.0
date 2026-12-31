@@ -2,7 +2,82 @@
 
 ## Stage 6.1 — Approved scope
 
-One owner manages the public portfolio without a redeploy. This is the implementation brief for Stage 6. It supersedes the broader Stage 3 prototypes. The public pages still use local content. No admin routes, authentication, database or uploads are implemented at this checkpoint.
+One owner manages the public portfolio without a redeploy. This is the implementation brief for Stage 6. It supersedes the broader Stage 3 prototypes. Stages 6.2–6.3 added owner authentication. Stage 6.4 added the dashboard. Stage 6.5 connects projects to Supabase. Stage 6.6 connects Profile and Homepage. Stage 6.7 connects Credentials and Settings.
+
+## Contact inbox
+
+**Messages** is now in the owner workspace. The dashboard shows the unread count and up to three recent unread senders. Open /admin/messages for the newest 15 inquiries, older pages, read toggles and a Reply link to your mail app. Opening the list does not mark everything as read. Archive, deletion and automatic retention are outside this version. Review stored inquiries periodically.
+
+- Apply `20261231090308_contact_inbox.sql` after the site migrations. Development already has it. Set a separate high-entropy `CONTACT_SUBMISSION_KEY` per database in the server environment. Store only its lowercase SHA-256 hex digest in `portfolio_private.contact_config.key_hash` in the singleton row. Use the matching development key from the ignored local environment in any protected preview connected to that database. Never use a public environment variable for this key.
+- The form posts to `/api/contact`. The server validates the origin, request size, topic, email, name and 10–2500 character message. A hidden field screens automated submissions. Postgres rejects duplicate IDs and suppresses the same email, topic and message for five minutes. It accepts at most three messages per address and thirty total per rolling hour. Review these limits after launch. Anonymous users cannot read or write the table directly. Owner access requires MFA and only read state is editable.
+- SMTP notifications run after storage. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` and `CONTACT_FROM` (verified sender address) on the app server. Use a sending-only credential for the existing provider. Port 465 uses implicit TLS. Other ports require STARTTLS. Restart the local server after changing .env.local. Configure preview secrets separately. The app cannot read the Supabase Auth SMTP password.
+- The notification recipient is the owner address in `app/contact.ts`, independent of the public profile field. Reply-To uses the validated visitor address. “Email accepted” means the relay took the message. Check the mail provider for final delivery. Missing settings, relay failure or an interrupted notification leave the inquiry in Messages as inbox only, failed or pending. There is no automatic retry. Verify actual receipt and Reply-To with a controlled inquiry before launch.
+
+## Stage 6.8 — End-to-end review
+
+**Decision:** ready for a protected preview after review. Keep indexing off. No public launch or domain change in this stage.
+
+- Local PostgreSQL ran the three migrations with simulated Supabase identities. Tests cover anonymous reads and writes, non-owner and first-factor denials, revoked factor access, version conflicts, live ordering, draft isolation and file visibility after removing shared references. These tests run with `npm run test:projects`.
+- Local production-mode browser checks used isolated Auth, Storage and REST fixtures. A signed-out visitor, first-factor session, invalidated session and signed-out former owner could not open the 17 protected routes tested. Non-owner login failed. Verified owner pages returned private responses. The password and authenticator flows used test credentials only.
+- Editor checks covered rejected uploads, failed saves, private previews, publishing a revision of a live project, reordering, three-item homepage selection, case studies, unpublishing (404), deletion, empty lists, updated certificates, sharing metadata and Hire Me. No redeploy between changes. The server now loads the saved project revision for Publish.
+- Hosted development checks were read-only. The profile is published. There are no project rows. Work stays hidden until an approved project is published. The anonymous role could read one profile file and zero project files and could not read either draft table.
+- The reverse passed contrast and overflow checks across five themes at 375, 768, 1440 and 1920 px. Minimum measured ink contrast was 5.58:1. One local Edge production run with the hosted public feed and full motion measured desktop LCP 3.99 s, TTFB 1.85 s, CLS 0 at 1440 px and mobile LCP 2.75 s, TTFB 0.29 s, CLS 0 at 390 px. These sequential cold and warm samples are diagnostic, not field data. Recheck on Vercel with real projects.
+- Before public release, test real owner sign-in, recovery email delivery, private uploads, publication and logout in a protected preview with separate test data. Review the Supabase leaked-password protection warning. Confirm actual device scrolling, accessibility and performance on Vercel. A password or authenticator change on the real account needs the owner's deliberate action.
+
+## Stage 6.7 — Credentials and Settings
+
+Migration `20261230045912_credentials_settings.sql` is applied to the development project. It extends the existing owner-only editor documents and published-file policy. No content is seeded. The existing degree is the starting copy.
+
+- Under **Credentials**, edit education and certificates in display order. Each entry needs a title and institution or issuer. Dates, HTTPS verification links and PDF documents up to 4 MB are optional. Remove an entry and publish to withdraw it. Empty groups disappear. An empty publication hides the disclosure. Check PDFs for personal details before publishing.
+- Under **Settings**, save and preview the homepage title, description and optional sharing image. Upload JPEG, PNG or WebP up to 4 MB. The server crops to 1200 × 630. Project pages use their own titles and teasers. Public pages inherit the published sharing image.
+- **Private account** uses the existing owner-only password change flow and signs out after a password change. For a new authenticator, verify a fresh code from the old app, pair the new app and verify its code before retiring the previous device. Keep both until success. These actions never become site content.
+
+### Vercel test and domain launch
+
+1. Finish Stage 6.8 before deployment. Use a protected Vercel preview with development Supabase variables. Keep `ENABLE_INDEXING=false`. Noindex does not restrict access. Do not submit the Vercel URL to Google.
+2. Review mobile and desktop, sign-in and recovery, approved content, the sharing crop and published projects. Link to the final domain from LinkedIn and GitHub when live.
+3. At launch verify the production database and environment, connect `digdarshankhadka.com.np` with HTTPS, redirect the www alias to the apex, and set `ENABLE_INDEXING=true` only for production. Redeploy for the environment change. Only the exact domain can opt in. Subsequent content publication needs no deployment.
+4. Check the public HTML for canonical URLs and removal of noindex. Check /robots.txt and /sitemap.xml on the domain. The sitemap lists only the homepage and published project routes. Verify the domain via DNS in Google Search Console, submit the sitemap, inspect the homepage and request indexing. Track impressions and clicks for both name queries. No ranking is guaranteed.
+
+## Stage 6.4 — Dashboard and navigation
+
+After two-factor verification, open `/admin` for Dashboard. The other five destinations are `/admin/profile`, `/admin/homepage`, `/admin/project-files`, `/admin/credentials` and `/admin/settings`. Each page checks owner access on the server. On phones, use Open menu, then choose a destination or sign out. Escape closes the menu.
+
+The dashboard shows the published availability stamp from Profile. View live site opens the public site in a new tab. A dash means a count is unavailable. A published project with unpublished changes counts in both totals.
+
+## Stage 6.6 — Profile and Homepage
+
+The development project has migration `20261230041521_site_content.sql` after the Project Files migration. No public records are seeded. The existing copy is the starting point for each editor.
+
+- **Profile** controls the two name lines, role, location and clock, pass location and availability stamp, portrait, biography, public email, LinkedIn and optional CV. Leave availability blank to hide the stamp. Keep at least one contact channel. Public email changes leave sign-in alone.
+- **Homepage** controls hero actions, pass details and tools, manifesto, three Craft disciplines, tool order, About and contact labels. Set the short role to override the profile role on the pass.
+- **Save draft** records one area privately. **Preview draft** uses that saved area with the other published area and published projects. Check both preview widths. **Publish** confirms and releases only the saved revision for that area. Stale saves fail if another tab changed the revision.
+- **Selected Work** and its navigation link appear once a project is published in Project Files. The hero uses Craft when Work is empty. Publishing Homepage cannot publish a project.
+- The private `profile-assets` bucket accepts processed WebP portraits and PDF CVs up to 4 MB. Only the verified owner can upload. Public downloads require a reference from the current published Profile. Replaced and unused uploads remain private. A PDF structure check does not scan for malware. Use your own trusted CV.
+
+## Stage 6.5 — Project Files
+
+### One-time development setup
+The existing development project already has migration `20261229174200` and its owner mapping. Skip steps 1 and 2 there. The public feed and database authorization checks passed without creating public projects. The signed-in upload and publication workflow still needs a live owner session.
+
+1. For a fresh Supabase environment matching `NEXT_PUBLIC_SUPABASE_URL`, apply [the migration](supabase/migrations/20261229174200_project_files.sql) once. It creates the project table, a private owner mapping, the private project-files bucket and access policies. No content is seeded. Use a separate reviewed rollout for production.
+2. In a new query, replace the placeholder below with the existing owner's UUID from `ADMIN_USER_ID` in `.env.local`. Keep the completed query out of Git. Only one owner can be registered.
+
+```sql
+insert into portfolio_private.owner (user_id)
+values ('REPLACE_WITH_OWNER_UUID'::uuid);
+```
+
+3. Sign in with the same owner and complete two-factor authentication. Visit `/admin/project-files`. A new installation shows an empty list. If storage is unavailable, check the migration and UUID. Do not add a service key to the app.
+4. Save a draft with a title and slug. Preview it at desktop and phone widths. Confirm signed-out visitors cannot open the preview or fetch its media. Publish only approved content. Verify a follow-up draft does not change the public page. On a test project, unpublish, verify the public URL and unshared media disappear, then delete.
+
+### Behavior and limits
+- Keep `portfolio_private` outside the Data API's exposed schemas. The public functions run with the caller's privileges. Private functions isolate the owner and MFA checks, ordered moves and published-only reads. The owner mapping has row-level security and no browser-readable policy.
+- The private row holds the latest draft and a separate live snapshot. Array order sets block positions. A version check rejects stale edits. Hidden blocks are removed before publication. Saving a private change never changes the live slug. Moving a project changes public order immediately.
+- The dashboard links to the latest unfinished draft. The first three published projects supply Selected Work. With no publications, navigation skips Work, the hero links to Craft and direct unknown project URLs return 404.
+- Upload JPEG, PNG or WebP images and H.264 MP4 files up to 8 MiB locally or 4 MiB on Vercel. The Vercel build reserves multipart overhead under the [default function request limit](https://vercel.com/docs/functions/limitations). Images become WebP up to 2400 px. Use English WebVTT captions up to 256,000 bytes. The editor supports up to 80 blocks, 24 items per collection and 60 distinct files per project. Check hosting request limits before deployment.
+- Storage uses unique, immutable filenames. Removing a block or deleting a project revokes public access to media without another live reference. Files remain private in storage. Before any manual cleanup, check both draft and live references, including shared files. No automatic purge runs.
+- Run `npm run test:projects` for document validation and isolated PostgreSQL tests. The tests stub Supabase identities and storage tables. They do not replace testing with the hosted account, real media and a signed-out browser.
 
 ## Six navigation items
 
@@ -21,7 +96,7 @@ Sign-in, recovery, previews and editors sit outside the primary menu. Show avail
 
 - Use a stable project ID and a unique slug for `/projects/[slug]`. Reordering changes the displayed number without changing the link. Keep title, teaser, optional short teaser, discipline, year, summary, cover, alt text, role, timeline, team and tools in project details.
 - Use the first three published projects in display order for Selected Work. List all published projects at `/projects`. More Work uses the same order and excludes the current project. Never fill empty slots with drafts. Hide empty lists and their entry points.
-- Render the existing numbered ticket if a published project lacks a cover. The local fixtures in `app/projects/data.ts` and `app/projects/[slug]/page.tsx` are examples only. Never publish placeholder copy or invented results.
+- Render the existing numbered ticket if a published project lacks a cover. Never publish placeholder copy or invented results.
 - Keep the current five narrative headings as a suggested starting structure. The owner can combine the six block types below in any order. Each block has a stable ID, project revision, type, position, visibility and typed content. Allow add, edit, hide, reorder and remove.
 
 | Block | Editable content |
@@ -65,9 +140,28 @@ Enforce database Row Level Security and storage policies independently. Keep pri
 
 - Fold Hero, ID Card and Technologies into Homepage. Combine Education and Certifications under Credentials. Upload inside editors instead of building a Media Library screen.
 - Omit Featured Project, Journey, Appearance, animation controls, homepage section reordering, multiple roles and the 22-type block picker. Keep five visitor themes and motion behavior in code.
-- Defer analytics, Buy Me Momo, contact forms and a message inbox. Revisit storage, moderation and spam protection only if a form is approved.
+- Defer analytics and Buy Me Momo. The approved contact inbox is covered above.
 
-Follow [the Stage 6 checkpoints](CODEX-PROMPTS.md#6-connect-the-owner-dashboard) one at a time. Stage 6.2 is the next checkpoint.
+## Stages 6.2–6.3 — Owner sign-in
+
+1. Use a development Supabase project with email/password enabled, public registration and anonymous access off. Provision one confirmed owner privately. Enable TOTP enrollment and verification in Authentication. Keep Supabase rate limits enabled.
+2. Fill in the three names in [.env.example](.env.example) in a private `.env.local`. Use the project URL, publishable key and the owner's Auth user UUID. Never expose `ADMIN_USER_ID` to the client or supply a service key. Restart Next.js after changes.
+3. Under Authentication → Emails → Reset Password, include the code in the body, for example `<p>Your portfolio recovery code is {{ .Token }}</p>`. Replace the default link. The recovery flow takes the email and numeric code at `/admin/login` and requires authenticator verification before a password change. Verify delivery to the owner address and configure custom SMTP before release.
+4. Run `npm run dev` and visit `http://localhost:3000/admin`. Sign in and pair an authenticator using the QR or private setup key. Keep a secure backup. Never send the QR, setup key, password or codes in chat. Test sign-out, re-entry, a rejected code and recovery with the actual owner. Confirm the signed-in checkpoint before starting 6.4.
+
+The proxy refreshes HTTP-only cookies and screens admin routes. Call `requireOwner()` inside each protected page and data read and `requireOwner(true)` inside each privileged server action. Keep verification independent of the UI. The local retry limiter is process-wide (eight sign-in or code attempts per group and three recovery requests per minute). It resets on restart. Before scaling, use shared abuse controls and test real session expiry and revocation. Add and verify RLS and storage policies with the first content tables and buckets.
+
+### Recovery email delivery
+
+The development project's Reset Password subject is **Your DK Portfolio password reset code**. Use [the Backstage HTML template](supabase/templates/recovery.html) as the entire source in Supabase. Dashboard templates are managed separately from Git. Keep the single `{{ .Token }}` in the body and out of the subject.
+
+Supabase Auth sends recovery codes. The authenticator app generates sign-in codes locally. Editing the Reset Password template controls the message body. Configure [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) for a branded sender and delivery outside the Supabase team. A portfolio Auth user is not automatically an organization member.
+
+1. Verify a sending domain with your email provider. For [Resend](https://resend.com/docs/send-with-supabase-smtp), add its DNS records, wait for verification and create a sending-only key restricted to that domain.
+2. In Supabase Authentication → Emails → SMTP Settings, enable custom SMTP. Enter a sender on that domain and a display name. For Resend use `smtp.resend.com`, port `465`, username `resend` and the key as the SMTP password. Store the credential only in Supabase, outside the app and repository.
+3. Save and request one code from Forgot password with the owner email. The generic Check email screen does not confirm delivery. Check Supabase Auth logs, provider delivery events and the inbox. Verify that the received code proceeds to authenticator verification. Complete a controlled reset and test signing back in before marking recovery verified.
+
+Follow [the Stage 6 checkpoints](CODEX-PROMPTS.md#6-connect-the-owner-dashboard) one at a time.
 
 ## Stage 3 Figma archive
 

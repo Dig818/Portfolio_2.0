@@ -219,7 +219,7 @@ The pass now follows the active theme on both faces. Keep Backstage orange and u
 
 Work links to Featured Project and remains active through Project Files. The three expandable notes cover this portfolio and its pass and theme studies. Replace them with owner-approved projects when case-study routes exist. The Journey entries describe this build. Education uses the confirmed degree only. Portrait and certificate media remain placeholders.
 
-Use the native dialog, disclosures and radios alongside the existing pass simulation. The tool strip pauses in place and becomes manually scrollable for reduced motion. The hero contour SVG is original. Contact copies an inquiry locally until a destination and private inbox are available. Support requires visibility, a button label and a valid HTTPS URL.
+Use the native dialog, disclosures and radios alongside the existing pass simulation. The tool strip pauses in place and becomes manually scrollable for reduced motion. The hero contour SVG is original. Contact supports direct email and the private message form. Support requires visibility, a button label and a valid HTTPS URL.
 
 ### Full-width navigation and motion foundation
 
@@ -283,7 +283,7 @@ Keep the header offset on section anchors so focusing the theme picker leaves sc
 Hero → Manifesto uses individually staggered barcode pulses. Keep the heading transform exclusive to the pinned type zoom so reverse scrolling retraces the same path.
 
 ### Contact flow
-Hire Me and Get in Touch use #contact to focus the actions below the footer headline. Offer a project inquiry by email, the owner’s LinkedIn profile and a selectable address with copy feedback. The biography remains part of the same chapter. Stage 6.1 defers the form and private inbox.
+Hire Me and Get in Touch use #contact to focus the actions below the footer headline. Offer a project inquiry by email, the owner’s LinkedIn profile and a selectable address with copy feedback. The biography remains part of the same chapter. The later inbox decision below supersedes the Stage 6.1 form deferral.
 
 ### Project Files implementation
 On hover or keyboard focus, reveal the ticket barcode beside the stationary link arrow. The desktop cover wipes from the list toward the left over 380ms. Reduced motion switches instantly.
@@ -295,3 +295,34 @@ Returning Home from projects fades in the hero at the top. Reserve the preloader
 
 ### Stage 6.1 — Approved CMS scope
 The owner approved Dashboard, Profile, Homepage, Project Files, Credentials and Settings. Use [CMS.md](CMS.md) for the six block types, inline media, publishing rules and access checks. The Stage 3 Figma walkthroughs remain visual references. This checkpoint changed documentation only. Begin owner access work separately in Stage 6.2.
+
+### Stages 6.2–6.3 — Owner access
+Use the DK mark, existing theme, ticket perforation and barcode for the responsive sign-in, authenticator and recovery screens. Keep the public navigation unchanged. See [CMS.md](CMS.md) for setup and live checks.
+
+### Stage 6.4 — Dashboard and navigation
+Adapt the [desktop dashboard](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=84-354), [mobile dashboard](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2546) and [mobile menu](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=96-2570) to the six approved destinations. Keep the current theme, use a sticky desktop sidebar and switch to a full-screen menu below 56rem. Show the public availability and numbered project covers. Keep placeholders separate from publishing counts and omit editing actions until the corresponding editors are available.
+
+### Stage 6.5 — Project publishing
+Adapt the [file register](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=86-599) and [block editor](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?node-id=86-736) to the six-area workspace. The register previews the focused file using the portfolio’s ticket stock, numbered artwork and a restrained reveal. Use self-hosted Outfit for Project Files headings and Geist for controls. Show the changing cover beside the metadata, keep save and publish reachable while scrolling and keep keyboard focus on reordered blocks. Private previews share the public renderer. Published records supersede the Stage 6.4 fixtures. See [CMS.md](CMS.md) for database setup and verification.
+
+### Stage 6.6 — Profile and Homepage
+
+The owner edits identity separately from homepage copy. Both share the public page renderer for saved previews. Keep the backstage pass recognizable with an angled ink stamp and three diagonal cuts in place of the status dot. “Taking briefs” is editable in Profile. Empty availability removes the imprint. Dashboard counts explain why Work is hidden before the first project goes live.
+
+### Stage 6.7 — Credentials and search appearance
+
+Keep education and certificates in the About disclosure. The owner can reorder each group, attach approved PDFs and preview the disclosure open. Settings separates private account actions from the public search and sharing preview. Keep the full name in the heading, title and Person structured data. Vercel testing precedes the custom-domain launch. Follow the indexing checklist in CMS.md.
+
+### Backstage portrait refinement
+
+The public pass and editor proof share one front layout. Use a 4:5 portrait beside the DK monogram, access label, location and availability stamp. Show the whole photo within the frame even for other aspect ratios. Keep the full-width name, role, perforated stub and existing hanging geometry.
+
+### Stage 6.8 — Reverse of the backstage pass
+
+The back uses the same ticket stock, slot and perforations as the portrait side. Pair the DK monogram and issue year with an engraved Himalayan skyline and rising sun, condensed BACKSTAGE masthead, editable focus and slash-separated tools. Keep a large Copy Email action or LinkedIn if email is absent. Keep a barcode, serial and flip cue on the tear-off stub. Only the strap paths move with the suspension. For the front, prefer a 4:5 head-and-shoulders portrait with a quiet background and enough space above the hair.
+
+### Contact and workspace refinements
+
+Keep Hire Me in the same chapter. Pair the existing invitation and direct links with a perforated contact sheet on the right. Stack the sheet after the links on narrow screens. Project, Hiring and Hello change the prompt without clearing the visitor’s writing. Stamp the receipt only after storage. The form stays inactive in draft previews.
+
+The dashboard surfaces unread inquiries. Messages keeps the sender, local time, email status and reply action together. Admin workspaces use native scrolling and lightweight cover changes. Public pages and full-page previews retain smooth motion.

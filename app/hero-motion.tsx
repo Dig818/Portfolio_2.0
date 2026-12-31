@@ -89,7 +89,7 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
     );
     return () => fades.forEach(fade => fade.cancel());
   }
-  if (returning || visitedProjects || navigation?.type === "back_forward" ||
+  if (location.pathname.startsWith("/admin/") || returning || visitedProjects || navigation?.type === "back_forward" ||
       words.length !== 2 || (!reload && (location.hash || scrollY))) {
     removeCover();
     return;

@@ -9,7 +9,7 @@ type Grab = {
 // Coordinates are CSS pixels relative to the fixed top pin. The card rotates
 // about its own top center, independently of the flip inside it.
 export function suspendPass(root: HTMLElement, card: HTMLDivElement) {
-  const paths = root.querySelectorAll("path");
+  const paths = root.querySelectorAll(".pass-strap path");
   const marks = root.querySelectorAll<HTMLElement>(".pass-strap span");
   const grid = root.closest(".hero-grid")!;
   const actions = grid.querySelector(".hero-actions")!;

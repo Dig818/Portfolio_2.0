@@ -51,6 +51,9 @@ function typography(scene: Scene) {
   const page = outgoing.parentElement!;
   const letters = Array.from(outgoing.querySelectorAll("span"));
   const glyphs = letters.filter(glyph => glyph.textContent?.toLowerCase() === "i");
+  // Edited copy may have no i. Anchor the same zoom on another upright stroke.
+  if (!glyphs.length) glyphs.push(...letters.filter(glyph=>/[lthf]/i.test(glyph.textContent ?? "")));
+  if (!glyphs.length) glyphs.push(...letters);
   // Measure in local layout coordinates, unaffected by the current scrub transform.
   const center = () => ({ x: outgoing.offsetWidth / 2, y: outgoing.offsetHeight / 2 });
   let stem: HTMLElement | undefined;
@@ -186,10 +189,25 @@ export function useSectionTransition({from, to, variant, direction = 1, reduced 
     }, ctx => {
       const { enabled, reduce, opaque } = ctx.conditions!;
       if (!enabled && !reduce && !reduced) return;
-      const section = document.querySelector<HTMLElement>(to)!;
+      const section = document.querySelector<HTMLElement>(to);
+      const outgoing = document.querySelector<HTMLElement>(from);
+      if (!outgoing) return;
+      if (!section) {
+        // With no published work, keep the reading animation and omit the zoom into paper.
+        if (variant === "T4" && !reduce && !reduced) {
+          const letters = outgoing.querySelectorAll("span");
+          const { reveal, feather } = m.zoom;
+          const step = reveal / (letters.length - 1 + feather);
+          gsap.fromTo(letters, {opacity:.15}, {
+            opacity:1, stagger:step, duration:feather * step, ease:"sine.inOut",
+            scrollTrigger:{trigger:outgoing.parentElement, start:"top top", pin:true,
+              refreshPriority:2, end:()=>"+=" + innerHeight * reveal, scrub:m.scrub},
+          });
+        }
+        return;
+      }
       const stage = section.querySelector<HTMLElement>(".transition-stage")!;
       const field = stage.querySelector<HTMLElement>(".scene-field")!;
-      const outgoing = document.querySelector<HTMLElement>(from)!;
       const incoming = section.querySelector<HTMLElement>("[data-arrival]")!;
       const heading = section.querySelector<HTMLElement>("h2")!;
       if (reduce || reduced) {

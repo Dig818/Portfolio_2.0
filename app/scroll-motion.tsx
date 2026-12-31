@@ -15,6 +15,12 @@ export let visitedProjects = false;
 
 export function ScrollMotion() {
   const pathname = usePathname();
+  // Native scrolling for editors, including sticky tools, textareas and drawers.
+  if (pathname.startsWith("/admin") && !pathname.endsWith("/preview")) return null;
+  return <PublicMotion pathname={pathname} />;
+}
+
+function PublicMotion({pathname}:{pathname:string}) {
   const smooth = useRef<Lenis | null>(null);
   const returning = useRef<{ path: string; top: number; href: string; occurrence: number } | null>(null);
   useEffect(() => {

@@ -1,3 +1,4 @@
+.hero-role, .hero-location, .portfolio :is(.bio,footer,.discipline,.craft-frame), .statement h2 { overflow-wrap:anywhere; }
 .hero-actions a { cursor: pointer; }
 .hero-secondary { display: inline-flex; align-items: center; }
 .section-links a { color: var(--palette-muted); transition: color 140ms; }
@@ -84,7 +85,8 @@ main section[id], #contact { scroll-margin-top: 5rem; }
   .nav-pill .section-links {
     display: grid;
     position: relative;
-    grid-template-columns: repeat(3, 5.75rem);
+    grid-auto-flow: column;
+    grid-auto-columns: 5.75rem;
     font-weight: 550;
     font-size: .9375rem;
   }
@@ -404,3 +406,10 @@ body { isolation: isolate; color: var(--palette-muted); }
   background: currentColor;
   transform: scaleX(var(--stem-width, 0)) scaleY(clamp(1, calc(var(--stem-width, 0) * .3), 4));
 }
+.reel .file-card:only-child { width: min(100%, 62rem); margin-inline: auto; }
+.file-caption > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.file-caption > span:last-child { flex-shrink: 0; }
+.bio .credentials h3 { margin-block:1.2rem .5rem; font:500 .85rem var(--font-mono); text-transform:uppercase; }
+.credentials article { border-top:1px solid var(--palette-line); padding:1rem 0; }
+.credentials article h4 { font-weight:600; }
+.credentials article a { display:inline-flex; align-items:center; min-height:44px; margin-right:1rem; text-decoration:underline; }
