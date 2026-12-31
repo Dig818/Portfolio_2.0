@@ -4,6 +4,17 @@
 
 One owner manages the public portfolio without a redeploy. This is the implementation brief for Stage 6. It supersedes the broader Stage 3 prototypes. Stages 6.2–6.3 added owner authentication. Stage 6.4 added the dashboard. Stage 6.5 connects projects to Supabase. Stage 6.6 connects Profile and Homepage. Stage 6.7 connects Credentials and Settings.
 
+## Stage 6.8 — End-to-end review
+
+**Decision:** ready for a protected preview after review. Keep indexing off. No public launch or domain change in this stage.
+
+- Local PostgreSQL ran the three migrations with simulated Supabase identities. Tests cover anonymous reads and writes, non-owner and first-factor denials, revoked factor access, version conflicts, live ordering, draft isolation and file visibility after removing shared references. These tests run with `npm run test:projects`.
+- Local production-mode browser checks used isolated Auth, Storage and REST fixtures. A signed-out visitor, first-factor session, invalidated session and signed-out former owner could not open the 17 protected routes tested. Non-owner login failed. Verified owner pages returned private responses. The password and authenticator flows used test credentials only.
+- Editor checks covered rejected uploads, failed saves, private previews, publishing a revision of a live project, reordering, three-item homepage selection, case studies, unpublishing (404), deletion, empty lists, updated certificates, sharing metadata and Hire Me. No redeploy between changes. The server now loads the saved project revision for Publish.
+- Hosted development checks were read-only. The profile is published. There are no project rows. Work stays hidden until an approved project is published. The anonymous role could read one profile file and zero project files and could not read either draft table.
+- The reverse passed contrast and overflow checks across five themes at 375, 768, 1440 and 1920 px. Minimum measured ink contrast was 5.58:1. One local Edge production run with the hosted public feed and full motion measured desktop LCP 3.99 s, TTFB 1.85 s, CLS 0 at 1440 px and mobile LCP 2.75 s, TTFB 0.29 s, CLS 0 at 390 px. These sequential cold and warm samples are diagnostic, not field data. Recheck on Vercel with real projects.
+- Before public release, test real owner sign-in, recovery email delivery, private uploads, publication and logout in a protected preview with separate test data. Review the Supabase leaked-password protection warning. Confirm actual device scrolling, accessibility and performance on Vercel. A password or authenticator change on the real account needs the owner's deliberate action.
+
 ## Stage 6.7 — Credentials and Settings
 
 Migration `20261230045912_credentials_settings.sql` is applied to the development project. It extends the existing owner-only editor documents and published-file policy. No content is seeded. The existing degree is the starting copy.
@@ -55,7 +66,7 @@ values ('REPLACE_WITH_OWNER_UUID'::uuid);
 - Keep `portfolio_private` outside the Data API's exposed schemas. The public functions run with the caller's privileges. Private functions isolate the owner and MFA checks, ordered moves and published-only reads. The owner mapping has row-level security and no browser-readable policy.
 - The private row holds the latest draft and a separate live snapshot. Array order sets block positions. A version check rejects stale edits. Hidden blocks are removed before publication. Saving a private change never changes the live slug. Moving a project changes public order immediately.
 - The dashboard links to the latest unfinished draft. The first three published projects supply Selected Work. With no publications, navigation skips Work, the hero links to Craft and direct unknown project URLs return 404.
-- Upload JPEG, PNG or WebP images and H.264 MP4 files up to 8 MiB each. Images become WebP up to 2400 px. Use English WebVTT captions up to 256,000 bytes. The editor supports up to 80 blocks, 24 items per collection and 60 distinct files per project. Check hosting request limits before deployment.
+- Upload JPEG, PNG or WebP images and H.264 MP4 files up to 8 MiB locally or 4 MiB on Vercel. The Vercel build reserves multipart overhead under the [default function request limit](https://vercel.com/docs/functions/limitations). Images become WebP up to 2400 px. Use English WebVTT captions up to 256,000 bytes. The editor supports up to 80 blocks, 24 items per collection and 60 distinct files per project. Check hosting request limits before deployment.
 - Storage uses unique, immutable filenames. Removing a block or deleting a project revokes public access to media without another live reference. Files remain private in storage. Before any manual cleanup, check both draft and live references, including shared files. No automatic purge runs.
 - Run `npm run test:projects` for document validation and isolated PostgreSQL tests. The tests stub Supabase identities and storage tables. They do not replace testing with the hosted account, real media and a signed-out browser.
 

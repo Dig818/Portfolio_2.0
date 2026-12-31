@@ -1,6 +1,7 @@
 "use client";
 
 import { DraftPreview, useDraftGuard } from "../draft";
+import { uploadLimit, uploadMB } from "./upload-limit";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Cover } from "../../projects/artwork";
@@ -39,6 +40,7 @@ export function Editor({initial, index}: {initial:RecordRow|null; index:number})
   }
 
   async function upload(file:File, done:(name:string,audio:boolean)=>void) {
+    if (file.size>uploadLimit) return setError(`Choose a file up to ${uploadMB} MB.`);
     const data = new FormData();
     data.set("file",file);
     setPending(true); setError(""); setStatus("Uploading…");
@@ -56,7 +58,7 @@ export function Editor({initial, index}: {initial:RecordRow|null; index:number})
     setError(""); setPending(true); setStatus("Saving…");
     try {
       const result = await changeProject(action, id ?? crypto.randomUUID(),version,
-        action==="save" || action==="publish" ? draft : undefined);
+        action==="save" ? draft : undefined);
       if ("error" in result) { setError(result.error); setStatus("Save failed"); return; }
       if (action==="delete") {
         setDirty(false);

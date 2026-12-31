@@ -1,3 +1,5 @@
+import { liveSite } from "./site/read";
+import { personData } from "./site/seo";
 import { published } from "./projects/published";
 import { projectCard } from "./projects/model";
 import { toolNames, type Site } from "./site/model";
@@ -12,11 +14,11 @@ import { SiteNavigation } from "./site-navigation";
 const icons = [siHtml5, siCss, siJavascript, siReact, siNextdotjs, siTailwindcss, siFigma, siPython, siDjango,
   siGsap, siTypescript, siSupabase, siPostgresql, siGit, siVercel, siFramer];
 
-export async function Home({site, preview=false}: {site:Site; preview?:boolean}) {
+export async function Home({site:override, preview=false}: {site?:Site; preview?:boolean}) {
+  const [site,theme,files] = await Promise.all([override ?? liveSite(), getRequestTheme(), published()]);
   const {profile,homepage:h} = site;
   const tools = h.tools.map(name=>({name,path:icons[toolNames.indexOf(name)].path}));
   const longest = Math.max(profile.first.length,profile.last.length);
-  const [theme, files] = await Promise.all([getRequestTheme(), published()]);
   const projects = files.slice(0, 3).map((doc, i) => projectCard(doc, i));
   const hasWork = projects.length > 0;
   const target = (id:string) => !hasWork && id==="work" ? "craft" : id;
@@ -24,6 +26,7 @@ export async function Home({site, preview=false}: {site:Site; preview?:boolean})
   const secondary = target(h.secondaryTarget);
   return (
     <>
+      {!preview && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:personData(site)}} />}
       <a href="#intro" className="skip-link">Skip to introduction</a>
       <SiteNavigation initialTheme={theme} hasWork={hasWork} />
       <main className="hero-shell">

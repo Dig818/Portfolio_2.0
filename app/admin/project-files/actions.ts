@@ -19,6 +19,14 @@ export async function changeProject(action: z.infer<typeof command>, id: string,
   } else {
     const changes: Record<string, unknown> = { version: version + 1, updated_at: new Date().toISOString() };
     if (action === "save" || action === "publish") {
+      if (action === "publish") {
+        if (!version) return { error: "Save your draft first." };
+        // Publish the exact revision that was available in the private preview.
+        const {data,error} = await client.from("project_files").select("draft")
+          .eq("id",id).eq("version",version).maybeSingle();
+        if (error || !data) return {error:"Could not load this revision. Refresh the project and try again."};
+        input = data.draft;
+      }
       const result = schema.safeParse(input);
       if (!result.success) {
         const issue = result.error.issues[0];
@@ -28,7 +36,6 @@ export async function changeProject(action: z.infer<typeof command>, id: string,
       changes.draft = draft;
       changes.has_draft = action === "save";
       if (action === "publish") {
-        if (!version) return { error: "Save your draft first." };
         const live = visibleDraft(draft);
         const error = publishError(draft);
         if (error) return { error };

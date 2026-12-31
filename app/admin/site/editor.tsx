@@ -61,6 +61,7 @@ export function SiteEditor({area,initial,version:revision,published}:{
   }
 
   async function upload(field:"portrait"|"cv"|"image"|"document",file:File,done?:(name:string)=>void) {
+    if (file.size>4*1024*1024) return setError("Choose a file up to 4 MB.");
     const body=new FormData();
     body.set("field",field);
     body.set("file",file);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import { uploadMB } from "./upload-limit";
 import Image from "next/image";
 import { emptyImage, mediaURL, type Block, type Picture } from "../../projects/model";
 
@@ -32,7 +33,7 @@ function Asset({file, kind, change, upload, cover}: { cover?:boolean;
       <button className="desk-link" onClick={()=>input.current?.click()}>{file ? "Replace" : "Upload"} {kind}</button>
       {file && <button className="desk-link" onClick={()=>change("",false)}>Remove {kind}</button>}
     </div>
-    <small>{kind==="image"?"JPEG, PNG or WebP · 8 MB":kind==="video"?"H.264 MP4 · 8 MB":"English WebVTT · 250 KB"}</small>
+    <small>{kind==="image"?`JPEG, PNG or WebP · ${uploadMB} MB`:kind==="video"?`H.264 MP4 · ${uploadMB} MB`:"English WebVTT · 250 KB"}</small>
   </div>;
 }
 

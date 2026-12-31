@@ -91,11 +91,18 @@ test("project publishing, ordering and storage policies on PostgreSQL", async t 
   assert.deepEqual(await files(),[]);
   assert.deepEqual(await site(),{});
   await assert.rejects(db.query("select draft from site_content"));
+  await assert.rejects(db.exec("update site_content set live=draft"));
+  await assert.rejects(db.exec("delete from site_content"));
+  await assert.rejects(db.exec("insert into storage.objects values ('anonymous','profile-assets')"));
+  await assert.rejects(db.exec("delete from project_files"));
   for (const [id,level] of [[owner,"aal1"],[other,"aal2"]]) {
     await as(id,level);
     assert.equal((await db.query("select * from site_content")).rows.length,0);
     assert.deepEqual(await files(),[]);
     await assert.rejects(db.exec("insert into storage.objects values ('x','profile-assets')"));
+    await assert.rejects(db.exec("insert into site_content(area,draft) values ('settings','{}')"));
+    assert.equal((await db.query("update site_content set live=draft returning area")).rows.length,0);
+    assert.equal((await db.query("delete from project_files returning id")).rows.length,0);
   }
   await as(owner);
   await db.exec(`update site_content set live=draft,version=2 where area='profile';
@@ -125,4 +132,10 @@ test("project publishing, ordering and storage policies on PostgreSQL", async t 
   await anon();
   assert.deepEqual(await files(),["draft","social"]);
   assert.deepEqual((await site()).credentials.entries,[]);
+  await as(owner);
+  await db.exec("reset role; update auth.mfa_factors set status='unverified'; set role authenticated");
+  assert.equal(await isOwner(),false);
+  assert.equal((await rows()).length,0);
+  assert.equal((await db.query("select area from site_content")).rows.length,0);
+  assert.deepEqual(await files(),["draft","social"]);
 });

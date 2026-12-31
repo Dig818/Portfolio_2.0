@@ -1,8 +1,7 @@
 import sharp from "sharp";
 import { createFile } from "mp4box";
 import { requireOwner } from "../../owner";
-
-const limit = 8 * 1024 * 1024;
+import { uploadLimit, uploadMB } from "../upload-limit";
 
 async function prepare(file: File) {
   const input = await file.arrayBuffer();
@@ -24,7 +23,7 @@ async function prepare(file: File) {
   const meta = await image.metadata();
   if ("image/" + meta.format !== file.type) return;
   const body = await image.rotate().resize(2400, 2400, {fit:"inside", withoutEnlargement:true}).webp({ quality: 86 }).toBuffer();
-  if (body.length <= limit) return { body, type: "image/webp", ext: "webp" };
+  if (body.length <= uploadLimit) return { body, type: "image/webp", ext: "webp" };
 }
 
 export async function POST(request: Request) {
@@ -36,10 +35,10 @@ export async function POST(request: Request) {
       request.headers.get("x-project-upload") !== "1")
     return new Response(null, {status:403});
   const fail = (error: string) => Response.json({error}, {status:400});
-  if (Number(request.headers.get("content-length")) > limit + 8192) return fail("Files must be 8 MB or smaller.");
+  if (Number(request.headers.get("content-length")) > uploadLimit + 8192) return fail(`Files must be ${uploadMB} MB or smaller.`);
   try {
     const file = (await request.formData()).get("file");
-    if (!(file instanceof File) || !file.size || file.size > limit) return fail("Choose a file up to 8 MB.");
+    if (!(file instanceof File) || !file.size || file.size > uploadLimit) return fail(`Choose a file up to ${uploadMB} MB.`);
     const ready = await prepare(file);
     if (!ready) return fail("Choose a valid JPEG, PNG, WebP, H.264 MP4 or WebVTT file.");
     const name = crypto.randomUUID() + "." + ready.ext;
