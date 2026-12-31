@@ -6,6 +6,7 @@ import { useState } from "react";
 import { targets, toolNames, type Area, type Site, type Credential } from "../../site/model";
 import { profileURL } from "../../site/paths";
 import { DraftPreview, useDraftGuard } from "../draft";
+import { momoDefaults } from "../../site/model";
 import { Field, moved } from "../project-files/fields";
 import { saveContent } from "./actions";
 
@@ -36,6 +37,7 @@ export function SiteEditor({area,initial,version:revision,published}:{
   const [status,setStatus]=useState(published?"Published":version?"Draft saved":"Original copy");
   useDraftGuard(dirty);
   const {profile:p,homepage:h}=site;
+  const momo = h.momo ?? momoDefaults;
   const identity=area==="profile";
 
   function change(patch:Partial<Site[Area]>) {
@@ -97,7 +99,7 @@ export function SiteEditor({area,initial,version:revision,published}:{
     </div>;
   }
 
-  type TextKey<T> = {[K in keyof T]:T[K] extends string ? K : never}[keyof T];
+  type TextKey<T> = {[K in keyof T]-?:T[K] extends string ? K : never}[keyof T];
   function field(key:TextKey<typeof p>|TextKey<typeof h>,label:string,long=false,hint?:string) {
     return <Field label={label} value={key in p?p[key as keyof typeof p]:h[key as TextKey<typeof h>]}
       long={long} hint={hint} change={value=>change({[key]:value})} />;
@@ -225,6 +227,14 @@ export function SiteEditor({area,initial,version:revision,published}:{
             <div className="fields">{field("contactFirst","Headline start")}{field("contactLast","Headline end")}</div>
             {field("message","Invitation",true)}{field("emailLabel","Email action")}
             {field("linkedInLabel","LinkedIn action")}{field("cvLabel","CV action")}
+          </section>
+          <section className="story">
+            <h2>Buy Me a Momo</h2>
+            <label><input type="checkbox" checked={momo.visible}
+              onChange={event=>change({momo:{...momo,visible:event.target.checked}})} /> Show above the footer and in links</label>
+            {(["heading","message","label","url"] as const).map((key,index)=>
+              <Field key={key} label={["Heading","Support message","Button label","Buy Me a Momo URL"][index]}
+                value={momo[key]} change={value=>change({momo:{...momo,[key]:value}})} />)}
           </section>
         </>}
       </fieldset>

@@ -116,7 +116,7 @@ body { isolation: isolate; color: var(--palette-muted); }
 .terrain canvas { position: absolute; top: -40px; width: 100%; height: calc(100% + 80px); }
 .hero-grid { position: relative; min-height: calc(100svh - 5rem); padding-bottom: 3rem; }
 .hero-title, .portfolio :is(h2,h3), .monogram { color: var(--palette-ink); }
-.scroll-hint, .eyebrow, .foot-line, .craft-frame, .discipline small {
+.scroll-hint, .eyebrow, .craft-frame, .discipline small {
   font: 500 clamp(.75rem,1vw,.95rem)/1.5 var(--font-mono);
   text-transform: uppercase;
   letter-spacing: .05em;
@@ -130,7 +130,7 @@ body { isolation: isolate; color: var(--palette-muted); }
   letter-spacing: -.015em;
 }
 .portfolio :is(button,summary) { cursor: pointer; }
-.portfolio :is(a,summary,button):hover, .eyebrow, .scroll-hint:hover, footer h3 span { color: var(--palette-accent); }
+.portfolio :is(a,summary,button):hover, .eyebrow, .scroll-hint:hover { color: var(--palette-accent); }
 .statement { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 4svh; padding-block: 6rem 3rem; }
 .statement h2 { font-size: min(6.15vw,9svh); text-wrap: balance; }
 /* Work inherits the exact ink that fills the last frame of the type zoom. */
@@ -282,28 +282,6 @@ body { isolation: isolate; color: var(--palette-muted); }
 .discipline small { color: var(--palette-accent); }
 .bio { margin-top: 0; }
 .bio summary { padding-block: 1rem; text-decoration: underline; text-underline-offset: .25em; font-size: .9em; }
-/* Leave room for the sticky header and contact actions at the end of the page. */
-.portfolio footer h3 { font-size: min(16vw, max(4rem, calc((100svh - 32rem) / 2.1))); line-height: 1.05; }
-.foot-line, .email { margin-top: 3rem; }
-.foot-line, .contact-actions, .contact-address {
-  display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center;
-}
-.email p { max-width: 54ch; }
-.contact-actions { margin-block: 1.5rem .75rem; }
-.contact-actions a, .contact-address button, .foot-line a {
-  display: inline-flex; align-items: center; min-height: 44px;
-}
-.contact-actions a { font-weight: 550; color: var(--palette-ink); }
-.contact-actions .contact-primary {
-  background: var(--palette-accent); color: var(--palette-on-accent);
-  border-radius: var(--control-radius); padding: .7rem 1.35rem;
-}
-.portfolio .contact-primary:hover { background: var(--palette-ink); color: var(--palette-surface); }
-.contact-address { font-size: 1rem; overflow-wrap: anywhere; }
-.contact-address span { user-select: all; }
-.contact-address button { text-decoration: underline; text-underline-offset: .25em; }
-.foot-line { border-top: 1px solid var(--palette-line); padding-top: 2rem; }
-.foot-line span { margin-right: auto; }
 #about { padding-bottom: 3rem; }
 @media (max-width: 760px) {
   .statement h2 { font-size: min(10vw,6.4svh); }
@@ -323,7 +301,6 @@ body { isolation: isolate; color: var(--palette-muted); }
   .craft-grid { margin-block: 2rem; }
   .frames { grid-row: 1; top: 5rem; height: 29svh; z-index: 1; }
   .discipline { min-height: 52svh; }
-  .portfolio footer h3 { font-size: 15.4vw; }
 }
 @media (max-width: 24rem) {
   #work .work-heading h2 { font-size: min(8.9vw, 7svh); }
@@ -332,8 +309,6 @@ body { isolation: isolate; color: var(--palette-muted); }
   .work-heading h2 { font-size: 1.65rem; }
 }
 @media (max-height: 45rem) {
-  .foot-line, .email { margin-top: 1.25rem; }
-  .foot-line { padding-top: .75rem; }
   #about { padding-bottom: 1.5rem; }
 }
 @media (prefers-reduced-motion:reduce), (max-height:559px) {
@@ -351,7 +326,7 @@ body { isolation: isolate; color: var(--palette-muted); }
   .tool-track ul[aria-hidden=true] { display: none; }
 }
 
-[data-theme="monochrome"] :is(.eyebrow, footer h3 span, .discipline small, .file-register) {
+[data-theme="monochrome"] :is(.eyebrow, .discipline small, .file-register) {
   color: var(--palette-ink);
 }
 

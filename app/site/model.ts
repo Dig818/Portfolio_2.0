@@ -22,6 +22,14 @@ export const profileSchema = z.object({
 }).refine(data => !!(data.email || data.linkedIn), "Keep an email address or LinkedIn profile for Hire Me.");
 
 export const targets = ["work","craft","about","contact"] as const;
+export const momoDefaults = {
+  visible: true,
+  heading: "Fuel the next build",
+  message: "Enjoyed the work? Treat me to a plate of momo in Kathmandu.",
+  label: "Buy Me a Momo",
+  url: "https://buymemomo.com/digdarshan",
+};
+
 export const homeSchema = z.object({
   primary: required(20), primaryTarget:z.enum(targets), secondary: required(20), secondaryTarget:z.enum(targets),
   scrollLabel: required(18), passTitle: required(18), passRole: z.string().trim().max(32),
@@ -29,6 +37,10 @@ export const homeSchema = z.object({
   tools: sequence(catalog.length), passTools: sequence(4),
   statement: required(220), craftTitle: required(35),
   disciplines: z.array(z.object({name:required(36), description:required(300), glyph:required(4), tags:required(90)})).length(3),
+  momo: z.object({
+    visible: z.boolean(), heading: required(60), message: required(180), label: required(32),
+    url: z.url({protocol:/^https$/,hostname:/^buymemomo\.com$/}).max(300),
+  }).optional(),
   aboutTitle:required(40), contactFirst: required(18), contactLast:required(18), message:required(360),
   emailLabel:required(28), linkedInLabel:required(34), cvLabel:required(28),
 });

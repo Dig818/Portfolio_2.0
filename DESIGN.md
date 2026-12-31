@@ -177,7 +177,7 @@ Ship the Stage 1.7 hero with the resting orange pass and existing theme roles. A
 
 Only Intro links to a mounted section. Keep the remaining items and hero CTAs unavailable until their destinations exist. The resting pass reserves its own layout space. Dragging, swinging and the 180° flip belong to the interactive pass stage.
 
-**Buy Me Momo** is deferred in Stage 6.1. If approved later, place it just above the footer. Show a short message and an optional external support link. Hide the section until the owner enables it and supplies a valid external URL.
+**Buy Me a Momo** was approved after Stage 6.8. Use the Homepage support settings for both links.
 
 ## Interactive Backstage Pass
 
@@ -323,6 +323,8 @@ The back uses the same ticket stock, slot and perforations as the portrait side.
 
 ### Contact and workspace refinements
 
-Keep Hire Me in the same chapter. Pair the existing invitation and direct links with a perforated contact sheet on the right. Stack the sheet after the links on narrow screens. Project, Hiring and Hello change the prompt without clearing the visitor’s writing. Stamp the receipt only after storage. The form stays inactive in draft previews.
+Keep Hire Me in the same chapter. Pair the existing invitation and direct links with a perforated contact sheet on the right. Stack the sheet after the links on narrow screens. Project, Hiring and Hello share contact details and preserve the message during a switch. Keep scope, role details and icebreakers specific to the active mode. Count their plain-text summary toward the message limit. Stamp the receipt only after storage. The form stays inactive in draft previews.
+
+Use the approved Buy Me a Momo link above the footer and in Connect. Keep its visibility and content together in Homepage. Close with the owner’s name, local time and copyright. Use masked type and one-shot arrivals with reduced-motion support.
 
 The dashboard surfaces unread inquiries. Messages keeps the sender, local time, email status and reply action together. Admin workspaces use native scrolling and lightweight cover changes. Public pages and full-page previews retain smooth motion.

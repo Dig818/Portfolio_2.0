@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,7 +10,7 @@ import { profileURL } from "./site/paths";
 type PageProps = { site:Site; preview:boolean };
 import { TransitionStage, useSectionTransition } from "./section-transition";
 import type { Project } from "./projects/data";
-import { ContactForm } from "./contact-form";
+import { ContactFooter, useContactMotion } from "./contact-footer";
 import { Work, animateWork } from "./work";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -28,24 +28,8 @@ export function ToolStrip({ tools }: { tools: { name: string; path: string }[] }
   </div>;
 }
 
-function Contact({site:{profile,homepage:h,credentials},preview}:PageProps) {
-  const [time, setTime] = useState("");
-  const [status, setStatus] = useState("");
-  useEffect(() => {
-    const format = new Intl.DateTimeFormat("en-GB", { timeZone: profile.zone, timeStyle: "medium" });
-    const tick = () => setTime(format.format(new Date()));
-    tick();
-    const timer = setInterval(tick, 1000);
-    return () => clearInterval(timer);
-  }, [profile.zone]);
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setStatus("Email copied");
-    } catch {
-      setStatus("Select the address to copy it manually.");
-    }
-  }
+function Contact({site,preview,hasWork}:PageProps & {hasWork:boolean}) {
+  const {profile,homepage:h,credentials} = site;
   return <section id="about" className="chapter">
     <TransitionStage variant="T3" />
     <div className="bio" data-arrival="">
@@ -67,30 +51,7 @@ function Contact({site:{profile,homepage:h,credentials},preview}:PageProps) {
         </details>}
       </div>
     </div>
-    <footer>
-      <div className="hire-layout" id="contact" tabIndex={-1}>
-        <div>
-          <h3>{h.contactFirst}<br />{h.contactLast}<span>.</span></h3>
-          <div className="email" role="group" aria-label={"Contact "+profile.first}>
-            <p>{h.message}</p>
-            <div className="contact-actions">
-              {profile.email && <a className="contact-primary" href={`mailto:${profile.email}?subject=Project%20inquiry`}>{h.emailLabel} ↗</a>}
-              {profile.linkedIn && <a href={profile.linkedIn}>{h.linkedInLabel} ↗</a>}
-              {profile.cv && <a download href={profileURL(profile.cv,preview)}>{h.cvLabel} ↓</a>}
-            </div>
-            {profile.email && <div className="contact-address">
-              <span>{profile.email}</span>
-              <button type="button" onClick={copy}>Copy email ⧉</button>
-              <output>{status}</output>
-            </div>}
-          </div>
-        </div>
-        <ContactForm preview={preview} />
-      </div>
-      <div className="foot-line"><span>{profile.location} · <time>{time}</time></span>
-        <a href="#intro">Back to top ↑</a>
-      </div>
-    </footer>
+    <ContactFooter site={site} preview={preview} hasWork={hasWork} />
   </section>;
 }
 
@@ -111,8 +72,6 @@ export function Portfolio({ children, projects,site,preview }: PageProps & { chi
           .to(frames[i-1], {opacity: 0, y: -20, ease: "none"}, 0)
           .fromTo(frames[i], {opacity: 0, y: 20}, {opacity: 1, y: 0, ease: "power4.out"}, 0);
       });
-      gsap.from(select("footer h3"), {y: 32, opacity: 0, stagger: .12, ease: "power4.out",
-        scrollTrigger: {trigger: select("#about")[0], start: "top 85%"}});
       return cleanUpWork;
     });
     return () => media.revert();
@@ -121,6 +80,8 @@ export function Portfolio({ children, projects,site,preview }: PageProps & { chi
   useSectionTransition({from: ".hero-location", to: "#manifesto", variant: "T1"});
   useSectionTransition({from: ".work-sheet", to: "#craft", variant: "T6"});
   useSectionTransition({from: ".tool-window", to: "#about", variant: "T3"});
+
+  useContactMotion(root);
 
   return <div ref={root} className="portfolio">
     <section id="manifesto" tabIndex={-1}>
@@ -144,6 +105,6 @@ export function Portfolio({ children, projects,site,preview }: PageProps & { chi
       </div>
       {children}
     </section>
-    <Contact site={site} preview={preview} />
+    <Contact hasWork={projects.length > 0} site={site} preview={preview} />
   </div>;
 }

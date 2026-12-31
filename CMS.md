@@ -6,6 +6,8 @@ One owner manages the public portfolio without a redeploy. This is the implement
 
 ## Contact inbox
 
+Project scope, hiring engagement and team, or the selected Hello icebreaker appear as plain text above the visitor’s message. The combined body is limited to 2,500 characters.
+
 **Messages** is now in the owner workspace. The dashboard shows the unread count and up to three recent unread senders. Open /admin/messages for the newest 15 inquiries, older pages, read toggles and a Reply link to your mail app. Opening the list does not mark everything as read. Archive, deletion and automatic retention are outside this version. Review stored inquiries periodically.
 
 - Apply `20261231090308_contact_inbox.sql` after the site migrations. Development already has it. Set a separate high-entropy `CONTACT_SUBMISSION_KEY` per database in the server environment. Store only its lowercase SHA-256 hex digest in `portfolio_private.contact_config.key_hash` in the singleton row. Use the matching development key from the ignored local environment in any protected preview connected to that database. Never use a public environment variable for this key.
@@ -140,7 +142,7 @@ Enforce database Row Level Security and storage policies independently. Keep pri
 
 - Fold Hero, ID Card and Technologies into Homepage. Combine Education and Certifications under Credentials. Upload inside editors instead of building a Media Library screen.
 - Omit Featured Project, Journey, Appearance, animation controls, homepage section reordering, multiple roles and the 22-type block picker. Keep five visitor themes and motion behavior in code.
-- Defer analytics and Buy Me Momo. The approved contact inbox is covered above.
+- Defer analytics. Homepage now includes Buy Me a Momo visibility, heading, message, action label and HTTPS destination on buymemomo.com. Older records use the approved defaults.
 
 ## Stages 6.2–6.3 — Owner sign-in
 

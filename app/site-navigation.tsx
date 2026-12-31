@@ -107,14 +107,39 @@ export function SiteNavigation({ initialTheme, hasWork }: { initialTheme: Theme;
   const [compact, setCompact] = useState(false);
   useGSAP(() => {
     const sections = destinations.map(([id]) => document.getElementById(id)!);
-    function update() {
-      setCompact(scrollY > 6);
-      const current = sections.filter(el => el.getBoundingClientRect().top <= innerHeight * .35).pop();
-      setActive(innerHeight + scrollY >= document.documentElement.scrollHeight - 2 ? "contact" : current?.id ?? "");
+    let thresholds: number[] = [];
+    let bottom = Infinity;
+    let currentId: string | undefined;
+    let compactState: boolean | undefined;
 
+    function update() {
+      const position = window.scrollY;
+      const nextCompact = position > 6;
+      if (nextCompact !== compactState) {
+        compactState = nextCompact;
+        setCompact(nextCompact);
+      }
+      const index = thresholds.findLastIndex(top => position >= top);
+      const nextId = position >= bottom ? "contact" : sections[index]?.id ?? "";
+      if (currentId !== nextId) {
+        currentId = nextId;
+        setActive(nextId);
+      }
     }
-    ScrollTrigger.create({ start: 0, end: "max", onUpdate: update, onRefresh: update });
-    update();
+
+    // Measure after pins, disclosures and form changes, outside the scroll loop.
+    function measure() {
+      const offset = window.scrollY - innerHeight * .35;
+      thresholds = sections.map(section => section.getBoundingClientRect().top + offset);
+      bottom = document.documentElement.scrollHeight - innerHeight - 2;
+      update();
+    }
+
+    ScrollTrigger.create({ start: 0, end: "max", onUpdate: update, onRefresh: measure, refreshPriority: -2 });
+    const resize = new ResizeObserver(measure);
+    resize.observe(document.body);
+    measure();
+    return () => resize.disconnect();
   }, { dependencies: [hasWork], revertOnUpdate: true });
   const dialog = useRef<HTMLDialogElement>(null);
 
