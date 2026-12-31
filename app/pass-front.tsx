@@ -17,7 +17,7 @@ export function PassFront({profile,homepage,preview}:Pick<Site,"profile"|"homepa
         {availability && <span className="booking" style={{fontSize:Math.min(4,49/availability.length)+"cqw"}}>{availability}</span>}
       </span>
       <span className="pass-portrait">
-        {portrait && <Image alt="" draggable={false} unoptimized width={360} height={450} src={profileURL(portrait,preview)} />}
+        {portrait && <Image alt="" loading="eager" draggable={false} unoptimized width={360} height={450} src={profileURL(portrait,preview)} />}
       </span>
     </span>
     <span className="pass-name" style={{fontSize:Math.min(10.6,180/name.length)+"cqw"}}>{name}</span>

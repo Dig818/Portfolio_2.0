@@ -316,3 +316,7 @@ Keep education and certificates in the About disclosure. The owner can reorder e
 ### Backstage portrait refinement
 
 The public pass and editor proof share one front layout. Use a 4:5 portrait beside the DK monogram, access label, location and availability stamp. Show the whole photo within the frame even for other aspect ratios. Keep the full-width name, role, perforated stub and existing hanging geometry.
+
+### Stage 6.8 — Reverse of the backstage pass
+
+The back uses the same ticket stock, slot and perforations as the portrait side. Pair the DK monogram and issue year with a fine engraved wave, condensed BACKSTAGE masthead, editable focus and slash-separated tools. Keep a large Copy Email action or LinkedIn if email is absent. Keep a barcode, serial and flip cue on the tear-off stub. Only the strap paths move with the suspension. For the front, prefer a 4:5 head-and-shoulders portrait with a quiet background and enough space above the hair.
