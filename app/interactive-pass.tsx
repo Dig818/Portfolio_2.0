@@ -5,13 +5,17 @@ import { PassFront } from "./pass-front";
 import type { Site } from "./site/model";
 import { suspendPass } from "./pass-motion";
 
-// Engraved ribbon between the monogram and the issue year. Static paths
-// share the card's 3D transform without a second animation loop.
-const ribbon = <svg className="pass-ribbon" viewBox="0 0 160 64" fill="none" stroke="currentColor" aria-hidden="true">
-  {Array.from({length:19},(_,i)=>{
-    const t=i/18;
-    return <path key={i} d={`M0 ${8+t*48} C45 ${-26+t*98} 46 ${98-t*102} 80 ${43-t*22} S121 ${-21+t*120} 160 ${13+t*36}`} />;
+// The contour engraving rides on the foil, with no extra animation loop.
+const ridge = <svg className="pass-ribbon" viewBox="0 0 180 64" fill="none" stroke="currentColor" aria-hidden="true">
+  <circle cx="121" cy="21" r="15" fill="currentColor" />
+  <polygon points="0,46 31,23 48,34 78,3 102,28 109,24 128,38 150,19 180,43 180,64 0,64"
+    stroke="none" fill="var(--pass-paper)" />
+  {Array.from({length:9},(_,i)=>{
+    const t=i/8;
+    const y=(base:number)=>base+(62-base)*t;
+    return <path key={i} d={`M0 ${y(46)} L31 ${y(23)} 48 ${y(34)} 78 ${y(3)} 102 ${y(28)} 109 ${y(24)} 128 ${y(38)} 150 ${y(19)} 180 ${y(43)}`} />;
   })}
+  <path d="M78 3 67 26 78 19 89 27ZM31 23 25 38 35 32 43 38ZM150 19 141 37 151 30 162 36Z" fill="currentColor" />
 </svg>;
 
 export function InteractivePass({site:{profile,homepage},preview}:{site:Site;preview:boolean}) {
@@ -73,7 +77,7 @@ export function InteractivePass({site:{profile,homepage},preview}:{site:Site;pre
               <PassFront profile={profile} homepage={homepage} preview={preview} />
               <span className="pass-card pass-back" inert={!back} data-dense={passContent.tools.join("").length>28 || passContent.focus.length>36}>
                 <span className="pass-slot" />
-                <span className="pass-identity"><span className="pass-brand" />{ribbon}<span>{passContent.year}</span></span>
+                <span className="pass-identity"><span className="pass-brand" />{ridge}<span>{passContent.year}</span></span>
                 <span className="pass-edition" aria-hidden="true">Backstage</span>
                 <span className="pass-focus">{passContent.focus}</span>
                 <span className="pass-tools" aria-label="Core stack" role="list">

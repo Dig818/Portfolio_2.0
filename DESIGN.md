@@ -219,7 +219,7 @@ The pass now follows the active theme on both faces. Keep Backstage orange and u
 
 Work links to Featured Project and remains active through Project Files. The three expandable notes cover this portfolio and its pass and theme studies. Replace them with owner-approved projects when case-study routes exist. The Journey entries describe this build. Education uses the confirmed degree only. Portrait and certificate media remain placeholders.
 
-Use the native dialog, disclosures and radios alongside the existing pass simulation. The tool strip pauses in place and becomes manually scrollable for reduced motion. The hero contour SVG is original. Contact copies an inquiry locally until a destination and private inbox are available. Support requires visibility, a button label and a valid HTTPS URL.
+Use the native dialog, disclosures and radios alongside the existing pass simulation. The tool strip pauses in place and becomes manually scrollable for reduced motion. The hero contour SVG is original. Contact supports direct email and the private message form. Support requires visibility, a button label and a valid HTTPS URL.
 
 ### Full-width navigation and motion foundation
 
@@ -283,7 +283,7 @@ Keep the header offset on section anchors so focusing the theme picker leaves sc
 Hero → Manifesto uses individually staggered barcode pulses. Keep the heading transform exclusive to the pinned type zoom so reverse scrolling retraces the same path.
 
 ### Contact flow
-Hire Me and Get in Touch use #contact to focus the actions below the footer headline. Offer a project inquiry by email, the owner’s LinkedIn profile and a selectable address with copy feedback. The biography remains part of the same chapter. Stage 6.1 defers the form and private inbox.
+Hire Me and Get in Touch use #contact to focus the actions below the footer headline. Offer a project inquiry by email, the owner’s LinkedIn profile and a selectable address with copy feedback. The biography remains part of the same chapter. The later inbox decision below supersedes the Stage 6.1 form deferral.
 
 ### Project Files implementation
 On hover or keyboard focus, reveal the ticket barcode beside the stationary link arrow. The desktop cover wipes from the list toward the left over 380ms. Reduced motion switches instantly.
@@ -319,4 +319,10 @@ The public pass and editor proof share one front layout. Use a 4:5 portrait besi
 
 ### Stage 6.8 — Reverse of the backstage pass
 
-The back uses the same ticket stock, slot and perforations as the portrait side. Pair the DK monogram and issue year with a fine engraved wave, condensed BACKSTAGE masthead, editable focus and slash-separated tools. Keep a large Copy Email action or LinkedIn if email is absent. Keep a barcode, serial and flip cue on the tear-off stub. Only the strap paths move with the suspension. For the front, prefer a 4:5 head-and-shoulders portrait with a quiet background and enough space above the hair.
+The back uses the same ticket stock, slot and perforations as the portrait side. Pair the DK monogram and issue year with an engraved Himalayan skyline and rising sun, condensed BACKSTAGE masthead, editable focus and slash-separated tools. Keep a large Copy Email action or LinkedIn if email is absent. Keep a barcode, serial and flip cue on the tear-off stub. Only the strap paths move with the suspension. For the front, prefer a 4:5 head-and-shoulders portrait with a quiet background and enough space above the hair.
+
+### Contact and workspace refinements
+
+Keep Hire Me in the same chapter. Pair the existing invitation and direct links with a perforated contact sheet on the right. Stack the sheet after the links on narrow screens. Project, Hiring and Hello change the prompt without clearing the visitor’s writing. Stamp the receipt only after storage. The form stays inactive in draft previews.
+
+The dashboard surfaces unread inquiries. Messages keeps the sender, local time, email status and reply action together. Admin workspaces use native scrolling and lightweight cover changes. Public pages and full-page previews retain smooth motion.

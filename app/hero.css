@@ -519,7 +519,7 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   letter-spacing: -.025em;
 }
 .pass-back .pass-identity { font-size:5cqw; letter-spacing:.04em; }
-.pass-ribbon { width:42cqw; height:17cqw; stroke-width:1.1; }
+.pass-ribbon { width:48cqw; height:17cqw; stroke-width:1.55; stroke-linejoin:round; }
 .pass-edition {
   display:block;
   margin:2.5cqw 0 1.5cqw;
@@ -537,7 +537,8 @@ html:has(.mobile-menu[open]) { overflow: hidden; }
   display:flex;
   flex-wrap:wrap;
   gap:0 3cqw;
-  margin-top:2.5cqw;
+  justify-content:space-between;
+  margin-top:3cqw;
   padding-top:1.6cqw;
   border-top:1px solid var(--pass-rule);
   font:500 4.15cqw/1.32 var(--font-mono);
