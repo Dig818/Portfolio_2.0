@@ -10,7 +10,7 @@ import { profileURL } from "./site/paths";
 type PageProps = { site:Site; preview:boolean };
 import { TransitionStage, useSectionTransition } from "./section-transition";
 import type { Project } from "./projects/data";
-import { ContactFooter, useContactMotion } from "./contact-footer";
+import { ContactFooter } from "./contact-footer";
 import { Work, animateWork } from "./work";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -80,8 +80,6 @@ export function Portfolio({ children, projects,site,preview }: PageProps & { chi
   useSectionTransition({from: ".hero-location", to: "#manifesto", variant: "T1"});
   useSectionTransition({from: ".work-sheet", to: "#craft", variant: "T6"});
   useSectionTransition({from: ".tool-window", to: "#about", variant: "T3"});
-
-  useContactMotion(root);
 
   return <div ref={root} className="portfolio">
     <section id="manifesto" tabIndex={-1}>

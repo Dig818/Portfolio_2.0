@@ -1,63 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef, useState } from "react";
+import { useContactMotion } from "./contact-motion";
 import { momoDefaults, type Profile, type Site } from "./site/model";
 import { profileURL } from "./site/paths";
 import { ContactForm } from "./contact-form";
 import "./contact-footer.css";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-export function useContactMotion(root: RefObject<HTMLDivElement | null>) {
-  useGSAP(() => {
-    const select = gsap.utils.selector(root);
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      const compact = window.matchMedia("(max-width: 58rem)").matches;
-      const arrival = { ease: "power4.out", duration: compact ? .62 : .86, clearProps: "opacity,transform" };
-      const enter = (trigger: Element) => ({
-        trigger, start: "clamp(top 92%)", once: true, refreshPriority: -1,
-      });
-      gsap.timeline({scrollTrigger: enter(select(".invitation")[0])})
-        .from(select(".invitation-line"), {...arrival, yPercent: 105, stagger: .085})
-        .from(select(".invitation-detail"), {...arrival, y: 16, opacity: 0, stagger: .065}, .14);
-      gsap.timeline({scrollTrigger: enter(select(".brief")[0])})
-        .from(select(".brief"), {...arrival, y: compact ? 18 : 32, opacity: 0})
-        .from(select(".brief-rule"), {...arrival, scaleX: 0, transformOrigin: "left"}, .1);
-
-      const closing = select(".momo, .footer-brand").map(element =>
-        gsap.from(element, {...arrival, y: 22, opacity: 0, scrollTrigger: enter(element)}));
-      const supportLink = select(".momo a")[0];
-      const arrow = supportLink && gsap.to(select(".momo a span"), {
-        x: 4, y: -4, duration: .32, ease: "power4.out", paused: true,
-      });
-      const lift = () => arrow.play();
-      const rest = () => arrow.reverse();
-      supportLink?.addEventListener("pointerenter", lift);
-      supportLink?.addEventListener("pointerleave", rest);
-      supportLink?.addEventListener("focus", lift);
-      supportLink?.addEventListener("blur", rest);
-
-      // Content above these two reveals can change height after a topic switch.
-      const observer = new ResizeObserver(() => {
-        closing.forEach(tween => tween.scrollTrigger?.refresh());
-      });
-      observer.observe(select("#contact")[0]);
-      observer.observe(select(".bio")[0]);
-      return () => {
-        observer.disconnect();
-        supportLink?.removeEventListener("pointerenter", lift);
-        supportLink?.removeEventListener("pointerleave", rest);
-        supportLink?.removeEventListener("focus", lift);
-        supportLink?.removeEventListener("blur", rest);
-      };
-    });
-    return () => media.revert();
-  }, {scope:root});
-}
 
 function LocalTime({profile}:{profile:Profile}) {
   const [time, setTime] = useState("");
@@ -88,6 +36,7 @@ type Props = {site:Site; preview:boolean; hasWork:boolean};
 export function ContactFooter({site:{profile,homepage},preview,hasWork}:Props) {
   const [status, setStatus] = useState("");
   const momo = homepage.momo ?? momoDefaults;
+  const { contact, support, footer } = useContactMotion(momo.visible);
   const name = profile.first + " " + profile.last;
   const copyTimer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(copyTimer.current), []);
@@ -102,8 +51,9 @@ export function ContactFooter({site:{profile,homepage},preview,hasWork}:Props) {
     }
   }
 
-  return <footer className="closing">
-    <div id="contact" className="hire-layout" tabIndex={-1}>
+  return <div className="closing">
+    <div id="contact" className="hire-layout" ref={contact} tabIndex={-1}>
+      <span aria-hidden className="closing-rule" />
       <div className="invitation">
         <h3 aria-label={homepage.contactFirst+" "+homepage.contactLast+"."}>
           <span className="line-mask"><span className="invitation-line">{homepage.contactFirst}</span></span>
@@ -122,33 +72,37 @@ export function ContactFooter({site:{profile,homepage},preview,hasWork}:Props) {
       </div>
       <ContactForm preview={preview} />
     </div>
-    {momo.visible && <aside className="momo">
+    {momo.visible && <aside className="momo" ref={support}>
+      <span aria-hidden className="closing-rule" />
       <MomoPrint />
       <div><h3>{momo.heading}</h3><p>{momo.message}</p></div>
       <a href={momo.url} target="_blank" rel="noopener noreferrer">{momo.label} <span aria-hidden>↗</span></a>
     </aside>}
-    <div className="footer-index">
-      <nav aria-label="Footer">
-        <span>Explore</span>
-        {hasWork && <a href="#work">Work</a>}
-        <a href="#craft">Craft</a>
-        <a href="#about">About</a>
-        <a href="#contact">Hire Me</a>
-      </nav>
-      <div>
-        <span>Connect</span>
-        {profile.email && <a href={"mailto:"+profile.email}>Email ↗</a>}
-        {profile.linkedIn && <a href={profile.linkedIn}>LinkedIn ↗</a>}
-        {momo.visible && <a href={momo.url} target="_blank" rel="noopener noreferrer">{momo.label} ↗</a>}
+    <footer ref={footer} className="curtain">
+      <span aria-hidden className="closing-rule" />
+      <div className="footer-index">
+        <nav aria-label="Footer">
+          <span>Explore</span>
+          {hasWork && <a href="#work">Work</a>}
+          <a href="#craft">Craft</a>
+          <a href="#about">About</a>
+          <a href="#contact">Hire Me</a>
+        </nav>
+        <div>
+          <span>Connect</span>
+          {profile.email && <a href={"mailto:"+profile.email}>Email ↗</a>}
+          {profile.linkedIn && <a href={profile.linkedIn}>LinkedIn ↗</a>}
+          {momo.visible && <a href={momo.url} target="_blank" rel="noopener noreferrer">{momo.label} ↗</a>}
+        </div>
+        <LocalTime profile={profile} />
+        <a href="#intro" className="return-top">Back to top ↑</a>
       </div>
-      <LocalTime profile={profile} />
-      <a href="#intro" className="return-top">Back to top ↑</a>
-    </div>
-    <div className="brand-mask" aria-hidden="true">
-      <svg className="footer-brand" viewBox="0 0 800 96" fill="currentColor">
-        <text x="-2" y="90" textLength="804" lengthAdjust="spacingAndGlyphs">{name.toUpperCase()}</text>
-      </svg>
-    </div>
-    <small>© {new Date().getFullYear()} {name}</small>
-  </footer>;
+      <div className="brand-mask" aria-hidden="true">
+        <svg className="footer-brand" viewBox="0 0 800 96" fill="currentColor">
+          <text x="-2" y="90" textLength="804" lengthAdjust="spacingAndGlyphs">{name.toUpperCase()}</text>
+        </svg>
+      </div>
+      <small>© {new Date().getFullYear()} {name}</small>
+    </footer>
+  </div>;
 }

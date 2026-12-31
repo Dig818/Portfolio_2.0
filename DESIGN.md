@@ -328,3 +328,7 @@ Keep Hire Me in the same chapter. Pair the existing invitation and direct links 
 Use the approved Buy Me a Momo link above the footer and in Connect. Keep its visibility and content together in Homepage. Close with the owner’s name, local time and copyright. Use masked type and one-shot arrivals with reduced-motion support.
 
 The dashboard surfaces unread inquiries. Messages keeps the sender, local time, email status and reply action together. Admin workspaces use native scrolling and lightweight cover changes. Public pages and full-page previews retain smooth motion.
+
+### Contact motion
+
+Hire Me and its form enter together at 78% of the viewport. The optional Momo block follows at 85% and footer links at 88%. Only the wordmark tracks scroll, with no pin. Tune these entrances in `app/contact-motion.ts` and the form switch in `modeMotion` in `app/contact-form.tsx`. Keep the contour field global and show the full layout immediately for reduced motion.

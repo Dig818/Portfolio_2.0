@@ -5,6 +5,14 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import "./contact-form.css";
 
+const modeMotion = {
+  slider: { duration: .3, ease: "power3.out", clearProps: "transform" },
+  exit: { opacity: 0, duration: .14, ease: "power3.out" },
+  enter: { y: 10, opacity: 0, duration: .28, ease: "power3.out", clearProps: "transform,opacity" },
+  enterAt: .04,
+  stamp: { scale: 1.2, opacity: 0, duration: .32, ease: "power4.out" },
+};
+
 const topics = ["Project", "Hiring", "Hello"] as const;
 type Topic = typeof topics[number];
 const modes = {
@@ -44,6 +52,7 @@ export function ContactForm({preview}:{preview:boolean}) {
   const [error,setError] = useState("");
   const [requestId, setRequestId] = useState("");
   const form = useRef<HTMLFormElement>(null);
+  const sliderFrom = useRef(0);
   const busy = state === "sending";
   const sent = state === "sent";
   const mode = modes[topic];
@@ -56,19 +65,28 @@ export function ContactForm({preview}:{preview:boolean}) {
   const body = (details ? details+"\n\n" : "") + message.trim();
   const remaining = 2500 - body.length;
 
+  function switchMode(next: Topic) {
+    // Start from the visible position even if another arrow key interrupts a slide.
+    const slider = form.current?.querySelector(".topic-slider");
+    sliderFrom.current = (topics.indexOf(topic) - topics.indexOf(next)) * 100
+      + (slider ? Number(gsap.getProperty(slider, "xPercent")) : 0);
+    setPrevious(topic);
+    setTopic(next);
+  }
+
   useGSAP(() => {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       if (sent) {
-        gsap.from(".brief-receipt strong", {scale:1.2, opacity:0, duration:.32, ease:"power4.out"});
+        gsap.from(".brief-receipt strong", { ...modeMotion.stamp });
       } else if (previous) {
-        const direction = Math.sign(topics.indexOf(topic) - topics.indexOf(previous));
-        gsap.timeline({defaults:{ease:"power4.out"}})
-          .fromTo(".mode-out", {opacity:1}, {x:-14*direction, opacity:0, duration:.16})
-          .from(".mode-in", {x:18*direction, opacity:0, duration:.36, clearProps:"transform,opacity"}, .06)
-          .from(".topic-slider", {xPercent:-100*(topics.indexOf(topic)-topics.indexOf(previous)), duration:.4}, 0);
+        const changing = form.current!.querySelectorAll(".mode-in, textarea:placeholder-shown");
+        gsap.timeline()
+          .from(".topic-slider", { ...modeMotion.slider, xPercent: sliderFrom.current })
+          .fromTo(".mode-out", { opacity: 1 }, { ...modeMotion.exit }, 0)
+          .from(changing, { ...modeMotion.enter }, modeMotion.enterAt);
       }
-    });
+    }, form.current!);
     return () => media.revert();
   }, {scope:form, dependencies:[topic,sent], revertOnUpdate:true});
 
@@ -164,7 +182,7 @@ export function ContactForm({preview}:{preview:boolean}) {
           {topics.map(item=>
             <label key={item}>
               <input className="sr-only" type="radio" name="topic" value={item}
-                checked={topic===item} onChange={()=>{setPrevious(topic);setTopic(item);}} />
+                checked={topic===item} onChange={()=>switchMode(item)} />
               <span>{item}</span>
             </label>)}
         </div>

@@ -1,4 +1,14 @@
+.closing-rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--palette-control-border);
+  pointer-events: none;
+}
+.hire-layout, .momo, .curtain { position: relative; }
+.hire-layout > .closing-rule { background: var(--palette-line); }
 .closing {
+  overflow-wrap: anywhere;
   position: relative;
   color: var(--palette-muted);
   --closing-space: clamp(4rem, 7vw, 8rem);
@@ -10,7 +20,6 @@
   gap: clamp(3rem, 6vw, 8rem);
   align-items: start;
   padding-block: var(--closing-space);
-  border-top: 1px solid var(--palette-line);
   scroll-margin-top: 4.5rem;
 }
 .invitation { container-type: inline-size; }
@@ -43,7 +52,6 @@
 .copy-row > span { user-select: all; }
 .copy-row button { font: var(--print); color: var(--palette-ink); }
 .momo {
-  border-block: 1px solid var(--palette-control-border);
   padding: clamp(1.9rem, 3.6vw, 4rem) 0;
   display: grid;
   grid-template-columns: clamp(5rem, 8vw, 9rem) 1fr auto;
@@ -78,7 +86,7 @@
 .footer-time time { font-size: 1.35rem; line-height: 44px; color: var(--palette-ink); }
 .return-top { align-self: start; text-decoration: underline; text-underline-offset: .35em; }
 .footer-brand { display: block; width: 100%; color: var(--palette-ink); font: 98px var(--font-display); }
-.closing > small { display: block; margin-top: 1.5rem; }
+.curtain > small { display: block; margin-top: 1.5rem; }
 @media (max-width: 58rem) {
   #contact.hire-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .invitation p { margin-top: 1.4rem; }
