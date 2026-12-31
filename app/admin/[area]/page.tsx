@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { requireOwner } from "../owner";
 import { Workspace } from "../workspace";
 import { Account } from "../site/account";
 import { indexable } from "../../site/seo";
@@ -20,7 +19,6 @@ const sections = {
 type Props = { params: Promise<{ area: string }> };
 
 export default async function Section({ params }: Props) {
-  await requireOwner();
   const { area } = await params;
   if (area!=="profile" && area!=="homepage" && area!=="credentials" && area!=="settings") notFound();
   const [row,site]=await Promise.all([loadSiteEditor(area),liveSite()]);

@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { adminClient } from "./client";
@@ -28,7 +29,13 @@ export async function ownerState(client: Awaited<ReturnType<typeof sessionClient
   };
 }
 
-export async function requireOwner(write = false) {
+// Share verified reads only within one server render. Mutations always recheck.
+const readOwner = cache(() => verifyOwner(false));
+export function requireOwner(write = false) {
+  return write ? verifyOwner(true) : readOwner();
+}
+
+async function verifyOwner(write:boolean) {
   const client = await sessionClient(write);
   const owner = await ownerState(client);
   if (!client || !owner) redirect("/admin/login?expired=1");

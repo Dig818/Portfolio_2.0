@@ -1,38 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useState } from "react";
 import { Cover, fileNumber } from "../../projects/artwork";
 import { projectCard, type RecordRow } from "../../projects/model";
 import { changeProject } from "./actions";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
-
 import { Ticket } from "./ticket";
 
 export function Register({files, connected}: {files:RecordRow[]; connected:boolean}) {
-  const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState("");
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState("");
   const index = Math.max(0, files.findIndex(file => file.id === active));
   const file = files[index];
   const number = files.slice(0,index).filter(row => row.live).length;
-  useGSAP(() => {
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from(".proof-window", {scale:.8, opacity:.2, duration:.65, ease:"expo.out"});
-      gsap.from(".proof-title span", {yPercent:32, opacity:.1, stagger:.035, duration:.42, ease:"expo.out"});
-      gsap.to(".proof-window", {opacity:.2, ease:"none",scrollTrigger:{
-        trigger:root.current, start:"top top", end:"top -360px", scrub:.4,
-      }});
-    });
-    return () => media.revert();
-  }, {scope:root, dependencies:[file?.id],revertOnUpdate:true});
-
   async function move(row:RecordRow, direction:"up"|"down", i:number) {
     if (pending) return;
     setPending(true);
@@ -44,9 +25,9 @@ export function Register({files, connected}: {files:RecordRow[]; connected:boole
     finally { setPending(false); }
   }
 
-  return <div className="register" ref={root}>
+  return <div className="register">
     <div className="proof-display grid-flow-dense">
-      <div className="proof-window">
+      <div className="proof-window" key={file?.id}>
         {file ? <Cover project={projectCard(file.draft,number,true)} index={number} /> : <Ticket />}
       </div>
       <div className="proof-caption">

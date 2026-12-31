@@ -158,3 +158,6 @@ html:has(#admin-menu[open]) { overflow: hidden; }
   .desk-files a { grid-template-columns: 3.25rem 1fr auto; gap: .75rem; }
   .desk-bar .desk-link { padding-inline: .5rem; font-size: .8125rem; }
 }
+.desk-wait { font-size:.75rem; color:var(--desk-muted); }
+.desk nav a:has(.desk-wait) { flex-wrap:wrap; gap:.125rem .5rem; background:var(--desk-hover); }
+.desk :is(input,textarea,select,button,summary) { scroll-margin-block:5rem 10rem; }

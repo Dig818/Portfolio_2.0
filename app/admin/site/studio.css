@@ -26,7 +26,11 @@
   .copy-desk .editor-body { grid-area:auto; }
   .pass-proof { width:min(75%,15rem); margin:0 auto; position:relative; top:auto; }
 }
-.register-proof { position:sticky; top:6rem; border-top:2px solid var(--palette-accent); padding-block:1rem; overflow-wrap:anywhere; max-height:70svh; overflow:auto; }
+.register-proof { border-top:2px solid var(--palette-accent); padding-block:1rem; overflow-wrap:anywhere; }
+/* A long credential index should scroll with the page, never capture the wheel. */
+@media (min-width:961px) and (min-height:740px) {
+  .register-proof:not(:has(a)) { position:sticky; top:6rem; }
+}
 .register-proof small { font-family:var(--font-mono); text-transform:uppercase; }
 .register-proof h2 { margin-block:.75rem; font-size:1.45rem; line-height:1.15; }
 .register-proof img { margin-top:1rem; }
@@ -36,4 +40,3 @@
 .owner-settings summary { padding:1rem 0; min-height:44px; cursor:pointer; }
 .owner-settings details { border-block:var(--desk-line); margin-top:1rem; }
 .owner-settings form { max-width:28rem; padding:1rem 0; }
-@media(max-width:960px){.register-proof { position:static; max-height:none; }}

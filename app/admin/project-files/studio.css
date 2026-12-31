@@ -188,3 +188,7 @@ html:has(.draft-screen[open]) { overflow:hidden; }
   .empty-work { grid-template-columns:100%; }
   .ledger a:first-child { padding-inline-start:.25rem; }
 }
+@media (prefers-reduced-motion:no-preference) {
+  .register .proof-window { animation:proof-arrive .32s cubic-bezier(.16,1,.3,1); }
+}
+@keyframes proof-arrive { from { opacity:.5; transform:translateY(5px); } }
