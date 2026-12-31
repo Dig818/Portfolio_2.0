@@ -1,16 +1,21 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { useEffect, useRef } from "react";
 import { logout } from "./actions";
 
 const groups = [
-  ["Workspace", ["Dashboard", "Profile", "Homepage"]],
+  ["Workspace", ["Dashboard", "Messages", "Profile", "Homepage"]],
   ["Content", ["Project Files", "Credentials"]],
   ["Site", ["Settings"]],
 ] as const;
 
 export type Area = typeof groups[number][1][number];
+
+function PendingLink() {
+  const {pending}=useLinkStatus();
+  return pending ? <span role="status" className="desk-wait">Opening…</span> : null;
+}
 
 function Menu({ current, close }: { current: Area; close?: () => void }) {
   return <>
@@ -21,7 +26,7 @@ function Menu({ current, close }: { current: Area; close?: () => void }) {
           {items.map(label => (
             <Link key={label} href={label === "Dashboard" ? "/admin" : "/admin/" + label.toLowerCase().replace(" ", "-")} prefetch={false}
               aria-current={current === label ? "page" : undefined} onClick={close}>
-              {label}
+              {label}<PendingLink />
             </Link>
           ))}
         </div>

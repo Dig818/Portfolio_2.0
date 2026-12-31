@@ -4,6 +4,15 @@
 
 One owner manages the public portfolio without a redeploy. This is the implementation brief for Stage 6. It supersedes the broader Stage 3 prototypes. Stages 6.2–6.3 added owner authentication. Stage 6.4 added the dashboard. Stage 6.5 connects projects to Supabase. Stage 6.6 connects Profile and Homepage. Stage 6.7 connects Credentials and Settings.
 
+## Contact inbox
+
+**Messages** is now in the owner workspace. The dashboard shows the unread count and up to three recent unread senders. Open /admin/messages for the newest 15 inquiries, older pages, read toggles and a Reply link to your mail app. Opening the list does not mark everything as read. Archive, deletion and automatic retention are outside this version. Review stored inquiries periodically.
+
+- Apply `20261231090308_contact_inbox.sql` after the site migrations. Development already has it. Set a separate high-entropy `CONTACT_SUBMISSION_KEY` per database in the server environment. Store only its lowercase SHA-256 hex digest in `portfolio_private.contact_config.key_hash` in the singleton row. Use the matching development key from the ignored local environment in any protected preview connected to that database. Never use a public environment variable for this key.
+- The form posts to `/api/contact`. The server validates the origin, request size, topic, email, name and 10–2500 character message. A hidden field screens automated submissions. Postgres rejects duplicate IDs and suppresses the same email, topic and message for five minutes. It accepts at most three messages per address and thirty total per rolling hour. Review these limits after launch. Anonymous users cannot read or write the table directly. Owner access requires MFA and only read state is editable.
+- SMTP notifications run after storage. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` and `CONTACT_FROM` (verified sender address) on the app server. Use a sending-only credential for the existing provider. Port 465 uses implicit TLS. Other ports require STARTTLS. Restart the local server after changing .env.local. Configure preview secrets separately. The app cannot read the Supabase Auth SMTP password.
+- The notification recipient is the owner address in `app/contact.ts`, independent of the public profile field. Reply-To uses the validated visitor address. “Email accepted” means the relay took the message. Check the mail provider for final delivery. Missing settings, relay failure or an interrupted notification leave the inquiry in Messages as inbox only, failed or pending. There is no automatic retry. Verify actual receipt and Reply-To with a controlled inquiry before launch.
+
 ## Stage 6.8 — End-to-end review
 
 **Decision:** ready for a protected preview after review. Keep indexing off. No public launch or domain change in this stage.
@@ -131,7 +140,7 @@ Enforce database Row Level Security and storage policies independently. Keep pri
 
 - Fold Hero, ID Card and Technologies into Homepage. Combine Education and Certifications under Credentials. Upload inside editors instead of building a Media Library screen.
 - Omit Featured Project, Journey, Appearance, animation controls, homepage section reordering, multiple roles and the 22-type block picker. Keep five visitor themes and motion behavior in code.
-- Defer analytics, Buy Me Momo, contact forms and a message inbox. Revisit storage, moderation and spam protection only if a form is approved.
+- Defer analytics and Buy Me Momo. The approved contact inbox is covered above.
 
 ## Stages 6.2–6.3 — Owner sign-in
 

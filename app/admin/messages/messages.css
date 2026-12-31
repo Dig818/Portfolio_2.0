@@ -1,0 +1,12 @@
+.mail-note { margin-bottom:1.5rem; }
+.mail[data-unread=true] { box-shadow:inset 3px 0 var(--palette-accent); }
+.mail header, .mail footer, .mail-pages { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; }
+.mail header { justify-content:space-between; margin-bottom:1.25rem; font:500 .83rem var(--font-mono); }
+.mail header strong { color:var(--palette-accent); }
+.mail > a { text-decoration:underline; text-underline-offset:3px; }
+.desk .mail h2 { margin-bottom:.25rem; }
+.desk .mail p { margin-block:1.5rem; max-width:68ch; white-space:pre-wrap; color:inherit; font-size:1rem; line-height:1.6; }
+.mail footer { padding-top:.875rem; border-top:var(--desk-line); }
+.desk .mail form { padding:0; border:none; }
+.mail small { margin-left:auto; }
+.mail-pages { margin-top:1rem; }

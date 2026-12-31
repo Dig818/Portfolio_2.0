@@ -10,6 +10,7 @@ import { profileURL } from "./site/paths";
 type PageProps = { site:Site; preview:boolean };
 import { TransitionStage, useSectionTransition } from "./section-transition";
 import type { Project } from "./projects/data";
+import { ContactForm } from "./contact-form";
 import { Work, animateWork } from "./work";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -67,19 +68,24 @@ function Contact({site:{profile,homepage:h,credentials},preview}:PageProps) {
       </div>
     </div>
     <footer>
-      <h3>{h.contactFirst}<br />{h.contactLast}<span>.</span></h3>
-      <div id="contact" className="email" role="group" aria-label={"Contact "+profile.first} tabIndex={-1}>
-        <p>{h.message}</p>
-        <div className="contact-actions">
-          {profile.email && <a className="contact-primary" href={`mailto:${profile.email}?subject=Project%20inquiry`}>{h.emailLabel} ↗</a>}
-          {profile.linkedIn && <a href={profile.linkedIn}>{h.linkedInLabel} ↗</a>}
-          {profile.cv && <a download href={profileURL(profile.cv,preview)}>{h.cvLabel} ↓</a>}
+      <div className="hire-layout" id="contact" tabIndex={-1}>
+        <div>
+          <h3>{h.contactFirst}<br />{h.contactLast}<span>.</span></h3>
+          <div className="email" role="group" aria-label={"Contact "+profile.first}>
+            <p>{h.message}</p>
+            <div className="contact-actions">
+              {profile.email && <a className="contact-primary" href={`mailto:${profile.email}?subject=Project%20inquiry`}>{h.emailLabel} ↗</a>}
+              {profile.linkedIn && <a href={profile.linkedIn}>{h.linkedInLabel} ↗</a>}
+              {profile.cv && <a download href={profileURL(profile.cv,preview)}>{h.cvLabel} ↓</a>}
+            </div>
+            {profile.email && <div className="contact-address">
+              <span>{profile.email}</span>
+              <button type="button" onClick={copy}>Copy email ⧉</button>
+              <output>{status}</output>
+            </div>}
+          </div>
         </div>
-        {profile.email && <div className="contact-address">
-          <span>{profile.email}</span>
-          <button type="button" onClick={copy}>Copy email ⧉</button>
-          <output>{status}</output>
-        </div>}
+        <ContactForm preview={preview} />
       </div>
       <div className="foot-line"><span>{profile.location} · <time>{time}</time></span>
         <a href="#intro">Back to top ↑</a>

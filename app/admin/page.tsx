@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { MessageSummary } from "./messages/summary";
 import Link from "next/link";
 import { liveSite } from "../site/read";
 import "@fontsource-variable/outfit";
@@ -36,6 +38,7 @@ export default async function Admin() {
           <Link className="desk-row" href="/admin/project-files">All project files <span aria-hidden>→</span></Link>
         </section>
         <div className="desk-side">
+          <Suspense fallback={<p>Checking messages…</p>}><MessageSummary /></Suspense>
           <section className="desk-panel">
             <h2>Latest draft</h2>
             {drafts?.length ? <Link className="desk-row" href={"/admin/project-files/" + drafts[0].id}>

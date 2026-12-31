@@ -27,6 +27,8 @@ test("project publishing, ordering and storage policies on PostgreSQL", async t 
   await db.exec(await readFile(new URL("../supabase/migrations/20261229174200_project_files.sql",import.meta.url),"utf8"));
   await db.exec(await readFile(new URL("../supabase/migrations/20261230041521_site_content.sql",import.meta.url),"utf8"));
   await db.exec(await readFile(new URL("../supabase/migrations/20261230045912_credentials_settings.sql",import.meta.url),"utf8"));
+  await db.exec(await readFile(new URL("../supabase/migrations/20261231090308_contact_inbox.sql",import.meta.url),"utf8"));
+  await db.exec("insert into portfolio_private.contact_config(key_hash) values(encode(sha256('test'),'hex'))");
   await db.exec(`insert into portfolio_private.owner(user_id) values ('${owner}')`);
   const as = (id,level="aal2") => db.exec(`reset role;set test.uid='${id}';set test.aal='${level}';set role authenticated`);
   const anon = () => db.exec("reset role; set role anon");
@@ -133,8 +135,38 @@ test("project publishing, ordering and storage policies on PostgreSQL", async t 
   assert.deepEqual(await files(),["draft","social"]);
   assert.deepEqual((await site()).credentials.entries,[]);
   await as(owner);
+  await anon();
+  const submit = async (id, body="Project details", key="test") =>
+    (await db.query("select public.submit_contact($1,$2,'Visitor','user@example.org','Project',$3) result",
+      [key,id,body])).rows[0].result;
+  const inbox = async () => (await db.query("select * from contact_messages")).rows;
+  await assert.rejects(inbox());
+  await assert.rejects(submit(one.id,"Project details","wrong"));
+  await assert.rejects(submit(one.id,"short"));
+  assert.equal(await submit(one.id),"saved");
+  assert.equal(await submit(one.id),"duplicate");
+  assert.equal(await submit(two.id),"duplicate");
+  await assert.rejects(db.exec(`select public.contact_delivery('wrong','${one.id}','accepted')`));
+  await db.exec(`select public.contact_delivery('test','${one.id}','accepted')`);
+  for (const [id,aal] of [[owner,"aal1"],[other,"aal2"]]) {
+    await as(id,aal);
+    assert.deepEqual(await inbox(),[]);
+    await db.exec("update contact_messages set is_read=true");
+  }
+  await as(owner);
+  assert.equal((await inbox())[0].is_read,false);
+  assert.equal((await inbox())[0].delivery,"accepted");
+  await db.exec("update contact_messages set is_read=true");
+  assert.equal((await inbox())[0].is_read,true);
+  await assert.rejects(db.exec("update contact_messages set body='Changed content'"));
+  await anon();
+  assert.equal(await submit(two.id,"Second project"),"saved");
+  assert.equal(await submit(other,"Third project"),"saved");
+  assert.equal(await submit(owner,"Fourth project"),"limited");
+  await as(owner);
   await db.exec("reset role; update auth.mfa_factors set status='unverified'; set role authenticated");
   assert.equal(await isOwner(),false);
+  assert.deepEqual(await inbox(),[]);
   assert.equal((await rows()).length,0);
   assert.equal((await db.query("select area from site_content")).rows.length,0);
   assert.deepEqual(await files(),["draft","social"]);
