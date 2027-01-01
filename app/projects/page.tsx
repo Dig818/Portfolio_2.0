@@ -28,7 +28,7 @@ export default async function ProjectFiles() {
               <p className="short-teaser">{project.shortTeaser}</p>
             </div>
             <span className="open-file" aria-hidden="true">
-              <span className="pass-barcode" />↗
+              <span className="pass-barcode" /><span className="link-arrow" aria-hidden="true">↗</span>
             </span>
           </Link>
         ))}

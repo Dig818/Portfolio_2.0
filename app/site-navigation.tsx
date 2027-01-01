@@ -106,13 +106,17 @@ export function SiteNavigation({ initialTheme, hasWork }: { initialTheme: Theme;
   const [active, setActive] = useState("");
   const [compact, setCompact] = useState(false);
   useGSAP(() => {
+    const bars = document.querySelectorAll<HTMLElement>(".nav-progress");
     const sections = destinations.map(([id]) => document.getElementById(id)!);
     let thresholds: number[] = [];
     let bottom = Infinity;
     let currentId: string | undefined;
     let compactState: boolean | undefined;
 
-    function update() {
+    function update(trigger?: ScrollTrigger) {
+      if (trigger) {
+        for (const bar of bars) bar.style.transform = "scaleX(" + trigger.progress + ")";
+      }
       const position = window.scrollY;
       const nextCompact = position > 6;
       if (nextCompact !== compactState) {
@@ -224,12 +228,14 @@ export function SiteNavigation({ initialTheme, hasWork }: { initialTheme: Theme;
     <>
       <header className="top-bar" data-compact={compact}>
         <div className="nav-pill">
+        <span className="nav-progress" aria-hidden="true" />
         <a href="#intro" className="monogram" aria-label="DK, introduction"></a>
         <SectionLinks destinations={destinations} active={active} />
         <ThemePicker id="desktop-theme" theme={theme} onChange={revealTheme} desktop />
         </div>
       </header>
       <header className="mobile-header" data-compact={compact}>
+        <span className="nav-progress" aria-hidden="true" />
         <a href="#intro" className="monogram" aria-label="DK, introduction"></a>
         <button className="menu-toggle" type="button" aria-label="Open menu"
           aria-haspopup="dialog" aria-controls="mobile-menu" onClick={() => dialog.current?.showModal()}>

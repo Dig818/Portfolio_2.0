@@ -42,7 +42,7 @@ export async function Home({site:override, preview=false}: {site?:Site; preview?
               <p className="hero-role">{profile.role}</p>
               <p className="hero-location">{profile.location}</p>
               <div className="hero-actions">
-                <a href={"#"+primary} className="hero-primary">{primary===h.primaryTarget ? h.primary : "View Craft"} <span aria-hidden="true">↗</span></a>
+                <a href={"#"+primary} className="hero-primary">{primary===h.primaryTarget ? h.primary : "View Craft"} <span className="link-arrow" aria-hidden="true">↗</span></a>
                 {primary!==secondary && <a href={"#"+secondary} className="hero-secondary">{secondary===h.secondaryTarget?h.secondary:"View Craft"}</a>}
               </div>
             </div>

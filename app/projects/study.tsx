@@ -34,7 +34,7 @@ function StoryBlock({ block, preview }: { block: Block; preview: boolean }) {
     case "links": {
       const links = block.items.filter(link => link.url && link.label);
       return links.length > 0 && <section><ul className="case-links">
-        {links.map((item,i) => <li key={i}><a href={item.url} target="_blank" rel="noopener noreferrer">{item.label} ↗</a></li>)}
+        {links.map((item,i) => <li key={i}><a href={item.url} target="_blank" rel="noopener noreferrer">{item.label} <span className="link-arrow" aria-hidden="true">↗</span></a></li>)}
       </ul></section>;
     }
   }

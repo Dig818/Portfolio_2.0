@@ -170,7 +170,7 @@ function ProjectFile({ project, index }: { project: Project; index: number }) {
       </span>
       <span className="file-caption">
         <span>{project.title}</span>
-        <span aria-hidden="true">Open file ↗</span>
+        <span aria-hidden="true">Open file <span className="link-arrow" aria-hidden="true">↗</span></span>
       </span>
     </Link>
   );
@@ -183,7 +183,7 @@ export function Work({ projects }: { projects: Project[] }) {
         <TransitionStage variant="T4" />
         <div className="work-heading">
           <h2 id="work-heading">Selected Work</h2>
-          <Link className="eyebrow all-files" data-hover="" href="/projects">View all files ↗</Link>
+          <Link className="eyebrow all-files" data-hover="" href="/projects">View all files <span className="link-arrow" aria-hidden="true">↗</span></Link>
         </div>
         <div className="reel" data-arrival="">
           {projects.map((project, index) => <ProjectFile key={project.slug} project={project} index={index} />)}

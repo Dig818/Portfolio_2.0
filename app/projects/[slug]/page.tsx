@@ -30,13 +30,13 @@ export default async function CaseStudy(props: Props) {
       {projects.length > 1 && <nav aria-labelledby="other-projects">
         <div className="related-heading">
           <h2 id="other-projects">More work</h2>
-          <Link href="/projects">All project files ↗</Link>
+          <Link href="/projects">All project files <span className="link-arrow" aria-hidden="true">↗</span></Link>
         </div>
         <div className="related-files">
           {projects.map((other, i) => i === index ? null : (
             <Link key={other.slug} href={`/projects/${other.slug}`}>
               <Cover project={projectCard(other,i)} index={i} />
-              <span>{other.title} <span aria-hidden="true">↗</span></span>
+              <span>{other.title} <span className="link-arrow" aria-hidden="true">↗</span></span>
             </Link>
           ))}
         </div>

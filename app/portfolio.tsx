@@ -43,7 +43,7 @@ function Contact({site,preview}:PageProps) {
               {rows.map(row=><article key={row.id}>
                 <h4>{row.title}</h4><span>{row.issuer}</span>
                 {row.date && <time dateTime={row.date}> · {row.date}</time>}
-                <div>{row.url && <a href={row.url}>Verify ↗</a>}
+                <div>{row.url && <a href={row.url}>Verify <span className="link-arrow" aria-hidden="true">↗</span></a>}
                   {row.document && <a download href={profileURL(row.document,preview)}>Download PDF ↓</a>}</div>
               </article>)}
             </div>;

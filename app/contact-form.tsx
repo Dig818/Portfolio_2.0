@@ -147,69 +147,73 @@ export function ContactForm({preview}:{preview:boolean}) {
 
   return <form data-topic={topic} ref={form} method="post" action="/api/contact" className="brief" onSubmit={submit}
     aria-label="Send a message" onChange={resetFeedback}>
-    <div className="brief-head">
-      <span className="monogram" aria-hidden="true" />
-      <span>{mode.title}</span>
-      {topic === "Hello" ? <svg className="postmark" viewBox="0 0 102 46" fill="none"
-        stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-        {[14,20,26,32].map(y=><path key={y} d={`M2 ${y} q8 -5 16 0 t16 0 t16 0 t12 0`} />)}
-        <g transform="rotate(-12 77 23)">
-          <circle cx="77" cy="23" r="21" />
-          <circle cx="77" cy="23" r="18" strokeDasharray="2 2" />
-          <path d="M65 27l9-12 6 8 4-5 6 9zM71 19l4 1 2-1" />
-          <circle cx="82" cy="14" r="1.5" fill="currentColor" />
-        </g>
-      </svg> : <span className="pass-barcode" aria-hidden="true" />}
+    <div className="brief-sheet">
+      <span className="laminate" aria-hidden="true" />
+      <div className="brief-head">
+        <span className="monogram" aria-hidden="true" />
+        <span>{mode.title}</span>
+        {topic === "Hello" ? <svg className="postmark" viewBox="0 0 102 46" fill="none"
+          stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          {[14,20,26,32].map(y=><path key={y} d={`M2 ${y} q8 -5 16 0 t16 0 t16 0 t12 0`} />)}
+          <g transform="rotate(-12 77 23)">
+            <circle cx="77" cy="23" r="21" />
+            <circle cx="77" cy="23" r="18" strokeDasharray="2 2" />
+            <path d="M65 27l9-12 6 8 4-5 6 9zM71 19l4 1 2-1" />
+            <circle cx="82" cy="14" r="1.5" fill="currentColor" />
+          </g>
+        </svg> : null}
+        <span className="pass-barcode" aria-hidden="true" hidden={topic==="Hello"}><i className="scan" /></span>
+      </div>
+      <div role="status">{sent && <div className="brief-receipt">
+        <strong>Received ✓</strong>
+        <p>{mode.receipt}</p>
+        <button type="button" onClick={()=>{
+          resetFeedback();
+          setState("ready");
+          setMessage("");
+          setRole("");
+          setChoices({Project:"",Hiring:"",Hello:""});
+          setPrevious(null);
+          setTopic("Project");
+        }}>Send another <span className="link-arrow" aria-hidden="true">↗</span></button>
+      </div>}</div>
+      {!sent && <>
+        <fieldset disabled={busy}>
+          <legend className="sr-only">What’s this about?</legend>
+          <div className="brief-topics">
+            <span className="topic-slider" style={{left:topics.indexOf(topic)*100/3+"%"}} aria-hidden />
+            {topics.map(item=>
+              <label key={item}>
+                <input className="sr-only" type="radio" name="topic" value={item}
+                  checked={topic===item} onChange={()=>switchMode(item)} />
+                <span>{item}</span>
+              </label>)}
+          </div>
+          <input hidden name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+          <div className="brief-sender">
+            <label className="brief-field">Name
+              <input required name="name" autoComplete="name" maxLength={80} placeholder="Your name" />
+            </label>
+            <label className="brief-field">Email
+              <input required type="email" name="email" autoComplete="email" maxLength={254}
+                placeholder={topic==="Hiring" ? "you@studio.com" : "you@example.com"} />
+            </label>
+          </div>
+          <div className="mode-stage">
+            {previous && options(previous,true)}
+            {options(topic)}
+          </div>
+          <label className="brief-field">{mode.message}
+            <small aria-hidden>{body.length} / 2500</small>
+            <textarea required name="body" minLength={10} maxLength={2500} rows={topic==="Hello" ? 2 : 3}
+              aria-invalid={remaining<0} data-lenis-prevent="" value={message}
+              placeholder={icebreakers[choice] ?? mode.prompt} onChange={event=>setMessage(event.target.value)} />
+          </label>
+        </fieldset>
+        {remaining<0 ? <p role="alert">Shorten your message by {-remaining} characters to include your selections.</p>
+          : error && <p role="alert">{error}</p>}
+      </>}
     </div>
-    <div role="status">{sent && <div className="brief-receipt">
-      <strong>Received ✓</strong>
-      <p>{mode.receipt}</p>
-      <button type="button" onClick={()=>{
-        resetFeedback();
-        setState("ready");
-        setMessage("");
-        setRole("");
-        setChoices({Project:"",Hiring:"",Hello:""});
-        setPrevious(null);
-        setTopic("Project");
-      }}>Send another ↗</button>
-    </div>}</div>
-    {!sent && <>
-      <fieldset disabled={busy}>
-        <legend className="sr-only">What’s this about?</legend>
-        <div className="brief-topics">
-          <span className="topic-slider" style={{left:topics.indexOf(topic)*100/3+"%"}} aria-hidden />
-          {topics.map(item=>
-            <label key={item}>
-              <input className="sr-only" type="radio" name="topic" value={item}
-                checked={topic===item} onChange={()=>switchMode(item)} />
-              <span>{item}</span>
-            </label>)}
-        </div>
-        <input hidden name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-        <div className="brief-sender">
-          <label className="brief-field">Name
-            <input required name="name" autoComplete="name" maxLength={80} placeholder="Your name" />
-          </label>
-          <label className="brief-field">Email
-            <input required type="email" name="email" autoComplete="email" maxLength={254}
-              placeholder={topic==="Hiring" ? "you@studio.com" : "you@example.com"} />
-          </label>
-        </div>
-        <div className="mode-stage">
-          {previous && options(previous,true)}
-          {options(topic)}
-        </div>
-        <label className="brief-field">{mode.message}
-          <small aria-hidden>{body.length} / 2500</small>
-          <textarea required name="body" minLength={10} maxLength={2500} rows={topic==="Hello" ? 2 : 3}
-            aria-invalid={remaining<0} data-lenis-prevent="" value={message}
-            placeholder={icebreakers[choice] ?? mode.prompt} onChange={event=>setMessage(event.target.value)} />
-        </label>
-      </fieldset>
-      {remaining<0 ? <p role="alert">Shorten your message by {-remaining} characters to include your selections.</p>
-        : error && <p role="alert">{error}</p>}
-    </>}
     {/* Keep the perforation and button attached to the same scrub after Send another. */}
     <div className="brief-stub" hidden={sent}>
       <span aria-hidden className="brief-rule" />
