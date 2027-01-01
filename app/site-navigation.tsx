@@ -108,6 +108,11 @@ export function SiteNavigation({ initialTheme, hasWork }: { initialTheme: Theme;
   useGSAP(() => {
     const bars = document.querySelectorAll<HTMLElement>(".nav-progress");
     const sections = destinations.map(([id]) => document.getElementById(id)!);
+    const headers = document.querySelectorAll<HTMLElement>(".top-bar, .mobile-header");
+    const voucher = document.querySelector<HTMLElement>(".momo");
+    let release = Infinity;
+    let height = 0;
+    let shift = 0;
     let thresholds: number[] = [];
     let bottom = Infinity;
     let currentId: string | undefined;
@@ -118,6 +123,11 @@ export function SiteNavigation({ initialTheme, hasWork }: { initialTheme: Theme;
         for (const bar of bars) bar.style.transform = "scaleX(" + trigger.progress + ")";
       }
       const position = window.scrollY;
+      const nextShift = Math.min(height, Math.max(0, position - release));
+      if (shift !== nextShift) {
+        shift = nextShift;
+        headers.forEach(header => header.style.setProperty("--nav-lift", `-${shift}px`));
+      }
       const nextCompact = position > 6;
       if (nextCompact !== compactState) {
         compactState = nextCompact;
@@ -135,7 +145,14 @@ export function SiteNavigation({ initialTheme, hasWork }: { initialTheme: Theme;
     function measure() {
       const offset = window.scrollY - innerHeight * .35;
       thresholds = sections.map(section => section.getBoundingClientRect().top + offset);
-      bottom = document.documentElement.scrollHeight - innerHeight - 2;
+      const maxScroll = document.documentElement.scrollHeight - innerHeight;
+      bottom = maxScroll - 2;
+      if (voucher) {
+        height = Math.max(...Array.from(headers, header => header.offsetHeight));
+        const edge = voucher.getBoundingClientRect().top + window.scrollY - height - 20;
+        // Only release on screens that need it. Never leave half a pill at the scroll limit.
+        release = edge < maxScroll ? Math.min(edge, maxScroll - height) : Infinity;
+      }
       update();
     }
 
@@ -143,7 +160,12 @@ export function SiteNavigation({ initialTheme, hasWork }: { initialTheme: Theme;
     const resize = new ResizeObserver(measure);
     resize.observe(document.body);
     measure();
-    return () => resize.disconnect();
+    if (voucher) resize.observe(voucher);
+    headers.forEach(header => resize.observe(header));
+    return () => {
+      resize.disconnect();
+      headers.forEach(header => header.style.removeProperty("--nav-lift"));
+    };
   }, { dependencies: [hasWork], revertOnUpdate: true });
   const dialog = useRef<HTMLDialogElement>(null);
 

@@ -333,7 +333,7 @@ The dashboard surfaces unread inquiries. Messages keeps the sender, local time, 
 
 Tune `hire`, `momo` and `curtain` in `app/contact-motion.ts`. The ticket swings into place from top 90% to center 42% with a barcode scan and a separate perforated stub. On stacked layouts, measure the ticket independently of the invitation. Keep the ticket flat for navigation and typing. Form mode changes remain independent in `modeMotion`. The address copies directly and the footer keeps the mail link.
 
-Group the editable Momo copy and illustrated action in a single voucher. The opaque page and its contours end after Momo. Measure the moving page edge to reveal the matte footer, which sticks only when it fits below the desktop navbar. Reduced motion keeps the whole layout in normal flow. Shared hover and press timings live in `app/tokens.css`.
+Group the editable Momo copy and illustrated action in a single voucher. The opaque page and its contours end after Momo. Measure the moving page edge to reveal the matte footer, which sticks only when it fits below the desktop navbar. When the sticky navigation would cover the Momo voucher, let it scroll off above the voucher and return on reverse scroll or keyboard focus. Reduced motion keeps the whole layout in normal flow. Shared hover and press timings live in `app/tokens.css`.
 
 Return scrolling as soon as the intro cover clears. Fade the navbar in at its final position while supporting elements finish arriving.
 

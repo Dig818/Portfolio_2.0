@@ -13,6 +13,9 @@
   clip-path: inset(-100vh 0 0 round 0 0 var(--edge) var(--edge));
 }
 .top-bar, .mobile-header { z-index: 50; }
+:is(.top-bar, .mobile-header):not(:has(:focus-visible, details[open])) {
+  translate: 0 var(--nav-lift, 0px);
+}
 .closing-rule {
   position: absolute;
   inset: 0 0 auto;
@@ -191,6 +194,12 @@
 .return-top { align-self: start; }
 .footer-brand { display: block; width: 100%; color: var(--palette-ink); font: 98px var(--font-display); }
 .curtain > small { display: block; margin-top: 1.5rem; }
+/* Give the voucher a full top edge above the footer on short laptop screens. */
+@media (min-width: 64rem) and (max-height: 56rem) {
+  .closing.curtain { padding-bottom: 1.5rem; }
+  .footer-index { padding-block: 4svh 3svh; }
+  .momo { --voucher-pad: clamp(1.25rem, 3.5svh, 3rem); }
+}
 @media (max-width: 58rem) {
   .hero-shell { --edge: 16px; }
   .closing.curtain { padding-bottom: 1.5rem; }
