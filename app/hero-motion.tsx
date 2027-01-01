@@ -110,6 +110,15 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
   let animation: gsap.core.Timeline | undefined;
   let launchFrame = 0;
 
+  let locked = true;
+  function unlock() {
+    if (!locked) return;
+    locked = false;
+    body.inert = inert;
+    root.style.overflow = overflow;
+    root.style.scrollbarGutter = gutter;
+  }
+
   function finish() {
     if (done) return;
     done = true;
@@ -119,11 +128,7 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
     split?.revert();
     removeCover();
     if (reload) history.scrollRestoration = restoration;
-    body.inert = inert;
-    root.style.overflow = overflow;
-    root.style.scrollbarGutter = gutter;
-    // Coalesce the cover's layout change with any pending viewport refresh.
-    ScrollTrigger.refresh(true);
+    unlock();
   }
 
   function settle() {
@@ -132,9 +137,12 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
     animation?.revert();
     const start = words.map(word => word.getBoundingClientRect());
     removeCover();
+    // Hand scrolling back as soon as the cover clears, before the supporting stagger.
+    unlock();
+    ScrollTrigger.refresh(true);
     const end = words.map(word => word.getBoundingClientRect());
     const supporting = Array.from(document.querySelectorAll<HTMLElement>(
-      ".top-bar, .mobile-header, .hero-role, .hero-location, .hero-actions, .pass-stage, .scroll-hint"
+      ".hero-role, .hero-location, .hero-actions, .pass-stage, .scroll-hint"
     )).filter(element => element.offsetHeight > 0);
     const move = gsap.timeline({ paused: true, onComplete: finish, defaults: { ease: intro.settleEase } });
     animation = move;
@@ -149,6 +157,8 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
         .to(word, { y: 0, duration: intro.settle }, 0)
         .to(word, { x: 0, scale: 1, duration: intro.settle - intro.breakLead }, intro.breakLead);
     });
+    // Keep sticky navigation at its final coordinates from the first interactive frame.
+    move.from(".top-bar, .mobile-header", { opacity: 0, duration: intro.breakLead, ease: intro.slideEase }, 0);
     move.from(supporting, {
       y: 20, opacity: 0, duration: intro.slide, stagger: intro.slideStagger, ease: intro.slideEase,
     }, intro.breakLead);
