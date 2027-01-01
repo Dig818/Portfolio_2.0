@@ -254,14 +254,14 @@ body { isolation: isolate; color: var(--palette-muted); }
 }
 .file-card:focus-visible .file-art { border-color: var(--palette-accent); }
 @media (hover:hover) {
-  .file-card:hover .file-art { border-color: var(--palette-accent); }
+  a.file-card:hover .file-art { border-color: var(--palette-accent); }
 }
 @media (prefers-reduced-motion:no-preference) {
   .file-frame { transition: transform var(--file-hover); }
   .file-card:focus-visible .file-frame { transform: scale(var(--file-zoom)); }
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .file-card:hover .file-frame { transform: scale(var(--file-zoom)); }
+  a.file-card:hover .file-frame { transform: scale(var(--file-zoom)); }
 }
 .frames {
   display: flex; align-items: center; justify-content: center; position: relative;
@@ -281,6 +281,14 @@ body { isolation: isolate; color: var(--palette-muted); }
 .craft-frame span { display: block; font: min(40cqw,50cqh)/1.4 var(--font-display); letter-spacing: -.04em; }
 .discipline small { color: var(--palette-accent); }
 .bio { margin-top: 0; }
+.bio-portrait {
+  display: block;
+  width: min(100%, 18rem);
+  height: auto;
+  margin-top: 1.5rem;
+  border: 1px solid var(--palette-line);
+  border-radius: .75rem;
+}
 .bio summary { padding-block: 1rem; text-decoration: underline; text-underline-offset: .25em; font-size: .9em; }
 #about { padding-bottom: 3rem; }
 @media (max-width: 760px) {

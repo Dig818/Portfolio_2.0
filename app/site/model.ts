@@ -25,7 +25,7 @@ export const targets = ["work","craft","about","contact"] as const;
 export const momoDefaults = {
   visible: true,
   heading: "Fuel the next build",
-  message: "Enjoyed the work? Treat me to a plate of momo in Kathmandu.",
+  message: "Enjoyed the work? Treat me to a plate of momo.",
   label: "Buy Me a Momo",
   url: "https://buymemomo.com/digdarshan",
 };

@@ -12,7 +12,7 @@ export const passContent = {
 };
 
 export const profile = {
-  intro: "I’m Digdarshan, a UI/UX designer and web developer based in Kathmandu, Nepal.",
+  intro: "I’m Digdarshan, a UI/UX designer and web developer.",
   story: "I like working on the part of a design you can’t see in a still frame. Take the pass above. I drew the notch in the K, then worked out how the ticket should turn when you pull it by one corner.",
   qualification: "Bachelor of Information Technology",
   college: "Texas College of Management & IT",
@@ -32,5 +32,5 @@ export const labels = ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwin
 
 export const siteMetadata = {
   title: "Digdarshan Khadka | UI/UX Designer & Web Developer",
-  description: "Digdarshan Khadka, a UI/UX designer and web developer in Kathmandu, Nepal.",
+  description: "Digdarshan Khadka, a UI/UX designer and web developer.",
 };

@@ -8,9 +8,11 @@ import { ContactForm } from "./contact-form";
 import "./contact-footer.css";
 
 function LocalTime({profile}:{profile:Profile}) {
-  const [time, setTime] = useState("");
+  const [time, setTime] = useState("--:--:-- --");
   useEffect(() => {
-    const format = new Intl.DateTimeFormat("en-GB", {timeZone:profile.zone, timeStyle:"medium"});
+    const format = new Intl.DateTimeFormat("en-US", {
+      timeZone: profile.zone, hour12: true, hour: "2-digit", minute: "2-digit", second: "2-digit",
+    });
     const tick = () => setTime(format.format(new Date()));
     tick();
     const timer = setInterval(tick, 1000);
@@ -96,7 +98,7 @@ export function ContactFooter({site:{profile,homepage},preview}:Props) {
     </div>
     {momo.visible && <aside className="momo" ref={support}>
       <div className="voucher-copy">
-        <span>Support • KTM</span>
+        <span>Support</span>
         <h3>{momo.heading}</h3>
         <p>{momo.message}</p>
       </div>

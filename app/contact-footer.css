@@ -187,7 +187,7 @@
 .footer-index > :is(div,nav) { display: grid; justify-items: start; }
 .footer-index > :is(div,nav) > span, .closing small, .footer-time time { font: var(--print); }
 .footer-index > :is(div,nav) > span { text-transform: uppercase; letter-spacing: .08em; margin-bottom: .75rem; }
-.footer-time time { font-size: 1.35rem; line-height: 44px; color: var(--palette-ink); }
+.footer-time time { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: clamp(1rem, 5vw, 1.35rem); line-height: 44px; color: var(--palette-ink); }
 .return-top { align-self: start; }
 .footer-brand { display: block; width: 100%; color: var(--palette-ink); font: 98px var(--font-display); }
 .curtain > small { display: block; margin-top: 1.5rem; }

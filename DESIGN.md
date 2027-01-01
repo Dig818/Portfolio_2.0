@@ -307,7 +307,7 @@ Adapt the [file register](https://www.figma.com/design/X9kf9sYKnpBh0cizewwTKN/?n
 
 ### Stage 6.6 — Profile and Homepage
 
-The owner edits identity separately from homepage copy. Both share the public page renderer for saved previews. Keep the backstage pass recognizable with an angled ink stamp and three diagonal cuts in place of the status dot. “Taking briefs” is editable in Profile. Empty availability removes the imprint. Dashboard counts explain why Work is hidden before the first project goes live.
+The owner edits identity separately from homepage copy. Both share the public page renderer for saved previews. Keep the backstage pass recognizable with an angled ink stamp and three diagonal cuts in place of the status dot. “Taking briefs” is editable in Profile. Empty availability removes the imprint. Selected Work fills unpublished positions with non-clickable Coming Soon proofs from app/projects/data.ts. Publishing replaces them in display order. Only published projects enter the directory.
 
 ### Stage 6.7 — Credentials and search appearance
 
@@ -336,3 +336,5 @@ Tune `hire`, `momo` and `curtain` in `app/contact-motion.ts`. The ticket swings 
 Group the editable Momo copy and illustrated action in a single voucher. The opaque page and its contours end after Momo. Measure the moving page edge to reveal the matte footer, which sticks only when it fits below the desktop navbar. Reduced motion keeps the whole layout in normal flow. Shared hover and press timings live in `app/tokens.css`.
 
 Return scrolling as soon as the intro cover clears. Fade the navbar in at its final position while supporting elements finish arriving.
+
+Behind the Screen shares the optional Profile portrait with the pass, at its natural aspect ratio. Credentials remain text entries with optional verification and PDF download. Keep the pass location code and the footer’s 12-hour local clock as the two visible location references.

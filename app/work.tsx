@@ -82,7 +82,7 @@ function makeBend(card: HTMLElement) {
 export function animateWork(root: HTMLElement) {
   const stage = root.querySelector<HTMLElement>(".gallery");
   if (!stage) return;
-  const cards = Array.from(stage.querySelectorAll<HTMLAnchorElement>(".file-card"));
+  const cards = Array.from(stage.querySelectorAll<HTMLElement>(".file-card"));
   if (cards.length < 2) return;
   const reel = stage.querySelector<HTMLElement>(".reel")!;
   reel.dataset.pinned = "true";
@@ -155,7 +155,7 @@ function Artwork({ project, index }: { project: Project; index: number }) {
     return <Image unoptimized fill src={project.image} alt={project.alt ?? project.title} sizes="(max-width: 760px) 81vw, 49vw" />;
   }
   return <span className="proof" aria-hidden="true">
-    <span className="file-id"><span /> Production file</span>
+    <span className="file-id"><span /> {project.comingSoon ? `File ${twoDigits(index + 1)} / 03` : "Production file"}</span>
     <span className="file-number" data-number={twoDigits(index + 1)}>{twoDigits(index + 1)}</span>
     <span className="file-register">+</span>
     <span className="pass-barcode" />
@@ -163,17 +163,18 @@ function Artwork({ project, index }: { project: Project; index: number }) {
 }
 
 function ProjectFile({ project, index }: { project: Project; index: number }) {
-  return (
-    <Link className="file-card" href={`/projects/${project.slug}`} aria-label={`Open ${project.title}`}>
+  const content = <>
       <span className="file-frame">
         <span className="file-art"><Artwork project={project} index={index} /></span>
       </span>
       <span className="file-caption">
         <span>{project.title}</span>
-        <span aria-hidden="true">Open file <span className="link-arrow" aria-hidden="true">↗</span></span>
+        {project.comingSoon ? <span>{project.shortTeaser}</span> : <span aria-hidden="true">Open file <span className="link-arrow" aria-hidden="true">↗</span></span>}
       </span>
-    </Link>
-  );
+    </>;
+  return project.comingSoon
+    ? <article className="file-card">{content}</article>
+    : <Link className="file-card" href={`/projects/${project.slug}`} aria-label={`Open ${project.title}`}>{content}</Link>;
 }
 
 export function Work({ projects }: { projects: Project[] }) {
@@ -183,10 +184,10 @@ export function Work({ projects }: { projects: Project[] }) {
         <TransitionStage variant="T4" />
         <div className="work-heading">
           <h2 id="work-heading">Selected Work</h2>
-          <Link className="eyebrow all-files" data-hover="" href="/projects">View all files <span className="link-arrow" aria-hidden="true">↗</span></Link>
+          {projects.some(project => !project.comingSoon) && <Link className="eyebrow all-files" data-hover="" href="/projects">View all files <span className="link-arrow" aria-hidden="true">↗</span></Link>}
         </div>
         <div className="reel" data-arrival="">
-          {projects.map((project, index) => <ProjectFile key={project.slug} project={project} index={index} />)}
+          {projects.map((project, index) => <ProjectFile key={project.comingSoon ? `slot:${index}` : project.slug} project={project} index={index} />)}
         </div>
         <div className="file-rail" aria-hidden="true"><div className="file-progress" /></div>
       </div>

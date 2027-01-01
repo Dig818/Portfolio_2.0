@@ -30,14 +30,14 @@ const modes = {
   },
   Hello: {
     title: "A note to DK", label: "What’s on your mind?",
-    options: ["Design & motion", "Grab momo in KTM", "Collab idea", "Just saying hi"],
+    options: ["Design & motion", "Grab momo", "Collab idea", "Just saying hi"],
     prompt: "Hi Digdarshan, I came across your work and…",
-    message: "Your note", send: "Send a note", receipt: "Your note made it to Kathmandu. Thanks for saying hi!",
+    message: "Your note", send: "Send a note", receipt: "Note received. Thanks for saying hi!",
   },
 };
 const icebreakers: Record<string,string> = {
   "Design & motion": "I keep replaying this interaction. How would you build it?",
-  "Grab momo in KTM": "I know a spot in Kathmandu with great jhol momo. Free this week?",
+  "Grab momo": "I know a spot with great jhol momo. Free this week?",
   "Collab idea": "I’ve been sketching something. Want to make it together?",
   "Just saying hi": "Namaste from…",
 };

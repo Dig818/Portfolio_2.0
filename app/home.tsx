@@ -1,5 +1,6 @@
 import { liveSite } from "./site/read";
 import { personData } from "./site/seo";
+import { upcoming } from "./projects/data";
 import { published } from "./projects/published";
 import { projectCard } from "./projects/model";
 import { toolNames, type Site } from "./site/model";
@@ -20,16 +21,14 @@ export async function Home({site:override, preview=false}: {site?:Site; preview?
   const {profile,homepage:h} = site;
   const tools = h.tools.map(name=>({name,path:icons[toolNames.indexOf(name)].path}));
   const longest = Math.max(profile.first.length,profile.last.length);
-  const projects = files.slice(0, 3).map((doc, i) => projectCard(doc, i));
-  const hasWork = projects.length > 0;
-  const target = (id:string) => !hasWork && id==="work" ? "craft" : id;
-  const primary = target(h.primaryTarget);
-  const secondary = target(h.secondaryTarget);
+  const live = files.slice(0, 3).map((doc, i) => projectCard(doc, i));
+  const projects = [...live, ...upcoming.slice(live.length)];
+  const { primaryTarget: primary, secondaryTarget: secondary } = h;
   return (
     <>
       {!preview && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:personData(site)}} />}
       <a href="#intro" className="skip-link">Skip to introduction</a>
-      <SiteNavigation initialTheme={theme} hasWork={hasWork} />
+      <SiteNavigation initialTheme={theme} hasWork />
       <main className="hero-shell">
         <div className="page-curtain">
           <section id="intro" tabIndex={-1} className="hero-grid" aria-labelledby="hero-title">
@@ -40,10 +39,9 @@ export async function Home({site:override, preview=false}: {site?:Site; preview?
                   <span key={index} style={{fontSize:Math.min(1,10/longest)+"em"}}><i>{name}</i>{index===0?" ":null}</span> )}
               </h1>
               <p className="hero-role">{profile.role}</p>
-              <p className="hero-location">{profile.location}</p>
               <div className="hero-actions">
-                <a href={"#"+primary} className="hero-primary">{primary===h.primaryTarget ? h.primary : "View Craft"} <span className="link-arrow" aria-hidden="true">↗</span></a>
-                {primary!==secondary && <a href={"#"+secondary} className="hero-secondary">{secondary===h.secondaryTarget?h.secondary:"View Craft"}</a>}
+                <a href={"#"+primary} className="hero-primary">{h.primary} <span className="link-arrow" aria-hidden="true">↗</span></a>
+                {primary!==secondary && <a href={"#"+secondary} className="hero-secondary">{h.secondary}</a>}
               </div>
             </div>
             <InteractivePass site={site} preview={preview} />
@@ -52,7 +50,7 @@ export async function Home({site:override, preview=false}: {site?:Site; preview?
           <Portfolio site={site} preview={preview} projects={projects} key={JSON.stringify(projects)}><ToolStrip tools={tools} /></Portfolio>
         </div>
       </main>
-      <SiteFooter site={site} hasWork={hasWork} />
+      <SiteFooter site={site} hasWork />
     </>
   );
 }

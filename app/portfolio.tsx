@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { profile as profileDefaults } from "./content";
 import type { Site } from "./site/model";
 import { profileURL } from "./site/paths";
 
@@ -30,11 +32,18 @@ export function ToolStrip({ tools }: { tools: { name: string; path: string }[] }
 
 function Contact({site,preview}:PageProps) {
   const {profile,homepage:h,credentials} = site;
+  // Profiles saved with the original starter copy retain it after a default changes.
+  const intro = profile.intro === "I’m Digdarshan, a UI/UX designer and web developer based in Kathmandu, Nepal."
+    ? profileDefaults.intro : profile.intro;
   return <section id="about" className="chapter">
     <TransitionStage variant="T3" />
     <div className="bio" data-arrival="">
-      <h2>{h.aboutTitle}</h2>
-      <div><p data-follow="">{profile.intro}</p>{profile.story && <p data-follow="">{profile.story}</p>}
+      <div>
+        <h2>{h.aboutTitle}</h2>
+        {profile.portrait && <Image className="bio-portrait" unoptimized width={360} height={450}
+          src={profileURL(profile.portrait,preview)} alt={`${profile.first} ${profile.last}`} />}
+      </div>
+      <div><p data-follow="">{intro}</p>{profile.story && <p data-follow="">{profile.story}</p>}
         {!!credentials.entries.length && <details open={preview}><summary>Education & certificates</summary>
           {(["education","certificate"] as const).map(kind=>{
             const rows=credentials.entries.filter(row=>row.kind===kind);
@@ -77,7 +86,7 @@ export function Portfolio({ children, projects,site,preview }: PageProps & { chi
     return () => media.revert();
   }, {scope: root});
 
-  useSectionTransition({from: ".hero-location", to: "#manifesto", variant: "T1"});
+  useSectionTransition({from: ".hero-role", to: "#manifesto", variant: "T1"});
   useSectionTransition({from: ".work-sheet", to: "#craft", variant: "T6"});
   useSectionTransition({from: ".tool-window", to: "#about", variant: "T3"});
 
