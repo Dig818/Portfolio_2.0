@@ -325,10 +325,12 @@ The back uses the same ticket stock, slot and perforations as the portrait side.
 
 Keep Hire Me in the same chapter. Pair the existing invitation and direct links with a perforated contact sheet on the right. Stack the sheet after the links on narrow screens. Project, Hiring and Hello share contact details and preserve the message during a switch. Keep scope, role details and icebreakers specific to the active mode. Count their plain-text summary toward the message limit. Stamp the receipt only after storage. The form stays inactive in draft previews.
 
-Use the approved Buy Me a Momo link above the footer and in Connect. Keep its visibility and content together in Homepage. Close with the owner’s name, local time and copyright. Use masked type and one-shot arrivals with reduced-motion support.
+Use the approved Buy Me a Momo link above the footer and in Connect. Keep its visibility and content together in Homepage. Close with the owner’s name, local time and copyright. Use masked type and reversible scroll motion with reduced-motion support.
 
 The dashboard surfaces unread inquiries. Messages keeps the sender, local time, email status and reply action together. Admin workspaces use native scrolling and lightweight cover changes. Public pages and full-page previews retain smooth motion.
 
 ### Contact motion
 
-Hire Me and its form enter together at 78% of the viewport. The optional Momo block follows at 85% and footer links at 88%. Only the wordmark tracks scroll, with no pin. Tune these entrances in `app/contact-motion.ts` and the form switch in `modeMotion` in `app/contact-form.tsx`. Keep the contour field global and show the full layout immediately for reduced motion.
+Tune `hire`, `momo` and `curtain` in `app/contact-motion.ts`. The ticket settles by 42% (earlier for a tall stacked form at the Hire Me anchor), stays flat through 68% and drifts upward on exit. Form mode changes remain independent in `modeMotion`. The opaque page and its contours end after Momo. Measure the moving page edge to reveal the matte footer, which sticks only when it fits below the desktop navbar. Reduced motion keeps the whole layout in normal flow.
+
+Return scrolling as soon as the intro cover clears. Fade the navbar in at its final position while supporting elements finish arriving.

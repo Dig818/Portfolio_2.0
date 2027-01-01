@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useContactMotion } from "./contact-motion";
+import { useContactMotion, useFooterMotion } from "./contact-motion";
 import { momoDefaults, type Profile, type Site } from "./site/model";
 import { profileURL } from "./site/paths";
 import { ContactForm } from "./contact-form";
@@ -31,13 +31,12 @@ function MomoPrint() {
   </svg>;
 }
 
-type Props = {site:Site; preview:boolean; hasWork:boolean};
+type Props = {site:Site; preview:boolean};
 
-export function ContactFooter({site:{profile,homepage},preview,hasWork}:Props) {
+export function ContactFooter({site:{profile,homepage},preview}:Props) {
   const [status, setStatus] = useState("");
   const momo = homepage.momo ?? momoDefaults;
-  const { contact, support, footer } = useContactMotion(momo.visible);
-  const name = profile.first + " " + profile.last;
+  const { contact, support } = useContactMotion(momo.visible);
   const copyTimer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(copyTimer.current), []);
   async function copy() {
@@ -78,31 +77,36 @@ export function ContactFooter({site:{profile,homepage},preview,hasWork}:Props) {
       <div><h3>{momo.heading}</h3><p>{momo.message}</p></div>
       <a href={momo.url} target="_blank" rel="noopener noreferrer">{momo.label} <span aria-hidden>↗</span></a>
     </aside>}
-    <footer ref={footer} className="curtain">
-      <span aria-hidden className="closing-rule" />
-      <div className="footer-index">
-        <nav aria-label="Footer">
-          <span>Explore</span>
-          {hasWork && <a href="#work">Work</a>}
-          <a href="#craft">Craft</a>
-          <a href="#about">About</a>
-          <a href="#contact">Hire Me</a>
-        </nav>
-        <div>
-          <span>Connect</span>
-          {profile.email && <a href={"mailto:"+profile.email}>Email ↗</a>}
-          {profile.linkedIn && <a href={profile.linkedIn}>LinkedIn ↗</a>}
-          {momo.visible && <a href={momo.url} target="_blank" rel="noopener noreferrer">{momo.label} ↗</a>}
-        </div>
-        <LocalTime profile={profile} />
-        <a href="#intro" className="return-top">Back to top ↑</a>
-      </div>
-      <div className="brand-mask" aria-hidden="true">
-        <svg className="footer-brand" viewBox="0 0 800 96" fill="currentColor">
-          <text x="-2" y="90" textLength="804" lengthAdjust="spacingAndGlyphs">{name.toUpperCase()}</text>
-        </svg>
-      </div>
-      <small>© {new Date().getFullYear()} {name}</small>
-    </footer>
   </div>;
+}
+
+export function SiteFooter({site:{profile,homepage},hasWork}:{site:Site; hasWork:boolean}) {
+  const footer = useFooterMotion();
+  const momo = homepage.momo ?? momoDefaults;
+  const name = profile.first + " " + profile.last;
+  return <footer ref={footer} className="closing curtain">
+    <div className="footer-index">
+      <nav aria-label="Footer">
+        <span>Explore</span>
+        {hasWork && <a href="#work">Work</a>}
+        <a href="#craft">Craft</a>
+        <a href="#about">About</a>
+        <a href="#contact">Hire Me</a>
+      </nav>
+      <div>
+        <span>Connect</span>
+        {profile.email && <a href={"mailto:"+profile.email}>Email ↗</a>}
+        {profile.linkedIn && <a href={profile.linkedIn}>LinkedIn ↗</a>}
+        {momo.visible && <a href={momo.url} target="_blank" rel="noopener noreferrer">{momo.label} ↗</a>}
+      </div>
+      <LocalTime profile={profile} />
+      <a href="#intro" className="return-top">Back to top ↑</a>
+    </div>
+    <div className="brand-mask" aria-hidden="true">
+      <svg className="footer-brand" viewBox="0 0 800 96" fill="currentColor">
+        <text x="-2" y="90" textLength="804" lengthAdjust="spacingAndGlyphs">{name.toUpperCase()}</text>
+      </svg>
+    </div>
+    <small>© {new Date().getFullYear()} {name}</small>
+  </footer>;
 }

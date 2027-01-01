@@ -1,3 +1,18 @@
+/* Keep the fixed terrain on the moving sheet, out of the matte footer. */
+.hero-shell {
+  --edge: 24px;
+  position: relative;
+  z-index: 2;
+  border-radius: 0 0 var(--edge) var(--edge);
+  background: var(--palette-surface);
+  box-shadow: 0 1px var(--palette-control-border),
+    0 22px 42px -18px light-dark(color-mix(in srgb, var(--palette-ink) 25%, transparent),
+      color-mix(in srgb, var(--palette-surface) 65%, transparent));
+}
+.page-curtain {
+  clip-path: inset(-100vh 0 0 round 0 0 var(--edge) var(--edge));
+}
+.top-bar, .mobile-header { z-index: 50; }
 .closing-rule {
   position: absolute;
   inset: 0 0 auto;
@@ -30,7 +45,7 @@
 }
 .line-mask, .invitation-line { display: block; }
 .line-mask, .brand-mask { overflow: clip; }
-.period { color: var(--palette-accent); }
+.period { display: inline-block; color: var(--palette-accent); }
 .invitation p {
   max-width: 39ch;
   text-wrap: balance;
@@ -72,6 +87,16 @@
 }
 .momo a:hover { border-color: var(--palette-accent); }
 .momo a span { font-size: 1.3em; }
+.closing.curtain {
+  z-index: 1;
+  padding: 0 clamp(1.25rem,6vw,7rem) 3rem;
+  color: var(--palette-ink);
+  background: color-mix(in srgb, var(--palette-surface) 89%, var(--palette-ink));
+}
+.curtain a:hover { color: var(--palette-ink); text-decoration: underline; text-underline-offset: .3em; }
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .closing.curtain[data-fits] { position: sticky; bottom: 0; }
+}
 .footer-index {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr auto;
@@ -88,6 +113,8 @@
 .footer-brand { display: block; width: 100%; color: var(--palette-ink); font: 98px var(--font-display); }
 .curtain > small { display: block; margin-top: 1.5rem; }
 @media (max-width: 58rem) {
+  .hero-shell { --edge: 16px; }
+  .closing.curtain { padding-bottom: 1.5rem; }
   #contact.hire-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .invitation p { margin-top: 1.4rem; }
   .direct-links { margin-block: .8rem; }

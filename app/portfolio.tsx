@@ -28,7 +28,7 @@ export function ToolStrip({ tools }: { tools: { name: string; path: string }[] }
   </div>;
 }
 
-function Contact({site,preview,hasWork}:PageProps & {hasWork:boolean}) {
+function Contact({site,preview}:PageProps) {
   const {profile,homepage:h,credentials} = site;
   return <section id="about" className="chapter">
     <TransitionStage variant="T3" />
@@ -51,7 +51,7 @@ function Contact({site,preview,hasWork}:PageProps & {hasWork:boolean}) {
         </details>}
       </div>
     </div>
-    <ContactFooter site={site} preview={preview} hasWork={hasWork} />
+    <ContactFooter site={site} preview={preview} />
   </section>;
 }
 
@@ -103,6 +103,6 @@ export function Portfolio({ children, projects,site,preview }: PageProps & { chi
       </div>
       {children}
     </section>
-    <Contact hasWork={projects.length > 0} site={site} preview={preview} />
+    <Contact site={site} preview={preview} />
   </div>;
 }

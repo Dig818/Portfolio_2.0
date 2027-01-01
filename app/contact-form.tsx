@@ -209,15 +209,16 @@ export function ContactForm({preview}:{preview:boolean}) {
       </fieldset>
       {remaining<0 ? <p role="alert">Shorten your message by {-remaining} characters to include your selections.</p>
         : error && <p role="alert">{error}</p>}
-      <div className="brief-stub">
-        <span aria-hidden className="brief-rule" />
-        <button type="submit" disabled={busy || preview || remaining<0}>
-          {preview ? "Preview only" : busy ? "Sending…" : mode.send}
-          <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" width="24" height="24">
-            <path d="m2 10 19-7-7 19-3-9-9-3ZM11 13 21 3" />
-          </svg>
-        </button>
-      </div>
     </>}
+    {/* Keep the perforation and button attached to the same scrub after Send another. */}
+    <div className="brief-stub" hidden={sent}>
+      <span aria-hidden className="brief-rule" />
+      <button type="submit" disabled={busy || preview || remaining<0}>
+        {preview ? "Preview only" : busy ? "Sending…" : mode.send}
+        <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" width="24" height="24">
+          <path d="m2 10 19-7-7 19-3-9-9-3ZM11 13 21 3" />
+        </svg>
+      </button>
+    </div>
   </form>;
 }
