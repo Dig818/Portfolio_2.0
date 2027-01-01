@@ -37,9 +37,16 @@ function PublicMotion({pathname}:{pathname:string}) {
     function restore(event: PopStateEvent) {
       returning.current = event.state?.projectReturn ?? null;
     }
+    function leaveHome(event: PageTransitionEvent) {
+      // Browsers can restore the old entry before the new document runs any JS.
+      // Leave cached history visits alone so Back still resumes in place.
+      if (!event.persisted && location.pathname === "/") history.scrollRestoration = "manual";
+    }
+    window.addEventListener("pagehide", leaveHome);
     document.addEventListener("click", remember, true);
     window.addEventListener("popstate", restore);
     return () => {
+      window.removeEventListener("pagehide", leaveHome);
       document.removeEventListener("click", remember, true);
       window.removeEventListener("popstate", restore);
     };
@@ -58,6 +65,20 @@ function PublicMotion({pathname}:{pathname:string}) {
     }
     if (!saved || saved.path !== pathname) {
       returning.current = null;
+      const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+      if (pathname === "/" && !visitedProjects && navigation?.type === "reload") {
+        // Reset native scroll and Lenis before either can seed a pin with the
+        // previous position. ScrollTrigger also caches the restoration mode.
+        position(0);
+        const frame = requestAnimationFrame(() => {
+          position(0);
+          ScrollTrigger.clearScrollMemory("auto");
+        });
+        return () => {
+          cancelAnimationFrame(frame);
+          ScrollTrigger.clearScrollMemory("auto");
+        };
+      }
       const homeFromProjects = pathname === "/" && visitedProjects;
       if (location.hash || (!homeFromProjects && !pathname.startsWith("/projects"))) return;
       // Stop momentum from the previous page, then account for pin teardown.

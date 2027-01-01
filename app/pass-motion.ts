@@ -77,13 +77,19 @@ export function suspendPass(root: HTMLElement, card: HTMLDivElement) {
 
   function constrain() {
     // Project the rotated rectangle onto the hero. Leave room for the clip.
+    if (Math.abs(angle) > limit && rest > 0) spin = 0;
     angle = clamp(angle, -limit, limit);
     const s = Math.sin(angle), c = Math.cos(angle);
     const minX = left + w*c/2 + Math.max(0, h*s);
     const maxX = right - w*c/2 + Math.min(0, h*s);
     const minY = top + w*Math.abs(s)/2;
     const maxY = bottom - h*c - w*Math.abs(s)/2;
-    if ((x < minX && vx < 0) || (x > maxX && vx > 0)) vx *= -.62;
+    if (rest > 0 && (x < minX || x > maxX)) {
+      // A rotating corner can drive the pin sideways even with zero horizontal
+      // velocity. Absorb that spin instead of feeding it into the next swing.
+      if ((x < minX && spin > 0) || (x > maxX && spin < 0)) spin *= -.18;
+      if ((x < minX && vx < 0) || (x > maxX && vx > 0)) vx *= -.25;
+    } else if ((x < minX && vx < 0) || (x > maxX && vx > 0)) vx *= -.62;
     if ((y < minY && vy < 0) || (y > maxY && vy > 0)) vy *= -.28;
     x = clamp(x, minX, maxX);
     y = clamp(y, minY, maxY);
@@ -96,8 +102,9 @@ export function suspendPass(root: HTMLElement, card: HTMLDivElement) {
     const gravity = length * 23;
     const radial = (vx*x + vy*y) / distance;
     const tension = Math.max(0, gravity + (distance-length)*245 + radial*13);
-    vx -= (gravity*Math.sin(rest) + tension*x/distance + 1.45*vx)*dt;
-    vy += (gravity*Math.cos(rest) - tension*y/distance - 1.45*vy)*dt;
+    const damping = rest > 0 ? 3.2 : 1.45;
+    vx -= (gravity*Math.sin(rest) + tension*x/distance + damping*vx)*dt;
+    vy += (gravity*Math.cos(rest) - tension*y/distance - damping*vy)*dt;
     x += vx*dt;
     y += vy*dt;
     const target = rest + .42*(-Math.atan2(x,y)-rest);

@@ -1,6 +1,6 @@
 /* Keep the fixed terrain on the moving sheet, out of the matte footer. */
+.hero-shell, .closing.curtain { --edge: 24px; }
 .hero-shell {
-  --edge: 24px;
   position: relative;
   z-index: 2;
   border-radius: 0 0 var(--edge) var(--edge);
@@ -174,7 +174,10 @@
   z-index: 1;
   padding: 0 clamp(1.25rem,6vw,7rem) 3rem;
   color: var(--palette-ink);
-  background: color-mix(in srgb, var(--palette-surface) 89%, var(--palette-ink));
+  /* Continue the matte surface behind the rounded corners of the moving sheet. */
+  --matte: color-mix(in srgb, var(--palette-surface) 89%, var(--palette-ink));
+  background: var(--matte);
+  box-shadow: 0 calc(-1 * var(--edge)) var(--matte);
 }
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
   .closing.curtain[data-fits] { position: sticky; bottom: 0; }

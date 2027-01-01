@@ -58,7 +58,6 @@ html[data-theme-reveal]::view-transition-new(root) {
   from { clip-path: circle(0px at var(--reveal-origin)); }
   to { clip-path: circle(var(--reveal-radius) at var(--reveal-origin)); }
 }
-.nav-progress { display: none; }
 .link-arrow { display: inline-block; }
 :is(.curtain, .direct-links, .brief-receipt, .all-files) .link-arrow { margin-left: .35em; }
 @media (prefers-reduced-motion: no-preference) {
@@ -69,16 +68,4 @@ html[data-theme-reveal]::view-transition-new(root) {
     transition: scale var(--micro-press);
   }
   :is(.hero-primary,.brief-options button,.brief-topics label,.brief-stub button,.momo a):active { scale: .97; }
-  .nav-progress {
-    display: block;
-    position: absolute;
-    height: 1px;
-    bottom: 0;
-    inset-inline: 2rem;
-    background: var(--palette-accent);
-    pointer-events: none;
-    transform-origin: left;
-    transform: scaleX(0);
-  }
-  .mobile-header .nav-progress { inset-inline: 3.25rem; }
 }

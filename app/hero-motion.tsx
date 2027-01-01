@@ -95,12 +95,6 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
     return;
   }
 
-  const restoration = history.scrollRestoration;
-  if (reload) {
-    history.scrollRestoration = "manual";
-    if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }
   terrain.setAttribute("aria-busy", "true");
   if (innerWidth > root.clientWidth) root.style.scrollbarGutter = "stable";
   root.style.overflow = "hidden";
@@ -127,7 +121,6 @@ function playIntro(hero: HTMLElement, terrain: HTMLElement) {
     animation?.revert();
     split?.revert();
     removeCover();
-    if (reload) history.scrollRestoration = restoration;
     unlock();
   }
 
