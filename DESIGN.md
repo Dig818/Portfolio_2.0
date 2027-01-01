@@ -337,4 +337,4 @@ Group the editable Momo copy and illustrated action in a single voucher. The opa
 
 Return scrolling as soon as the intro cover clears. Fade the navbar in at its final position while supporting elements finish arriving.
 
-Behind the Screen shares the optional Profile portrait with the pass, at its natural aspect ratio. Credentials remain text entries with optional verification and PDF download. Keep the pass location code and the footer’s 12-hour local clock as the two visible location references.
+Behind the Screen shares the optional Profile portrait with the pass, at its natural aspect ratio. Certificates with PDFs show a first-page proof and open in a paged viewer. Keep verification and download independent of rendering. Education and file-free entries remain text. Selected Work follows the full published order, keeping only nearby bend meshes mounted. Keep the pass location code and the footer’s 12-hour local clock as the two visible location references.

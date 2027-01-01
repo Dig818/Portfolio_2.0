@@ -12,6 +12,7 @@ import { profileURL } from "./site/paths";
 type PageProps = { site:Site; preview:boolean };
 import { TransitionStage, useSectionTransition } from "./section-transition";
 import type { Project } from "./projects/data";
+import { Certificate } from "./certificate";
 import { ContactFooter } from "./contact-footer";
 import { Work, animateWork } from "./work";
 
@@ -49,7 +50,9 @@ function Contact({site,preview}:PageProps) {
             const rows=credentials.entries.filter(row=>row.kind===kind);
             return rows.length>0 && <div className="credentials" key={kind}>
               <h3>{kind==="education"?"Education":"Certificates"}</h3>
-              {rows.map(row=><article key={row.id}>
+              {rows.map((row,index)=>kind==="certificate" && row.document
+                ? <Certificate key={row.document+row.id} row={row} index={index} preview={preview} />
+                : <article key={row.id}>
                 <h4>{row.title}</h4><span>{row.issuer}</span>
                 {row.date && <time dateTime={row.date}> · {row.date}</time>}
                 <div>{row.url && <a href={row.url}>Verify <span className="link-arrow" aria-hidden="true">↗</span></a>}

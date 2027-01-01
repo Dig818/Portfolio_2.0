@@ -21,7 +21,7 @@ export async function Home({site:override, preview=false}: {site?:Site; preview?
   const {profile,homepage:h} = site;
   const tools = h.tools.map(name=>({name,path:icons[toolNames.indexOf(name)].path}));
   const longest = Math.max(profile.first.length,profile.last.length);
-  const live = files.slice(0, 3).map((doc, i) => projectCard(doc, i));
+  const live = files.map((doc, i) => projectCard(doc, i));
   const projects = [...live, ...upcoming.slice(live.length)];
   const { primaryTarget: primary, secondaryTarget: secondary } = h;
   return (

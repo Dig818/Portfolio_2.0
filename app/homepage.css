@@ -176,7 +176,7 @@ body { isolation: isolate; color: var(--palette-muted); }
 }
 .work-heading, .file-caption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .work-heading h2 { font-size: clamp(2rem, min(4.2vw, 6svh), 5rem); }
-.reel { display: grid; gap: var(--file-inset); margin-top: var(--file-inset); }
+.reel { isolation: isolate; display: grid; gap: var(--file-inset); margin-top: var(--file-inset); }
 .reel[data-pinned] { grid-template-columns: minmax(0,1fr); gap: 0; margin-top: 0; }
 .reel[data-pinned] .file-card { grid-area: 1/1; width: var(--file-width); justify-self: center; }
 .reel[data-pinned] .file-caption { position: absolute; inset: 100% 0 auto; }
