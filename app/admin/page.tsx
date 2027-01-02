@@ -27,14 +27,15 @@ export default async function Admin() {
         <section className="desk-panel spotlight">
           <h2>Selected Work</h2>
           {live?.length ?
-            <ul className="desk-files">{live.slice(0,3).map(({id,live}, index) => live &&
+            <ul className="desk-files">{live.map(({id,live}, index) => live &&
               <li key={id}><Link href={"/admin/project-files/" + id}>
                 <Cover project={projectCard(live,index)} index={index} />
                 <span>{live.title}<small>Published · /{live.slug}</small></span><span aria-hidden>→</span>
               </Link></li>)}</ul> : <div className="empty-work">
               <Ticket />
-              <p>{live ? "Selected Work and its navigation link are hidden until you publish your first project." : "Project storage is unavailable. Check the Supabase migration and owner access."}</p>
+              <p>{live ? "Work is live with three Coming Soon cards. Publish a project to replace the first one." : "Project storage is unavailable. Check the Supabase migration and owner access."}</p>
             </div>}
+          {!!live?.length && <p>All published projects appear on the homepage in this order. Reorder them in Project Files.</p>}
           <Link className="desk-row" href="/admin/project-files">All project files <span aria-hidden>→</span></Link>
         </section>
         <div className="desk-side">

@@ -1,6 +1,6 @@
 /* Keep the fixed terrain on the moving sheet, out of the matte footer. */
+.hero-shell, .closing.curtain { --edge: 24px; }
 .hero-shell {
-  --edge: 24px;
   position: relative;
   z-index: 2;
   border-radius: 0 0 var(--edge) var(--edge);
@@ -13,6 +13,9 @@
   clip-path: inset(-100vh 0 0 round 0 0 var(--edge) var(--edge));
 }
 .top-bar, .mobile-header { z-index: 50; }
+:is(.top-bar, .mobile-header):not(:has(:focus-visible, details[open])) {
+  translate: 0 var(--nav-lift, 0px);
+}
 .closing-rule {
   position: absolute;
   inset: 0 0 auto;
@@ -171,7 +174,10 @@
   z-index: 1;
   padding: 0 clamp(1.25rem,6vw,7rem) 3rem;
   color: var(--palette-ink);
-  background: color-mix(in srgb, var(--palette-surface) 89%, var(--palette-ink));
+  /* Continue the matte surface behind the rounded corners of the moving sheet. */
+  --matte: color-mix(in srgb, var(--palette-surface) 89%, var(--palette-ink));
+  background: var(--matte);
+  box-shadow: 0 calc(-1 * var(--edge)) var(--matte);
 }
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
   .closing.curtain[data-fits] { position: sticky; bottom: 0; }
@@ -191,6 +197,12 @@
 .return-top { align-self: start; }
 .footer-brand { display: block; width: 100%; color: var(--palette-ink); font: 98px var(--font-display); }
 .curtain > small { display: block; margin-top: 1.5rem; }
+/* Give the voucher a full top edge above the footer on short laptop screens. */
+@media (min-width: 64rem) and (max-height: 56rem) {
+  .closing.curtain { padding-bottom: 1.5rem; }
+  .footer-index { padding-block: 4svh 3svh; }
+  .momo { --voucher-pad: clamp(1.25rem, 3.5svh, 3rem); }
+}
 @media (max-width: 58rem) {
   .hero-shell { --edge: 16px; }
   .closing.curtain { padding-bottom: 1.5rem; }

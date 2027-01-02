@@ -150,6 +150,7 @@ export function SiteEditor({area,initial,version:revision,published}:{
                 <label className="input-line">Date (optional)<input type="date" value={row.date} onChange={e=>edit(row,{date:e.target.value})}/></label>
                 <Field label="Verification URL (optional)" hint="Use a public HTTPS link." value={row.url} change={url=>edit(row,{url})} />
                 {file("document","Document · PDF up to 4 MB (optional)",row)}
+                {kind==="certificate" && <small>The first PDF page becomes the thumbnail. Visitors can preview every page.</small>}
                 <div className="controls">
                   <button className="desk-link" disabled={!i} onClick={()=>move(row,-1)}>Move up</button>
                   <button className="desk-link" disabled={i===group.length-1} onClick={()=>move(row,1)}>Move down</button>
@@ -193,7 +194,7 @@ export function SiteEditor({area,initial,version:revision,published}:{
           </section>
         </> : <>
           <section className="story"><h2>Hero</h2>
-            <p>Name and location come from Profile. Work links go to Craft until a project is published.</p>
+            <p>Name and location come from Profile. Work always appears. Published projects replace the three placeholders, then extend the showcase.</p>
             {(["primary","secondary"] as const).map((key,i)=><div className="fields" key={key}>
               {field(key,i?"Secondary button":"Primary button")}
               <label className="input-line">{i?"Secondary destination":"Primary destination"}

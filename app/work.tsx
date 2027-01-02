@@ -43,7 +43,7 @@ const twoDigits = (value: number) => String(value).padStart(2, "0");
 
 // The film shows curved edges even during slow scrolling. Approximate a continuous
 // quadratic surface with adjacent tangent strips, independent of wheel velocity.
-function makeBend(card: HTMLElement) {
+function makeBend(card: HTMLElement, state: { amount: number }) {
   const frame = card.querySelector<HTMLElement>(".file-frame")!;
   const art = frame.querySelector<HTMLElement>(".file-art")!;
   const mesh = document.createElement("span");
@@ -64,7 +64,6 @@ function makeBend(card: HTMLElement) {
     return { strip, height: curve(x), slope: (curve(x + 1 / work.slices) - curve(x)) * work.slices / work.ratio };
   });
   frame.append(mesh);
-  const state = { amount: 0 };
   function render() {
     const depth = state.amount * work.bend;
     // At rest use the single original image so fine detail stays sharp.
@@ -75,7 +74,7 @@ function makeBend(card: HTMLElement) {
       strip.style.transform = `translateY(${100 * height * depth}%) matrix(1,${slope * depth},0,1,0,0)`;
     }
   }
-  return { state, render, dispose() { mesh.remove(); art.style.removeProperty("opacity"); } };
+  return { render, dispose() { mesh.remove(); art.style.removeProperty("opacity"); } };
 }
 
 // Called in Portfolio's useGSAP media context, after the manifesto pin.
@@ -87,9 +86,33 @@ export function animateWork(root: HTMLElement) {
   const reel = stage.querySelector<HTMLElement>(".reel")!;
   reel.dataset.pinned = "true";
 
-  const bends = cards.map(makeBend);
+  // Keep the segmented artwork only around the visible stack, even for long lists.
+  const meshes = new Map<number, ReturnType<typeof makeBend>>();
+  const amounts = cards.map((_, i) => ({ amount: i ? work.restingBend : 0 }));
+  let current = -1;
+  function syncStack(position: number) {
+    const first = Math.floor(position);
+    if (first === current) return;
+    current = first;
+    for (const [i, mesh] of meshes) {
+      if (i < first || i > first + 2) {
+        mesh.dispose();
+        meshes.delete(i);
+        cards[i].style.opacity = "0";
+      }
+    }
+    for (let i = first; i < Math.min(cards.length, first + 3); i++) {
+      if (!meshes.has(i)) {
+        const mesh = makeBend(cards[i], amounts[i]);
+        meshes.set(i, mesh);
+        mesh.render();
+      }
+      cards[i].style.opacity = "1";
+    }
+  }
   const timeline = gsap.timeline({
     defaults: { ease: work.ease },
+    onUpdate() { syncStack(this.time()); },
     scrollTrigger: {
       trigger: stage, start: "top top", pin: true, refreshPriority: 1, scrub: work.scrub,
       end: () => "+=" + (cards.length - 1) * innerHeight * work.stepHeight,
@@ -99,13 +122,11 @@ export function animateWork(root: HTMLElement) {
 
   cards.forEach((card, index) => {
     const caption = card.querySelector(".file-caption");
-    const bend = bends[index];
+    const render = () => meshes.get(index)?.render();
     gsap.set(card, {
-      transformPerspective: work.perspective, zIndex: cards.length - index,
+      opacity: 0, transformPerspective: work.perspective, zIndex: cards.length - index,
       ...(index === 0 ? work.center : index === 1 ? work.waiting : work.behind),
     });
-    bend.state.amount = index ? work.restingBend : 0;
-    bend.render();
     if (index > 1) {
       timeline.to(card, { ...work.waiting, duration: work.enter.duration }, index - 2);
     }
@@ -113,8 +134,8 @@ export function animateWork(root: HTMLElement) {
       const start = index - 1 + work.enter.start;
       const half = work.enter.duration / 2;
       timeline.to(card, { ...work.center, duration: work.enter.duration }, start)
-        .to(bend.state, { amount: -1, duration: half, onUpdate: bend.render }, start)
-        .to(bend.state, { amount: 0, duration: half, onUpdate: bend.render }, start + half)
+        .to(amounts[index], { amount: -1, duration: half, onUpdate: render }, start)
+        .to(amounts[index], { amount: 0, duration: half, onUpdate: render }, start + half)
         .fromTo(caption, { opacity: 0, yPercent: work.captionLift },
           { opacity: 1, yPercent: 0, duration: work.caption.duration }, index - 1 + work.caption.in);
     }
@@ -125,8 +146,8 @@ export function animateWork(root: HTMLElement) {
         ...work.departing, x: () => -Math.max(innerWidth * work.exitViewport, card.offsetWidth * work.exitWidths),
         duration: work.exit.duration,
       }, start)
-        .to(bend.state, { amount: 1, duration: half, onUpdate: bend.render }, start)
-        .to(bend.state, { amount: 0, duration: half, onUpdate: bend.render }, start + half)
+        .to(amounts[index], { amount: 1, duration: half, onUpdate: render }, start)
+        .to(amounts[index], { amount: 0, duration: half, onUpdate: render }, start + half)
         .to(caption, { opacity: 0, duration: work.caption.duration }, index + work.caption.out);
     }
   });
@@ -134,6 +155,7 @@ export function animateWork(root: HTMLElement) {
     scaleX: 1, duration: cards.length - 1, ease: "none",
   }, 0);
 
+  syncStack(0);
   function followFocus(event: Event) {
     const index = cards.findIndex(card => card === event.target);
     const trigger = timeline.scrollTrigger;
@@ -145,7 +167,7 @@ export function animateWork(root: HTMLElement) {
   reel.addEventListener("focusin", followFocus);
   return () => {
     reel.removeEventListener("focusin", followFocus);
-    bends.forEach(bend => bend.dispose());
+    meshes.forEach(mesh => mesh.dispose());
     delete reel.dataset.pinned;
   };
 }
